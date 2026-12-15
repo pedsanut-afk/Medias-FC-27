@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medias FC 27 · FUTBIN CPG</title>
+<style>
+:root {
+  color-scheme: dark;
+  --page: #050805;
+  --surface: #121612;
+  --surface-2: #191f19;
+  --text: #efefef;
+  --muted: #9c9c9c;
+  --border: rgba(255,255,255,0.10);
+  --brand: #3fdc12;
+  --brand-2: #2c8a30;
+  --brand-ink: #071a04;
+  --brand-text: #6cf03f;
+  --brand-soft: rgba(85,253,0,0.08);
+  --glow: rgba(85,253,0,0.32);
+  --good: #0aac23;
+  --warn: #fbb315;
+  --bad: #eb6263;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: radial-gradient(900px 420px at 15% -80px, var(--brand-soft), transparent 70%), var(--page);
+  background-attachment: fixed;
+  color: var(--text);
+  min-height: 100vh;
+  padding: 24px;
+}
+.wrap { max-width: 1200px; margin: 0 auto; }
+header {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--brand), var(--brand-2) 40%, transparent) 1;
+}
+.head-left { display: flex; align-items: center; gap: 16px; }
+header .logo { width: 58px; height: 58px; border-radius: 50%; box-shadow: 0 0 14px var(--glow); }
+header h1 { font-size: 24px; margin: 0 0 4px; }
+header h1 span { background: linear-gradient(90deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { color: var(--muted); font-size: 13px; margin: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; align-items: center; justify-content: space-between; }
+.controls-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 13px; border: 0; background: transparent; color: var(--muted); padding: 7px 13px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: linear-gradient(180deg, var(--brand), var(--brand-2)); color: var(--brand-ink); font-weight: 700; }
+.btn {
+  font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  border: 0; border-radius: 8px; padding: 8px 14px;
+  background: linear-gradient(180deg, var(--brand), var(--brand-2)); color: var(--brand-ink);
+}
+.btn:hover { filter: brightness(1.08); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+.hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+.big { font-size: 34px; font-weight: 700; color: var(--brand-text); line-height: 1.1; }
+.big small { font-size: 14px; color: var(--muted); font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+.chip.good { border-color: rgba(10,172,35,0.45); color: #6ef07a; }
+.chip.warn { border-color: rgba(251,179,21,0.45); color: #ffd166; }
+.chip.bad { border-color: rgba(235,98,99,0.45); color: #ff8b8c; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile { transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; cursor: pointer; }
+.tile:hover { transform: translateY(-2px); border-color: var(--brand); box-shadow: 0 6px 20px -8px var(--glow); }
+.tile .ver-link { color: var(--brand-text); font-weight: 600; }
+tbody tr { cursor: pointer; transition: background .12s ease; }
+tbody tr:hover { background: rgba(63,220,18,0.06); }
+.modal-bg {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,0.78); backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: min(920px, 100%); max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--brand-2);
+  border-radius: 14px; padding: 20px 22px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 24px -6px var(--glow);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.modal-title { display: flex; align-items: center; gap: 12px; }
+.modal-title img { height: 58px; width: auto; }
+.modal-title h2 { margin: 0; font-size: 20px; }
+.modal-close {
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer;
+}
+.modal-close:hover { border-color: var(--brand); color: var(--brand-text); }
+.modal-chart { width: 100%; height: 340px; margin: 12px 0 16px; }
+.modal-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.tile-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.badge-media { font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
+.dot-color { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.tile-body { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+.carta { height: 104px; width: auto; display: block; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4)); }
+.cpg-big { font-size: 28px; font-weight: 800; line-height: 1.1; color: var(--brand-text); }
+.cpg-big small { font-size: 13px; color: var(--muted); font-weight: 600; }
+.precio-sub { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 4px; }
+.detalle { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--border); }
+.spark-wrap {
+  margin-top: 10px;
+  padding: 6px 8px 4px;
+  background: rgba(0,0,0,0.28);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.spark-svg { width: 100%; height: 48px; display: block; overflow: visible; }
+.spark-meta { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 2px; }
+.chart-box { width: 100%; height: 390px; }
+.chart-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.chart-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  padding: 5px 10px; border-radius: 999px;
+  background: var(--surface-2); color: var(--muted);
+  border: 1px solid var(--border);
+  transition: all .14s ease;
+}
+.pill:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+.pill.active {
+  color: var(--text);
+  background: rgba(255,255,255,0.07);
+  border-color: var(--pill-col, var(--brand));
+  box-shadow: 0 0 10px -4px var(--pill-col, var(--brand));
+}
+.pill .p-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pill-col, var(--brand)); }
+.pill .p-val { font-variant-numeric: tabular-nums; opacity: 0.85; font-weight: 500; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; font-size: 12px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.up { color: var(--bad); }
+.down { color: var(--good); }
+.flat { color: var(--muted); }
+.ev-form {
+  display: grid; grid-template-columns: 175px 150px 1fr 1fr auto; gap: 8px;
+  margin-bottom: 14px; align-items: center;
+}
+@media (max-width: 820px) { .ev-form { grid-template-columns: 1fr 1fr; } }
+.ev-form input, .ev-form select {
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 13px; width: 100%;
+}
+.ev-form input:focus, .ev-form select:focus { outline: none; border-color: var(--brand); }
+.ev-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.ev-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn-sec {
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 11px;
+}
+.btn-sec:hover { border-color: var(--brand); color: var(--brand-text); }
+.btn-del {
+  background: transparent; border: 0; color: var(--muted); cursor: pointer;
+  font-size: 14px; padding: 2px 6px; border-radius: 6px;
+}
+.btn-del:hover { color: var(--bad); background: rgba(235,98,99,0.12); }
+.ev-badge {
+  display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+  border-radius: 999px; border: 1px solid transparent; white-space: nowrap;
+}
+.chk-ev { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); cursor: pointer; }
+.chk-ev input { accent-color: var(--brand); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="head-left">
+      <img class="logo" src="../img/logo.webp" alt="Logo" onerror="this.style.display='none'">
+      <div>
+        <h1>Medias FC 27 · <span>FUTBIN CPG</span></h1>
+        <p class="sub" id="subtitulo">Cargando datos...</p>
+      </div>
+    </div>
+    <div class="controls-group">
+      <button class="btn-sec" id="btn-copiar" style="padding:8px 14px;font-size:13px">Copiar post para X</button>
+      <button class="btn" id="btn-imagen-x">Descargar imagen X</button>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="controls-group">
+      <div class="seg" id="seg-fuente">
+        <button data-val="Console" aria-pressed="true">Console</button>
+        <button data-val="PC" aria-pressed="false">PC</button>
+      </div>
+      <div class="seg" id="seg-metrica">
+        <button data-val="cpg" aria-pressed="true">CPG (coins/gem)</button>
+        <button data-val="precio" aria-pressed="false">Precio (monedas)</button>
+      </div>
+    </div>
+    <div class="seg" id="seg-periodo">
+      <button data-val="24" aria-pressed="false">24 h</button>
+      <button data-val="168" aria-pressed="false">7 días</button>
+      <button data-val="720" aria-pressed="false">30 días</button>
+      <button data-val="0" aria-pressed="true">Todo</button>
+    </div>
+  </div>
+
+  <div class="hero" id="hero"></div>
+  <div class="tiles" id="tiles"></div>
+
+  <div class="card">
+    <div class="chart-head">
+      <div class="k" id="titulo-grafico" style="margin:0">Evolución del Índice del fodder</div>
+      <div class="chart-pills" id="chart-pills"></div>
+    </div>
+    <div class="chart-box" id="grafico"></div>
+  </div>
+
+  <div class="card">
+    <div class="ev-head">
+      <div class="k" style="margin:0">Diario de eventos · Reacción del Índice del fodder</div>
+      <div class="ev-actions">
+        <label class="chk-ev"><input type="checkbox" id="chk-ver-eventos" checked> Mostrar líneas en gráficos</label>
+        <button class="btn-sec" id="btn-exportar-ev">Exportar eventos.json</button>
+      </div>
+    </div>
+    <form class="ev-form" id="form-evento">
+      <input type="datetime-local" id="ev-fecha" required>
+      <select id="ev-tipo">
+        <option value="promo">Promo</option>
+        <option value="SBC">SBC</option>
+        <option value="objetivos">Objetivos</option>
+        <option value="cambio de EA">Cambio de EA</option>
+        <option value="mercado">Mercado</option>
+        <option value="otro">Otro</option>
+      </select>
+      <input type="text" id="ev-titulo" placeholder="Ej: Promo Winter Wildcards / SBC Icono 88+" required>
+      <input type="text" id="ev-nota" placeholder="Nota opcional">
+      <button type="submit" class="btn">+ Añadir</button>
+    </form>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Tipo</th>
+            <th>Evento</th>
+            <th class="num">Índice base</th>
+            <th class="num">+24 h</th>
+            <th class="num">+3 días</th>
+            <th class="num">+7 días</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="eventos-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="k">Última captura · Detalle completo (haz clic en cualquier media para ver su gráfica)</div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Media</th>
+            <th id="th-etiqueta">Carta más rentable</th>
+            <th class="num">Precio</th>
+            <th class="num">Jugadores</th>
+            <th class="num">Item Score</th>
+            <th class="num">CPG</th>
+            <th class="num">vs anterior</th>
+            <th class="num">vs 24 h</th>
+            <th class="num">Mín. CPG</th>
+            <th class="num">Máx. CPG</th>
+            <th>Señal</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-media" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">
+        <img id="modal-carta" src="" alt="" style="display:none">
+        <div>
+          <h2 id="modal-titulo">Media</h2>
+          <p class="sub" id="modal-sub"></p>
+        </div>
+      </div>
+      <button class="modal-close" id="modal-cerrar">✕ Cerrar</button>
+    </div>
+    <div class="modal-controls">
+      <div class="chips" id="modal-chips" style="margin-top:0"></div>
+      <div class="seg" id="modal-seg-metrica">
+        <button data-val="precio" aria-pressed="true">Precio (monedas)</button>
+        <button data-val="cpg" aria-pressed="false">CPG (coins/gem)</button>
+      </div>
+    </div>
+    <div class="modal-chart" id="modal-grafico"></div>
+    <div class="k">Historial de capturas de esta media</div>
+    <div style="overflow-x:auto; max-height: 220px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th id="modal-th-etiqueta">Carta</th>
+            <th class="num">Precio</th>
+            <th class="num">CPG</th>
+          </tr>
+        </thead>
+        <tbody id="modal-tabla"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="../lib/plotly.min.js"></script>
+<script>
+const DATOS = {"generado": "2026-12-16 00:47", "horario": "Cada 8 h desde las 19:00 (19:00 · 03:00 · 11:00)", "logo_data": "data:image/webp;base64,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", "config": {"alerta_cpg": 0.9, "alertas_por_media": {}, "cesta_indice": [84, 85, 86, 87, 88, 89]}, "cartas": {"83": "../img/cartas/83.webp", "84": "../img/cartas/84.webp", "85": "../img/cartas/85.webp", "86": "../img/cartas/86.webp", "87": "../img/cartas/87.webp", "88": "../img/cartas/88.webp", "89": "../img/cartas/89.webp", "90": "../img/cartas/90.webp", "91": "../img/cartas/91.webp"}, "eventos": [], "futbin": [["2026-12-16 00:16", "Console", 83, "Gold Non Rare", 800, 5, 410, 1.95], ["2026-12-16 00:16", "Console", 84, "Gold Non Rare", 1200, 35, 830, 1.45], ["2026-12-16 00:16", "Console", 85, "Gold Non Rare", 2900, 1, 2100, 1.38], ["2026-12-16 00:16", "Console", 86, "Gold Non Rare", 5700, 1, 4100, 1.39], ["2026-12-16 00:16", "Console", 86, "Future Stars", 15750, 1, 9225, 1.71], ["2026-12-16 00:16", "Console", 86, "Team of the Week", 14500, 2, 7688, 1.89], ["2026-12-16 00:16", "Console", 87, "Gold Non Rare", 8000, 3, 5500, 1.45], ["2026-12-16 00:16", "Console", 87, "Thunderstruck", 20500, 1, 12375, 1.66], ["2026-12-16 00:16", "Console", 87, "Thunderstruck", 14500, 1, 8250, 1.76], ["2026-12-16 00:16", "Console", 87, "Team of the Week", 19500, 1, 10313, 1.89], ["2026-12-16 00:16", "Console", 88, "Gold Non Rare", 13000, 2, 8300, 1.57], ["2026-12-16 00:16", "Console", 88, "Team of the Week", 16500, 1, 10375, 1.59], ["2026-12-16 00:16", "Console", 88, "Thunderstruck", 21000, 1, 12450, 1.69], ["2026-12-16 00:16", "Console", 88, "Team of the Week", 28750, 1, 15563, 1.85], ["2026-12-16 00:16", "Console", 89, "Team of the Week", 21750, 1, 13750, 1.58], ["2026-12-16 00:16", "Console", 89, "Gold Non Rare", 19750, 2, 11000, 1.8], ["2026-12-16 00:16", "Console", 89, "Team of the Week", 41000, 1, 20625, 1.99], ["2026-12-16 00:16", "Console", 90, "Team of the Week", 31500, 1, 17500, 1.8], ["2026-12-16 00:16", "Console", 90, "Gold Non Rare", 26500, 2, 14000, 1.89], ["2026-12-16 00:16", "Console", 91, "Team of the Week", 43750, 1, 23750, 1.84], ["2026-12-16 00:16", "PC", 83, "Gold Non Rare", 700, 53, 410, 1.71], ["2026-12-16 00:16", "PC", 84, "Gold Non Rare", 1300, 2, 830, 1.57], ["2026-12-16 00:16", "PC", 85, "Gold Non Rare", 3100, 3, 2100, 1.48], ["2026-12-16 00:16", "PC", 86, "Gold Non Rare", 6100, 4, 4100, 1.49], ["2026-12-16 00:16", "PC", 86, "Future Stars", 17250, 1, 9225, 1.87], ["2026-12-16 00:16", "PC", 87, "Gold Non Rare", 8400, 1, 5500, 1.53], ["2026-12-16 00:16", "PC", 87, "Thunderstruck", 13250, 1, 8250, 1.61], ["2026-12-16 00:16", "PC", 87, "Destined for Glory", 12250, 1, 6875, 1.78], ["2026-12-16 00:16", "PC", 88, "Gold Non Rare", 13000, 5, 8300, 1.57], ["2026-12-16 00:16", "PC", 88, "Team of the Week", 16500, 1, 10375, 1.59], ["2026-12-16 00:16", "PC", 88, "Team of the Week", 25500, 1, 15563, 1.64], ["2026-12-16 00:16", "PC", 88, "Thunderstruck", 20750, 2, 12450, 1.67], ["2026-12-16 00:16", "PC", 89, "Team of the Week", 21000, 1, 13750, 1.53], ["2026-12-16 00:16", "PC", 89, "Gold Non Rare", 18250, 1, 11000, 1.66], ["2026-12-16 00:16", "PC", 89, "Team of the Week", 37750, 1, 20625, 1.83], ["2026-12-16 00:16", "PC", 90, "Team of the Week", 29500, 1, 17500, 1.69], ["2026-12-16 00:16", "PC", 90, "Gold Non Rare", 25000, 1, 14000, 1.79], ["2026-12-16 00:16", "PC", 90, "Team of the Week", 49500, 1, 26250, 1.89], ["2026-12-16 00:16", "PC", 91, "Team of the Week", 39000, 1, 23750, 1.64], ["2026-12-16 00:16", "PC", 91, "Gold Non Rare", 36250, 1, 19000, 1.91], ["2026-12-16 00:17", "Console", 83, "Gold Non Rare", 800, 5, 410, 1.95], ["2026-12-16 00:17", "Console", 84, "Gold Non Rare", 1200, 35, 830, 1.45], ["2026-12-16 00:17", "Console", 85, "Gold Non Rare", 2900, 1, 2100, 1.38], ["2026-12-16 00:17", "Console", 86, "Gold Non Rare", 5700, 1, 4100, 1.39], ["2026-12-16 00:17", "Console", 86, "Future Stars", 15750, 1, 9225, 1.71], ["2026-12-16 00:17", "Console", 86, "Team of the Week", 14500, 2, 7688, 1.89], ["2026-12-16 00:17", "Console", 87, "Gold Non Rare", 8000, 3, 5500, 1.45], ["2026-12-16 00:17", "Console", 87, "Thunderstruck", 20500, 1, 12375, 1.66], ["2026-12-16 00:17", "Console", 87, "Thunderstruck", 14500, 1, 8250, 1.76], ["2026-12-16 00:17", "Console", 87, "Team of the Week", 19500, 1, 10313, 1.89], ["2026-12-16 00:17", "Console", 88, "Gold Non Rare", 13000, 2, 8300, 1.57], ["2026-12-16 00:17", "Console", 88, "Team of the Week", 16500, 1, 10375, 1.59], ["2026-12-16 00:17", "Console", 88, "Thunderstruck", 21000, 1, 12450, 1.69], ["2026-12-16 00:17", "Console", 88, "Team of the Week", 28750, 1, 15563, 1.85], ["2026-12-16 00:17", "Console", 89, "Team of the Week", 21750, 1, 13750, 1.58], ["2026-12-16 00:17", "Console", 89, "Gold Non Rare", 19750, 2, 11000, 1.8], ["2026-12-16 00:17", "Console", 89, "Team of the Week", 41000, 1, 20625, 1.99], ["2026-12-16 00:17", "Console", 90, "Team of the Week", 31500, 1, 17500, 1.8], ["2026-12-16 00:17", "Console", 90, "Gold Non Rare", 26500, 2, 14000, 1.89], ["2026-12-16 00:17", "Console", 91, "Team of the Week", 43750, 1, 23750, 1.84], ["2026-12-16 00:17", "PC", 83, "Gold Non Rare", 700, 53, 410, 1.71], ["2026-12-16 00:17", "PC", 84, "Gold Non Rare", 1300, 2, 830, 1.57], ["2026-12-16 00:17", "PC", 85, "Gold Non Rare", 3100, 3, 2100, 1.48], ["2026-12-16 00:17", "PC", 86, "Gold Non Rare", 6100, 4, 4100, 1.49], ["2026-12-16 00:17", "PC", 86, "Future Stars", 17250, 1, 9225, 1.87], ["2026-12-16 00:17", "PC", 87, "Gold Non Rare", 8400, 1, 5500, 1.53], ["2026-12-16 00:17", "PC", 87, "Thunderstruck", 13250, 1, 8250, 1.61], ["2026-12-16 00:17", "PC", 87, "Destined for Glory", 12250, 1, 6875, 1.78], ["2026-12-16 00:17", "PC", 88, "Gold Non Rare", 13000, 5, 8300, 1.57], ["2026-12-16 00:17", "PC", 88, "Team of the Week", 16500, 1, 10375, 1.59], ["2026-12-16 00:17", "PC", 88, "Team of the Week", 25500, 1, 15563, 1.64], ["2026-12-16 00:17", "PC", 88, "Thunderstruck", 20750, 2, 12450, 1.67], ["2026-12-16 00:17", "PC", 89, "Team of the Week", 21000, 1, 13750, 1.53], ["2026-12-16 00:17", "PC", 89, "Gold Non Rare", 18250, 1, 11000, 1.66], ["2026-12-16 00:17", "PC", 89, "Team of the Week", 37750, 1, 20625, 1.83], ["2026-12-16 00:17", "PC", 90, "Team of the Week", 29500, 1, 17500, 1.69], ["2026-12-16 00:17", "PC", 90, "Gold Non Rare", 25000, 1, 14000, 1.79], ["2026-12-16 00:17", "PC", 90, "Team of the Week", 49500, 1, 26250, 1.89], ["2026-12-16 00:17", "PC", 91, "Team of the Week", 39000, 1, 23750, 1.64], ["2026-12-16 00:17", "PC", 91, "Gold Non Rare", 36250, 1, 19000, 1.91], ["2026-12-16 00:30", "Console", 83, "Gold Non Rare", 750, 1, 410, 1.83], ["2026-12-16 00:30", "Console", 84, "Gold Non Rare", 1000, 1, 830, 1.2], ["2026-12-16 00:30", "Console", 85, "Gold Non Rare", 3000, 11, 2100, 1.43], ["2026-12-16 00:30", "Console", 86, "Gold Non Rare", 5900, 3, 4100, 1.44], ["2026-12-16 00:30", "Console", 86, "Future Stars", 15750, 1, 9225, 1.71], ["2026-12-16 00:30", "Console", 86, "Team of the Week", 14500, 1, 7688, 1.89], ["2026-12-16 00:30", "Console", 87, "Gold Non Rare", 7800, 1, 5500, 1.42], ["2026-12-16 00:30", "Console", 87, "Thunderstruck", 19750, 1, 12375, 1.6], ["2026-12-16 00:30", "Console", 87, "Team of the Week", 18750, 1, 10313, 1.82], ["2026-12-16 00:30", "Console", 87, "Thunderstruck", 15000, 1, 8250, 1.82], ["2026-12-16 00:30", "Console", 88, "Gold Non Rare", 13000, 2, 8300, 1.57], ["2026-12-16 00:30", "Console", 88, "Team of the Week", 16500, 1, 10375, 1.59], ["2026-12-16 00:30", "Console", 88, "Thunderstruck", 20250, 1, 12450, 1.63], ["2026-12-16 00:30", "Console", 88, "Team of the Week", 30250, 1, 15563, 1.94], ["2026-12-16 00:30", "Console", 89, "Team of the Week", 22750, 1, 13750, 1.65], ["2026-12-16 00:30", "Console", 89, "Gold Non Rare", 20000, 3, 11000, 1.82], ["2026-12-16 00:30", "Console", 89, "Team of the Week", 38500, 1, 20625, 1.87], ["2026-12-16 00:30", "Console", 90, "Team of the Week", 30500, 1, 17500, 1.74], ["2026-12-16 00:30", "Console", 90, "Gold Non Rare", 26250, 1, 14000, 1.88], ["2026-12-16 00:30", "Console", 91, "Team of the Week", 42000, 1, 23750, 1.77], ["2026-12-16 00:30", "PC", 83, "Gold Non Rare", 700, 51, 410, 1.71], ["2026-12-16 00:30", "PC", 84, "Gold Non Rare", 1300, 1, 830, 1.57], ["2026-12-16 00:30", "PC", 85, "Gold Non Rare", 3200, 23, 2100, 1.52], ["2026-12-16 00:30", "PC", 86, "Gold Non Rare", 6000, 1, 4100, 1.46], ["2026-12-16 00:30", "PC", 86, "Thunderstruck", 17000, 1, 9225, 1.84], ["2026-12-16 00:30", "PC", 87, "Gold Non Rare", 8100, 1, 5500, 1.47], ["2026-12-16 00:30", "PC", 87, "Thunderstruck", 13250, 1, 8250, 1.61], ["2026-12-16 00:30", "PC", 87, "Destined for Glory", 13000, 1, 6875, 1.89], ["2026-12-16 00:30", "PC", 88, "Gold Non Rare", 13000, 6, 8300, 1.57], ["2026-12-16 00:30", "PC", 88, "Team of the Week", 16500, 2, 10375, 1.59], ["2026-12-16 00:30", "PC", 88, "Team of the Week", 25000, 1, 15563, 1.61], ["2026-12-16 00:30", "PC", 88, "Thunderstruck", 20750, 1, 12450, 1.67], ["2026-12-16 00:30", "PC", 89, "Team of the Week", 22000, 2, 13750, 1.6], ["2026-12-16 00:30", "PC", 89, "Gold Non Rare", 18250, 3, 11000, 1.66], ["2026-12-16 00:30", "PC", 89, "Team of the Week", 37500, 1, 20625, 1.82], ["2026-12-16 00:30", "PC", 90, "Team of the Week", 29750, 1, 17500, 1.7], ["2026-12-16 00:30", "PC", 90, "Gold Non Rare", 25000, 1, 14000, 1.79], ["2026-12-16 00:30", "PC", 90, "Team of the Week", 49000, 1, 26250, 1.87], ["2026-12-16 00:30", "PC", 91, "Team of the Week", 40500, 1, 23750, 1.71], ["2026-12-16 00:30", "PC", 91, "Gold Non Rare", 36000, 1, 19000, 1.89], ["2026-12-16 00:39", "Console", 83, "Gold Non Rare", 750, 1, 410, 1.83], ["2026-12-16 00:39", "Console", 84, "Gold Non Rare", 1100, 6, 830, 1.33], ["2026-12-16 00:39", "Console", 85, "Gold Non Rare", 3000, 7, 2100, 1.43], ["2026-12-16 00:39", "Console", 86, "Gold Non Rare", 5900, 1, 4100, 1.44], ["2026-12-16 00:39", "Console", 86, "Future Stars", 15500, 1, 9225, 1.68], ["2026-12-16 00:39", "Console", 86, "Team of the Week", 14250, 1, 7688, 1.85], ["2026-12-16 00:39", "Console", 87, "Gold Non Rare", 8000, 2, 5500, 1.45], ["2026-12-16 00:39", "Console", 87, "Thunderstruck", 20500, 1, 12375, 1.66], ["2026-12-16 00:39", "Console", 87, "Thunderstruck", 14500, 1, 8250, 1.76], ["2026-12-16 00:39", "Console", 87, "Team of the Week", 20000, 1, 10313, 1.94], ["2026-12-16 00:39", "Console", 88, "Team of the Week", 15750, 1, 10375, 1.52], ["2026-12-16 00:39", "Console", 88, "Gold Non Rare", 13000, 2, 8300, 1.57], ["2026-12-16 00:39", "Console", 88, "Thunderstruck", 21250, 1, 12450, 1.71], ["2026-12-16 00:39", "Console", 88, "Team of the Week", 30750, 1, 15563, 1.98], ["2026-12-16 00:39", "Console", 89, "Team of the Week", 20000, 1, 13750, 1.45], ["2026-12-16 00:39", "Console", 89, "Gold Non Rare", 19750, 1, 11000, 1.8], ["2026-12-16 00:39", "Console", 89, "Team of the Week", 40500, 1, 20625, 1.96], ["2026-12-16 00:39", "Console", 90, "Team of the Week", 30750, 1, 17500, 1.76], ["2026-12-16 00:39", "Console", 90, "Gold Non Rare", 26250, 1, 14000, 1.88], ["2026-12-16 00:39", "Console", 91, "Team of the Week", 42000, 1, 23750, 1.77], ["2026-12-16 00:39", "PC", 83, "Gold Non Rare", 700, 52, 410, 1.71], ["2026-12-16 00:39", "PC", 84, "Gold Non Rare", 1400, 32, 830, 1.69], ["2026-12-16 00:39", "PC", 85, "Gold Non Rare", 3000, 1, 2100, 1.43], ["2026-12-16 00:39", "PC", 86, "Gold Non Rare", 6000, 1, 4100, 1.46], ["2026-12-16 00:39", "PC", 86, "Thunderstruck", 17000, 1, 9225, 1.84], ["2026-12-16 00:39", "PC", 87, "Gold Non Rare", 8000, 2, 5500, 1.45], ["2026-12-16 00:39", "PC", 87, "Thunderstruck", 13750, 1, 8250, 1.67], ["2026-12-16 00:39", "PC", 87, "Destined for Glory", 13000, 1, 6875, 1.89], ["2026-12-16 00:39", "PC", 88, "Gold Non Rare", 13000, 4, 8300, 1.57], ["2026-12-16 00:39", "PC", 88, "Team of the Week", 25000, 1, 15563, 1.61], ["2026-12-16 00:39", "PC", 88, "Team of the Week", 16750, 2, 10375, 1.61], ["2026-12-16 00:39", "PC", 88, "Thunderstruck", 20750, 1, 12450, 1.67], ["2026-12-16 00:39", "PC", 89, "Team of the Week", 21250, 1, 13750, 1.55], ["2026-12-16 00:39", "PC", 89, "Gold Non Rare", 18250, 1, 11000, 1.66], ["2026-12-16 00:39", "PC", 89, "Team of the Week", 37500, 1, 20625, 1.82], ["2026-12-16 00:39", "PC", 90, "Team of the Week", 29750, 1, 17500, 1.7], ["2026-12-16 00:39", "PC", 90, "Gold Non Rare", 25000, 1, 14000, 1.79], ["2026-12-16 00:39", "PC", 90, "Team of the Week", 49000, 1, 26250, 1.87], ["2026-12-16 00:39", "PC", 91, "Team of the Week", 40000, 1, 23750, 1.68], ["2026-12-16 00:39", "PC", 91, "Gold Non Rare", 36000, 1, 19000, 1.89]]};
+const COLORES = {
+  83: "#8a8a8a", 84: "#338ced", 85: "#e76624", 86: "#00a888",
+  87: "#d28e05", 88: "#e24d8b", 89: "#0aac23", 90: "#9887ef", 91: "#eb6263"
+};
+const EV_COLORES = {
+  "promo": "#9887ef",
+  "SBC": "#3fdc12",
+  "objetivos": "#338ced",
+  "cambio de EA": "#eb6263",
+  "mercado": "#fbb315",
+  "otro": "#9c9c9c"
+};
+const LS_EV_KEY = "mercado_fc27_eventos_v1";
+const LS_EV_DEL_KEY = "mercado_fc27_eventos_del_v1";
+let estado = {
+  fuente: "Console",
+  metrica: "cpg",
+  horas: 0,
+  mostrarEventos: true,
+  vistaGrafico: "indice" // "indice" | "todas" | número de media (ej. 84)
+};
+
+function obtenerEventos() {
+  const base = Array.isArray(DATOS?.eventos) ? DATOS.eventos : [];
+  let locales = [];
+  let borrados = [];
+  try { locales = JSON.parse(localStorage.getItem(LS_EV_KEY) || "[]"); } catch {}
+  try { borrados = JSON.parse(localStorage.getItem(LS_EV_DEL_KEY) || "[]"); } catch {}
+  const borradosSet = new Set(borrados);
+  const mapa = new Map();
+  for (const e of [...base, ...locales]) {
+    if (!e || !e.fecha || !e.titulo) continue;
+    const id = e.id || `${e.fecha}|${e.titulo}`;
+    if (borradosSet.has(id)) continue;
+    mapa.set(id, { ...e, id });
+  }
+  return [...mapa.values()].sort((a, b) => a.fecha.localeCompare(b.fecha));
+}
+
+function guardarEventoLocal(ev) {
+  let locales = [];
+  try { locales = JSON.parse(localStorage.getItem(LS_EV_KEY) || "[]"); } catch {}
+  locales.push(ev);
+  localStorage.setItem(LS_EV_KEY, JSON.stringify(locales));
+}
+
+function borrarEvento(id) {
+  let locales = [];
+  let borrados = [];
+  try { locales = JSON.parse(localStorage.getItem(LS_EV_KEY) || "[]"); } catch {}
+  try { borrados = JSON.parse(localStorage.getItem(LS_EV_DEL_KEY) || "[]"); } catch {}
+  locales = locales.filter(e => e.id !== id);
+  if (!borrados.includes(id)) borrados.push(id);
+  localStorage.setItem(LS_EV_KEY, JSON.stringify(locales));
+  localStorage.setItem(LS_EV_DEL_KEY, JSON.stringify(borrados));
+}
+
+function reaccionIndice(idx, fechaEvStr) {
+  if (!idx.length) return { base: null, h24: null, d3: null, d7: null };
+  const tsEv = parseFecha(fechaEvStr).getTime();
+  // Base: última captura <= evento, o si no hay anterior, la primera dentro de las 6h posteriores
+  let basePt = null;
+  for (let i = idx.length - 1; i >= 0; i--) {
+    if (idx[i].ts <= tsEv) { basePt = idx[i]; break; }
+  }
+  if (!basePt) {
+    const post = idx.find(p => p.ts >= tsEv && p.ts <= tsEv + 6 * 3600 * 1000);
+    basePt = post || null;
+  }
+  const despues = horas => {
+    const objetivo = tsEv + horas * 3600 * 1000;
+    const p = idx.find(x => x.ts >= objetivo);
+    return p ? p.cpg : null;
+  };
+  return {
+    base: basePt ? basePt.cpg : null,
+    h24: despues(24),
+    d3: despues(72),
+    d7: despues(168)
+  };
+}
+
+function capasEventosPlotly(eventos, minTs, maxTs) {
+  if (!estado.mostrarEventos || !eventos.length) return { shapes: [], annotations: [] };
+  const shapes = [];
+  const annotations = [];
+  for (const ev of eventos) {
+    const ts = parseFecha(ev.fecha).getTime();
+    if (minTs && ts < minTs) continue;
+    if (maxTs && ts > maxTs + 24 * 3600 * 1000) continue;
+    const col = EV_COLORES[ev.tipo] || "#9c9c9c";
+    shapes.push({
+      type: "line",
+      xref: "x",
+      yref: "paper",
+      x0: ev.fecha,
+      x1: ev.fecha,
+      y0: 0,
+      y1: 1,
+      line: { color: col, width: 1.6, dash: "dash" }
+    });
+    annotations.push({
+      x: ev.fecha,
+      y: 1.02,
+      xref: "x",
+      yref: "paper",
+      text: ev.titulo.length > 22 ? ev.titulo.slice(0, 21) + "…" : ev.titulo,
+      showarrow: false,
+      font: { size: 11, color: col },
+      bgcolor: "rgba(18,22,18,0.85)",
+      bordercolor: col,
+      borderwidth: 1,
+      borderpad: 2,
+      xanchor: "left"
+    });
+  }
+  return { shapes, annotations };
+}
+
+const fmtMiles = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const fmtDec = (n, d=2) => Number(n).toFixed(d).replace(".", ",");
+const parseFecha = s => new Date(s.replace(" ", "T"));
+
+function fmtPct(nuevo, viejo) {
+  if (viejo == null || viejo === 0) return { txt: "—", cls: "flat" };
+  const v = ((nuevo - viejo) / viejo) * 100;
+  if (Math.abs(v) < 0.05) return { txt: "= 0 %", cls: "flat" };
+  return {
+    txt: (v > 0 ? "+" : "−") + fmtDec(Math.abs(v), 1) + " %",
+    cls: v > 0 ? "up" : "down"
+  };
+}
+
+function valorHace(serie, horas, campo) {
+  const ult = serie[serie.length - 1].ts;
+  const lim = ult - horas * 3600 * 1000;
+  for (let i = serie.length - 1; i >= 0; i--) {
+    if (serie[i].ts <= lim) return serie[i][campo];
+  }
+  return null;
+}
+
+function construirSeriesFutgg() {
+  const porMedia = {};
+  for (const r of (DATOS?.futgg || [])) {
+    const [fecha, media, precio, top3, jugador, itemScore, cpg] = r;
+    (porMedia[media] ||= []).push({
+      fecha, ts: parseFecha(fecha).getTime(), media, precio, top3,
+      etiqueta: `${jugador} (Top 3: ${fmtMiles(top3)})`,
+      itemScore, cpg
+    });
+  }
+  for (const s of Object.values(porMedia)) s.sort((a, b) => a.ts - b.ts);
+  return porMedia;
+}
+
+function construirSeriesFutbin(plataforma) {
+  const mejor = new Map();
+  for (const r of (DATOS?.futbin || [])) {
+    const [fecha, plat, media, tipo, precio, jugadores, itemScore, cpg] = r;
+    if (plat !== plataforma) continue;
+    if (!String(tipo || "").toLowerCase().startsWith("gold")) continue;
+    const clave = `${media}|${fecha}`;
+    const prev = mejor.get(clave);
+    if (!prev || cpg < prev.cpg) {
+      mejor.set(clave, {
+        fecha, ts: parseFecha(fecha).getTime(), media, precio,
+        etiqueta: tipo, jugadores, itemScore, cpg
+      });
+    }
+  }
+  const porMedia = {};
+  for (const p of mejor.values()) {
+    (porMedia[p.media] ||= []).push(p);
+  }
+  for (const s of Object.values(porMedia)) s.sort((a, b) => a.ts - b.ts);
+  return porMedia;
+}
+
+function calcularIndice(series, cesta) {
+  const porFecha = {};
+  for (const m of cesta) {
+    for (const p of (series[m] || [])) {
+      if (p.cpg > 0) (porFecha[p.fecha] ||= []).push(p.cpg);
+    }
+  }
+  const minReq = Math.max(1, cesta.length - 2);
+  return Object.entries(porFecha)
+    .filter(([, vals]) => vals.length >= minReq)
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([fecha, vals]) => ({
+      fecha, ts: parseFecha(fecha).getTime(),
+      cpg: vals.reduce((a, b) => a + b, 0) / vals.length
+    }));
+}
+
+function senalesDe(serie, umbral) {
+  const act = serie[serie.length - 1];
+  const cpgs = serie.map(p => p.cpg);
+  const min = Math.min(...cpgs);
+  const max = Math.max(...cpgs);
+  const pos = max > min ? ((act.cpg - min) / (max - min)) * 100 : null;
+  const out = [];
+  if (umbral != null && act.cpg <= umbral) out.push({ txt: `All in (≤ ${fmtDec(umbral)})`, cls: "good" });
+  if (serie.length >= 2 && act.cpg < Math.min(...cpgs.slice(0, -1))) out.push({ txt: "Mínimo histórico", cls: "good" });
+  else if (serie.length >= 2 && act.cpg > Math.max(...cpgs.slice(0, -1))) out.push({ txt: "Máximo histórico", cls: "bad" });
+  if (pos != null && serie.length >= 10) {
+    if (pos <= 20) out.push({ txt: "Zona baja", cls: "good" });
+    else if (pos >= 80) out.push({ txt: "Zona alta", cls: "warn" });
+  }
+  return { out, min, max, pos };
+}
+
+function crearSparkline(serie, campo, color) {
+  if (!serie || !serie.length) return "";
+  const w = 220, h = 44, padX = 8, padY = 8;
+  const vals = serie.map(p => p[campo]);
+  const min = Math.min(...vals);
+  const max = Math.max(...vals);
+  const span = max - min || 1;
+  const pts = serie.map((p, i) => {
+    const x = serie.length === 1 ? w / 2 : padX + (i / (serie.length - 1)) * (w - padX * 2);
+    const y = max === min ? h / 2 : padY + (1 - (p[campo] - min) / span) * (h - padY * 2);
+    return { x, y, val: p[campo], fecha: p.fecha };
+  });
+  const linePts = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+  const areaPts = pts.length > 1
+    ? `${pts[0].x.toFixed(1)},${h} ${linePts} ${pts[pts.length - 1].x.toFixed(1)},${h}`
+    : "";
+  const circulos = pts.map((p, i) => {
+    const esUlt = i === pts.length - 1;
+    const r = esUlt ? 4.2 : 3;
+    const stroke = esUlt ? "#ffffff" : "#050805";
+    return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${color}" stroke="${stroke}" stroke-width="1.4"><title>${p.fecha}: ${campo === "cpg" ? fmtDec(p.val) + " CPG" : fmtMiles(p.val)}</title></circle>`;
+  }).join("");
+  const lblMin = campo === "cpg" ? fmtDec(min) : fmtMiles(min);
+  const lblMax = campo === "cpg" ? fmtDec(max) : fmtMiles(max);
+  return `
+    <div class="spark-wrap">
+      <svg class="spark-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+        ${areaPts ? `<polygon points="${areaPts}" fill="${color}" fill-opacity="0.14"/>` : ""}
+        ${pts.length > 1 ? `<polyline points="${linePts}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
+        ${circulos}
+      </svg>
+      <div class="spark-meta">
+        <span>${serie[0].fecha.slice(5)}</span>
+        <span>${lblMin} – ${lblMax}</span>
+        <span>${serie[serie.length - 1].fecha.slice(5)}</span>
+      </div>
+    </div>`;
+}
+
+function render() {
+  document.querySelectorAll("#seg-fuente button").forEach(x =>
+    x.setAttribute("aria-pressed", x.dataset.val === estado.fuente)
+  );
+  const series = construirSeriesFutbin(estado.fuente);
+
+  const medias = Object.keys(series).map(Number).sort((a, b) => a - b);
+  if (!medias.length) {
+    document.getElementById("subtitulo").textContent = "Sin datos todavía. Ejecuta capturar_ahora.bat.";
+    document.getElementById("hero").innerHTML = "";
+    document.getElementById("tiles").innerHTML = "";
+    document.getElementById("tabla-body").innerHTML = "";
+    return;
+  }
+
+  const fechasUnicas = [...new Set(medias.flatMap(m => series[m].map(p => p.fecha)))].sort();
+  const ultima = fechasUnicas[fechasUnicas.length - 1];
+  const nombreFuente = `FUTBIN · ${estado.fuente}`;
+  document.getElementById("subtitulo").textContent =
+    `${nombreFuente} · Última captura: ${ultima} · ${fechasUnicas.length} captura(s) · ${DATOS.horario}`;
+
+  // Índice del forraje
+  const idx = calcularIndice(series, DATOS.config.cesta_indice);
+  let heroHtml = "";
+  if (idx.length) {
+    const act = idx[idx.length - 1];
+    const base = idx[0].cpg;
+    const base100 = (act.cpg / base) * 100;
+    const ant = idx.length >= 2 ? idx[idx.length - 2].cpg : null;
+    const h24 = valorHace(idx, 24, "cpg");
+    const cAnt = fmtPct(act.cpg, ant);
+    const c24 = fmtPct(act.cpg, h24);
+    const sparkIdx = crearSparkline(idx, "cpg", "#3fdc12");
+    heroHtml += `
+      <div class="card tile" id="card-indice" title="Haz clic para ver la evolución del Índice del fodder">
+        <div class="tile-top" style="margin-bottom:4px">
+          <div class="k" style="margin:0">Índice del fodder (medias ${DATOS.config.cesta_indice.join("-")})</div>
+          <span class="ver-link" style="font-size:12px">Ver evolución →</span>
+        </div>
+        <div class="big">${fmtDec(act.cpg)} <small>CPG · base 100: ${fmtDec(base100, 1)}</small></div>
+        <div class="chips">
+          <span class="chip">vs anterior: <strong class="${cAnt.cls}">${cAnt.txt}</strong></span>
+          <span class="chip">vs 24 h: <strong class="${c24.cls}">${c24.txt}</strong></span>
+        </div>
+        ${sparkIdx}
+      </div>`;
+  }
+
+  const ultimas = medias.map(m => {
+    const s = series[m];
+    const umb = DATOS.config.alertas_por_media[String(m)] ?? DATOS.config.alerta_cpg;
+    return { media: m, serie: s, act: s[s.length - 1], info: senalesDe(s, umb) };
+  });
+  const mejor = [...ultimas].sort((a, b) => a.act.cpg - b.act.cpg)[0];
+  const todasSenales = ultimas.flatMap(u => u.info.out.map(s => ({ media: u.media, ...s })));
+  heroHtml += `
+    <div class="card">
+      <div class="k">Mejor compra ahora (menor CPG) · Señales</div>
+      <div class="big">Media ${mejor.media} <small>${fmtDec(mejor.act.cpg)} CPG · ${fmtMiles(mejor.act.precio)}</small></div>
+      <div class="chips">
+        ${todasSenales.length
+          ? todasSenales.map(s => `<span class="chip ${s.cls}"><strong>${s.media}</strong> · ${s.txt}</span>`).join("")
+          : `<span class="chip">Sin señales de all in (umbral provisional ≤ ${fmtDec(DATOS.config.alerta_cpg)} CPG)</span>`}
+      </div>
+    </div>`;
+  document.getElementById("hero").innerHTML = heroHtml;
+
+  // Tarjetas
+  document.getElementById("tiles").innerHTML = ultimas.map(u => {
+    const s = u.serie;
+    const ant = s.length >= 2 ? s[s.length - 2].cpg : null;
+    const cAnt = fmtPct(u.act.cpg, ant);
+    const img = DATOS.cartas[String(u.media)];
+    const color = COLORES[u.media] || "#3fdc12";
+    const spark = crearSparkline(s, estado.metrica, color);
+    return `
+      <div class="card tile" data-media="${u.media}" title="Haz clic para ver la gráfica de la media ${u.media}">
+        <div class="tile-top">
+          <span class="badge-media"><span class="dot-color" style="background:${color}"></span>Media ${u.media}</span>
+          <span class="${cAnt.cls}" style="font-size:12px;font-weight:700">${cAnt.txt}</span>
+        </div>
+        <div class="tile-body">
+          ${img ? `<img class="carta" src="${img}" alt="Media ${u.media}">` : ""}
+          <div style="min-width:0">
+            <div class="cpg-big">${fmtDec(u.act.cpg)} <small>CPG</small></div>
+            <div class="precio-sub">${fmtMiles(u.act.precio)} monedas</div>
+            <div class="detalle" title="${u.act.etiqueta}">${u.act.etiqueta}</div>
+            <div class="detalle">Item Score: ${fmtMiles(u.act.itemScore)} · ${u.act.jugadores} jug.</div>
+          </div>
+        </div>
+        ${spark}
+        <div class="meta-row">
+          <span>Mín: ${fmtDec(u.info.min)} · Máx: ${fmtDec(u.info.max)}</span>
+          <span class="ver-link">Ampliar →</span>
+        </div>
+      </div>`;
+  }).join("");
+
+  // Tabla
+  document.getElementById("tabla-body").innerHTML = ultimas.map(u => {
+    const s = u.serie;
+    const ant = s.length >= 2 ? s[s.length - 2].cpg : null;
+    const h24 = valorHace(s, 24, "cpg");
+    const cAnt = fmtPct(u.act.cpg, ant);
+    const c24 = fmtPct(u.act.cpg, h24);
+    return `
+      <tr data-media="${u.media}" title="Haz clic para ver la gráfica de la media ${u.media}">
+        <td><strong>${u.media}</strong></td>
+        <td>${u.act.etiqueta}</td>
+        <td class="num"><strong>${fmtMiles(u.act.precio)}</strong></td>
+        <td class="num">${u.act.jugadores}</td>
+        <td class="num">${u.act.itemScore ? fmtMiles(u.act.itemScore) : "—"}</td>
+        <td class="num"><strong>${fmtDec(u.act.cpg)}</strong></td>
+        <td class="num ${cAnt.cls}">${cAnt.txt}</td>
+        <td class="num ${c24.cls}">${c24.txt}</td>
+        <td class="num">${fmtDec(u.info.min)}</td>
+        <td class="num">${fmtDec(u.info.max)}</td>
+        <td>${u.info.out.map(x => x.txt).join(" · ") || "—"}</td>
+      </tr>`;
+  }).join("");
+
+  // Eventos de clic en índice, tarjetas y filas de la tabla
+  const cardIdx = document.getElementById("card-indice");
+  if (cardIdx) cardIdx.onclick = () => abrirModalIndice();
+  document.querySelectorAll(".tile[data-media], #tabla-body tr[data-media]").forEach(el => {
+    el.onclick = () => abrirModalMedia(Number(el.dataset.media));
+  });
+
+  // Gráfico principal limpio (estilo trading, sin textos montados ni barra de iconos)
+  const campo = estado.metrica;
+  const maxTs = Math.max(...medias.flatMap(m => series[m].map(p => p.ts)));
+  const minTs = estado.horas ? maxTs - estado.horas * 3600 * 1000 : 0;
+
+  // Pills de selección rápida arriba del gráfico
+  const pillsEl = document.getElementById("chart-pills");
+  const idxAct = idx.length ? idx[idx.length - 1].cpg : null;
+  let pillsHtml = `
+    <button class="pill ${estado.vistaGrafico === "indice" ? "active" : ""}" style="--pill-col:#3fdc12" data-vista="indice">
+      <span class="p-dot"></span>Índice${idxAct != null ? ` <span class="p-val">${fmtDec(idxAct)}</span>` : ""}
+    </button>
+    <button class="pill ${estado.vistaGrafico === "todas" ? "active" : ""}" style="--pill-col:#efefef" data-vista="todas">
+      Comparar 84–88
+    </button>`;
+  for (const u of ultimas) {
+    const col = COLORES[u.media] || "#aaa";
+    const valTxt = campo === "cpg" ? fmtDec(u.act.cpg) : fmtMiles(u.act.precio);
+    pillsHtml += `
+      <button class="pill ${estado.vistaGrafico === u.media ? "active" : ""}" style="--pill-col:${col}" data-vista="${u.media}">
+        <span class="p-dot"></span>${u.media} <span class="p-val">${valTxt}</span>
+      </button>`;
+  }
+  pillsEl.innerHTML = pillsHtml;
+  pillsEl.querySelectorAll(".pill").forEach(btn => {
+    btn.onclick = () => {
+      const v = btn.dataset.vista;
+      estado.vistaGrafico = (v === "indice" || v === "todas") ? v : Number(v);
+      render();
+    };
+  });
+
+  let trazas = [];
+  let yTitulo = campo === "cpg" ? "CPG (coins per gem)" : "Precio (monedas)";
+
+  if (estado.vistaGrafico === "indice" && idx.length) {
+    const ptsIdx = idx.filter(p => p.ts >= minTs);
+    document.getElementById("titulo-grafico").textContent = `Índice del fodder · ${nombreFuente}`;
+    yTitulo = "CPG medio (84–89 oro)";
+    trazas = [{
+      name: "Índice del fodder",
+      x: ptsIdx.map(p => p.fecha),
+      y: ptsIdx.map(p => p.cpg),
+      customdata: ptsIdx.map(p => `${fmtDec(p.cpg)} CPG`),
+      hovertemplate: "<b>%{customdata}</b><extra>Índice del fodder</extra>",
+      type: "scatter",
+      mode: ptsIdx.length === 1 ? "markers" : "lines+markers",
+      fill: "tozeroy",
+      fillcolor: "rgba(63,220,18,0.12)",
+      line: { color: "#3fdc12", width: 3, shape: "spline", smoothing: 0.5 },
+      marker: { size: 7, color: "#3fdc12", line: { color: "#050805", width: 1.5 } }
+    }];
+  } else if (typeof estado.vistaGrafico === "number" && series[estado.vistaGrafico]) {
+    const m = estado.vistaGrafico;
+    const pts = series[m].filter(p => p.ts >= minTs);
+    const col = COLORES[m] || "#3fdc12";
+    document.getElementById("titulo-grafico").textContent =
+      `Media ${m} · ${campo === "cpg" ? "Evolución de CPG" : "Evolución de precio"} (${nombreFuente})`;
+    trazas = [{
+      name: `Media ${m}`,
+      x: pts.map(p => p.fecha),
+      y: pts.map(p => p[campo]),
+      customdata: pts.map(p => `${fmtMiles(p.precio)} monedas · ${fmtDec(p.cpg)} CPG`),
+      hovertemplate: "<b>%{customdata}</b><extra>Media " + m + "</extra>",
+      type: "scatter",
+      mode: pts.length === 1 ? "markers" : "lines+markers",
+      fill: "tozeroy",
+      fillcolor: col + "20",
+      line: { color: col, width: 3, shape: "spline", smoothing: 0.5 },
+      marker: { size: 7, color: col, line: { color: "#050805", width: 1.5 } }
+    }];
+  } else {
+    document.getElementById("titulo-grafico").textContent =
+      campo === "cpg" ? `Comparativa de CPG (${nombreFuente})` : `Comparativa de precios (${nombreFuente})`;
+    trazas = medias.map(m => {
+      const pts = series[m].filter(p => p.ts >= minTs);
+      const col = COLORES[m] || "#aaa";
+      return {
+        name: `Media ${m}`,
+        x: pts.map(p => p.fecha),
+        y: pts.map(p => p[campo]),
+        customdata: pts.map(p => `${fmtMiles(p.precio)} · ${fmtDec(p.cpg)} CPG`),
+        hovertemplate: "%{customdata}<extra>Media " + m + "</extra>",
+        type: "scatter",
+        mode: pts.length === 1 ? "markers" : "lines+markers",
+        visible: (m >= 84 && m <= 88) ? true : "legendonly",
+        line: { color: col, width: 2.6, shape: "spline", smoothing: 0.45 },
+        marker: { size: 6, color: col, line: { color: "#050805", width: 1.2 } }
+      };
+    });
+  }
+
+  if (typeof Plotly !== "undefined") {
+    const capasEv = capasEventosPlotly(obtenerEventos(), minTs, maxTs);
+    Plotly.newPlot("grafico", trazas, {
+      paper_bgcolor: "transparent",
+      plot_bgcolor: "transparent",
+      font: { color: "#d8dcd8", family: "system-ui, sans-serif", size: 12 },
+      margin: { t: 22, r: 18, b: 38, l: 56 },
+      xaxis: {
+        showgrid: false,
+        linecolor: "rgba(255,255,255,0.10)",
+        tickfont: { color: "#8c948c" }
+      },
+      yaxis: {
+        gridcolor: "rgba(255,255,255,0.06)",
+        zeroline: false,
+        linecolor: "transparent",
+        tickfont: { color: "#8c948c" },
+        title: { text: yTitulo, font: { size: 12, color: "#8c948c" } }
+      },
+      showlegend: estado.vistaGrafico === "todas",
+      legend: { orientation: "h", y: -0.18, font: { size: 12 } },
+      hovermode: "x unified",
+      hoverlabel: {
+        bgcolor: "#0d120d",
+        bordercolor: "rgba(63,220,18,0.45)",
+        font: { color: "#efefef", size: 12 }
+      },
+      shapes: capasEv.shapes,
+      annotations: capasEv.annotations
+    }, { responsive: true, displayModeBar: false });
+  }
+
+  // Diario de eventos (tabla + reacción del índice)
+  const eventos = obtenerEventos();
+  const evBody = document.getElementById("eventos-body");
+  if (!eventos.length) {
+    evBody.innerHTML = `<tr><td colspan="8" style="color:var(--muted);text-align:center;padding:16px">Todavía no hay eventos en el diario. Añade una promo, SBC o cambio de EA arriba para ver su línea en los gráficos y la reacción del índice.</td></tr>`;
+  } else {
+    evBody.innerHTML = [...eventos].reverse().map(ev => {
+      const col = EV_COLORES[ev.tipo] || "#9c9c9c";
+      const r = reaccionIndice(idx, ev.fecha);
+      const c24 = fmtPct(r.h24, r.base);
+      const c3d = fmtPct(r.d3, r.base);
+      const c7d = fmtPct(r.d7, r.base);
+      return `
+        <tr>
+          <td style="white-space:nowrap">${ev.fecha}</td>
+          <td><span class="ev-badge" style="color:${col};border-color:${col}55;background:${col}18">${ev.tipo}</span></td>
+          <td><strong>${ev.titulo}</strong>${ev.nota ? `<div class="detalle">${ev.nota}</div>` : ""}</td>
+          <td class="num">${r.base != null ? fmtDec(r.base) + " CPG" : "—"}</td>
+          <td class="num ${c24.cls}">${c24.txt}</td>
+          <td class="num ${c3d.cls}">${c3d.txt}</td>
+          <td class="num ${c7d.cls}">${c7d.txt}</td>
+          <td class="num"><button class="btn-del" data-del-ev="${ev.id}" title="Eliminar evento">✕</button></td>
+        </tr>`;
+    }).join("");
+    evBody.querySelectorAll("[data-del-ev]").forEach(btn => {
+      btn.onclick = () => { borrarEvento(btn.dataset.delEv); render(); };
+    });
+  }
+
+  // Botón copiar post para X
+  document.getElementById("btn-copiar").onclick = () => {
+    const lineas = [`📊 Mercado del fodder FC 27 (${ultima})`, ""];
+    if (idx.length) {
+      const act = idx[idx.length - 1];
+      lineas.push(`Índice del fodder: ${fmtDec(act.cpg)} CPG`);
+    }
+    lineas.push(`Mejor media: ${mejor.media} (${mejor.act.etiqueta}) · ${fmtDec(mejor.act.cpg)} CPG`);
+    lineas.push("");
+    for (const u of ultimas.filter(x => x.media >= 84 && x.media <= 89)) {
+      lineas.push(`• ${u.media}: ${fmtMiles(u.act.precio)} (${fmtDec(u.act.cpg)} CPG)`);
+    }
+    lineas.push("", "Datos: FUTBIN #FC27 #UltimateTeam");
+    navigator.clipboard.writeText(lineas.join("\n")).then(() => {
+      const b = document.getElementById("btn-copiar");
+      b.textContent = "¡Copiado!";
+      setTimeout(() => b.textContent = "Copiar post para X", 1800);
+    });
+  };
+
+  // Botón descargar imagen PNG 1200x675 para X
+  document.getElementById("btn-imagen-x").onclick = () => {
+    descargarImagenX({ ultima, idx, ultimas, mejor, plataforma: estado.fuente });
+  };
+}
+
+let modalEstado = { tipo: "media", media: null, metrica: "precio" };
+
+function configurarBotonesModal(op1Val, op1Txt, op2Val, op2Txt, activoVal) {
+  const seg = document.getElementById("modal-seg-metrica");
+  seg.innerHTML = `
+    <button data-val="${op1Val}" aria-pressed="${activoVal === op1Val}">${op1Txt}</button>
+    <button data-val="${op2Val}" aria-pressed="${activoVal === op2Val}">${op2Txt}</button>
+  `;
+  seg.querySelectorAll("button").forEach(b => b.onclick = () => {
+    modalEstado.metrica = b.dataset.val;
+    seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    renderModalActual();
+  });
+}
+
+function abrirModalMedia(media) {
+  modalEstado = { tipo: "media", media, metrica: "precio" };
+  configurarBotonesModal("precio", "Precio (monedas)", "cpg", "CPG (coins/gem)", "precio");
+  document.getElementById("modal-media").classList.add("open");
+  renderModalActual();
+}
+
+function abrirModalIndice() {
+  modalEstado = { tipo: "indice", media: null, metrica: "cpg" };
+  configurarBotonesModal("cpg", "CPG medio", "base100", "Base 100", "cpg");
+  document.getElementById("modal-media").classList.add("open");
+  renderModalActual();
+}
+
+function rrect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function descargarImagenX({ ultima, idx, ultimas, mejor, plataforma }) {
+  const W = 1200, H = 675;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+
+  const dibujar = (logoImg) => {
+    // Fondo oscuro con resplandor verde neón
+    ctx.fillStyle = "#050805";
+    ctx.fillRect(0, 0, W, H);
+    const glow = ctx.createRadialGradient(180, 60, 20, 180, 60, 520);
+    glow.addColorStop(0, "rgba(63, 220, 18, 0.16)");
+    glow.addColorStop(1, "rgba(5, 8, 5, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    // Línea superior verde neón
+    const topGrad = ctx.createLinearGradient(0, 0, W * 0.65, 0);
+    topGrad.addColorStop(0, "#3fdc12");
+    topGrad.addColorStop(0.6, "#2c8a30");
+    topGrad.addColorStop(1, "rgba(44,138,48,0)");
+    ctx.fillStyle = topGrad;
+    ctx.fillRect(0, 0, W, 5);
+
+    // Cabecera: logo + título + fecha
+    let titleX = 48;
+    if (logoImg) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(82, 68, 34, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(logoImg, 48, 34, 68, 68);
+      ctx.restore();
+      ctx.strokeStyle = "#3fdc12";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(82, 68, 34, 0, Math.PI * 2);
+      ctx.stroke();
+      titleX = 132;
+    }
+
+    ctx.fillStyle = "#efefef";
+    ctx.font = "800 32px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.fillText("MERCADO DEL ", titleX, 66);
+    const wPre = ctx.measureText("MERCADO DEL ").width;
+    ctx.fillStyle = "#3fdc12";
+    ctx.fillText("FODDER · FC 27", titleX + wPre, 66);
+
+    ctx.fillStyle = "#9c9c9c";
+    ctx.font = "500 17px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.fillText(`${plataforma} · Solo oro · ${ultima} · Datos: FUTBIN`, titleX, 94);
+
+    // Tarjeta izquierda superior: Índice del fodder
+    rrect(ctx, 48, 124, 540, 128, 16);
+    ctx.fillStyle = "#111611";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(63,220,18,0.35)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#9c9c9c";
+    ctx.font = "700 13px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.fillText(`ÍNDICE DEL FODDER (MEDIAS ${DATOS.config.cesta_indice.join("-")})`, 72, 154);
+
+    if (idx.length) {
+      const act = idx[idx.length - 1];
+      const base100 = (act.cpg / idx[0].cpg) * 100;
+      const ant = idx.length >= 2 ? idx[idx.length - 2].cpg : null;
+      const h24 = valorHace(idx, 24, "cpg");
+      const cAnt = fmtPct(act.cpg, ant);
+      const c24 = fmtPct(act.cpg, h24);
+
+      ctx.fillStyle = "#6cf03f";
+      ctx.font = "800 48px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      const mainVal = fmtDec(act.cpg);
+      ctx.fillText(mainVal, 72, 208);
+      const wVal = ctx.measureText(mainVal).width;
+
+      ctx.fillStyle = "#9c9c9c";
+      ctx.font = "600 20px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      ctx.fillText(` CPG  ·  Base 100: ${fmtDec(base100, 1)}`, 72 + wVal, 206);
+
+      ctx.font = "600 15px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      ctx.fillStyle = "#9c9c9c";
+      ctx.fillText("vs anterior: ", 72, 236);
+      const w1 = ctx.measureText("vs anterior: ").width;
+      ctx.fillStyle = cAnt.cls === "down" ? "#3fdc12" : (cAnt.cls === "up" ? "#eb6263" : "#d0d0d0");
+      ctx.fillText(cAnt.txt, 72 + w1, 236);
+
+      const x2 = 240;
+      ctx.fillStyle = "#9c9c9c";
+      ctx.fillText("vs 24 h: ", x2, 236);
+      const w2 = ctx.measureText("vs 24 h: ").width;
+      ctx.fillStyle = c24.cls === "down" ? "#3fdc12" : (c24.cls === "up" ? "#eb6263" : "#d0d0d0");
+      ctx.fillText(c24.txt, x2 + w2, 236);
+    }
+
+    // Tarjeta derecha superior: Mejor compra ahora
+    rrect(ctx, 612, 124, 540, 128, 16);
+    ctx.fillStyle = "#111611";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.12)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#9c9c9c";
+    ctx.font = "700 13px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.fillText("MEJOR COMPRA AHORA (MENOR CPG)", 636, 154);
+
+    if (mejor) {
+      ctx.fillStyle = "#efefef";
+      ctx.font = "800 44px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      const tMej = `Media ${mejor.media}`;
+      ctx.fillText(tMej, 636, 206);
+      const wM = ctx.measureText(tMej).width;
+
+      ctx.fillStyle = "#6cf03f";
+      ctx.font = "700 28px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      ctx.fillText(`  ${fmtDec(mejor.act.cpg)} CPG`, 636 + wM, 204);
+
+      ctx.fillStyle = "#9c9c9c";
+      ctx.font = "600 16px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      ctx.fillText(`${fmtMiles(mejor.act.precio)} monedas · ${mejor.act.etiqueta}`, 636, 236);
+    }
+
+    // Bloque inferior izquierdo: Grid 2x3 de medias 84–89
+    const cesta = ultimas.filter(u => u.media >= 84 && u.media <= 89);
+    const gx = 48, gy = 274, cw = 172, ch = 158, gap = 12;
+    cesta.slice(0, 6).forEach((u, i) => {
+      const colIdx = i % 3;
+      const rowIdx = Math.floor(i / 3);
+      const x = gx + colIdx * (cw + gap);
+      const y = gy + rowIdx * (ch + gap);
+      const col = COLORES[u.media] || "#3fdc12";
+      const ant = u.serie.length >= 2 ? u.serie[u.serie.length - 2].cpg : null;
+      const cAnt = fmtPct(u.act.cpg, ant);
+
+      rrect(ctx, x, y, cw, ch, 14);
+      ctx.fillStyle = "#111611";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.10)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Barra de color superior de la media
+      ctx.fillStyle = col;
+      rrect(ctx, x + 14, y + 14, 28, 4, 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#efefef";
+      ctx.font = "800 18px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      ctx.fillText(`Media ${u.media}`, x + 14, y + 42);
+
+      ctx.fillStyle = "#6cf03f";
+      ctx.font = "800 30px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      ctx.fillText(fmtDec(u.act.cpg), x + 14, y + 84);
+      ctx.fillStyle = "#8c948c";
+      ctx.font = "600 13px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      ctx.fillText("CPG", x + 14 + ctx.measureText(fmtDec(u.act.cpg)).width + 6, y + 82);
+
+      ctx.fillStyle = "#efefef";
+      ctx.font = "700 17px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      ctx.fillText(`${fmtMiles(u.act.precio)}`, x + 14, y + 114);
+
+      ctx.fillStyle = cAnt.cls === "down" ? "#3fdc12" : (cAnt.cls === "up" ? "#eb6263" : "#8c948c");
+      ctx.font = "700 13px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      ctx.fillText(cAnt.txt, x + 14, y + 140);
+    });
+
+    // Bloque inferior derecho: Gráfica limpia del Índice del fodder
+    const bx = 612, by = 274, bw = 540, bh = 328;
+    rrect(ctx, bx, by, bw, bh, 16);
+    ctx.fillStyle = "#111611";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.10)";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#9c9c9c";
+    ctx.font = "700 13px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.fillText("EVOLUCIÓN DEL ÍNDICE DEL FODDER (CPG)", bx + 22, by + 28);
+
+    if (idx.length) {
+      const px = bx + 54, py = by + 54, pw = bw - 82, ph = bh - 102;
+      const vals = idx.map(p => p.cpg);
+      const vMin = Math.min(...vals);
+      const vMax = Math.max(...vals);
+      const pad = (vMax - vMin) * 0.25 || 0.05;
+      const yMin = vMin - pad, yMax = vMax + pad;
+
+      // Líneas horizontales sutiles
+      ctx.strokeStyle = "rgba(255,255,255,0.06)";
+      ctx.lineWidth = 1;
+      ctx.fillStyle = "#8c948c";
+      ctx.font = "500 12px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      for (let k = 0; k <= 3; k++) {
+        const y = py + (k / 3) * ph;
+        const val = yMax - (k / 3) * (yMax - yMin);
+        ctx.beginPath();
+        ctx.moveTo(px, y);
+        ctx.lineTo(px + pw, y);
+        ctx.stroke();
+        ctx.fillText(fmtDec(val), bx + 16, y + 4);
+      }
+
+      const coords = idx.map((p, i) => ({
+        x: idx.length === 1 ? px + pw / 2 : px + (i / (idx.length - 1)) * pw,
+        y: py + (1 - (p.cpg - yMin) / (yMax - yMin)) * ph,
+        p
+      }));
+
+      // Área degradada
+      if (coords.length > 1) {
+        const areaGrad = ctx.createLinearGradient(0, py, 0, py + ph);
+        areaGrad.addColorStop(0, "rgba(63, 220, 18, 0.28)");
+        areaGrad.addColorStop(1, "rgba(63, 220, 18, 0.0)");
+        ctx.beginPath();
+        ctx.moveTo(coords[0].x, py + ph);
+        coords.forEach(c => ctx.lineTo(c.x, c.y));
+        ctx.lineTo(coords[coords.length - 1].x, py + ph);
+        ctx.closePath();
+        ctx.fillStyle = areaGrad;
+        ctx.fill();
+
+        // Línea principal
+        ctx.beginPath();
+        coords.forEach((c, i) => i === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y));
+        ctx.strokeStyle = "#3fdc12";
+        ctx.lineWidth = 3.5;
+        ctx.lineJoin = "round";
+        ctx.stroke();
+      }
+
+      // Puntos
+      coords.forEach((c, i) => {
+        const esUlt = i === coords.length - 1;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, esUlt ? 6.5 : 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#3fdc12";
+        ctx.fill();
+        ctx.strokeStyle = esUlt ? "#ffffff" : "#050805";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+
+      // Fechas inicio y fin
+      ctx.fillStyle = "#8c948c";
+      ctx.font = "500 12px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      ctx.fillText(idx[0].fecha.slice(5), px, py + ph + 24);
+      const endLbl = idx[idx.length - 1].fecha.slice(5);
+      ctx.fillText(endLbl, px + pw - ctx.measureText(endLbl).width, py + ph + 24);
+    }
+
+    // Pie
+    ctx.fillStyle = "#6c746c";
+    ctx.font = "500 14px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.fillText("CPG = Coins Per Gem (monedas por gema de Item Score) · Fuente: FUTBIN", 48, 646);
+    const tags = "#FC27 #UltimateTeam";
+    ctx.fillStyle = "#3fdc12";
+    ctx.font = "700 15px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    ctx.fillText(tags, W - 48 - ctx.measureText(tags).width, 646);
+
+    // Descargar PNG
+    const link = document.createElement("a");
+    link.download = `fodder-fc27-${ultima.replace(" ", "_").replace(":", "")}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  };
+
+  if (DATOS.logo_data) {
+    const img = new Image();
+    img.onload = () => dibujar(img);
+    img.onerror = () => dibujar(null);
+    img.src = DATOS.logo_data;
+  } else {
+    dibujar(null);
+  }
+}
+
+function renderModalActual() {
+  if (modalEstado.tipo === "indice") renderModalIndice();
+  else renderModalMedia();
+}
+
+function cerrarModalMedia() {
+  document.getElementById("modal-media").classList.remove("open");
+}
+
+function renderModalIndice() {
+  const series = construirSeriesFutbin(estado.fuente);
+  const idx = calcularIndice(series, DATOS.config.cesta_indice);
+  if (!idx.length) return;
+
+  const base = idx[0].cpg;
+  const pts = idx.map(p => ({ ...p, base100: (p.cpg / base) * 100 }));
+  const act = pts[pts.length - 1];
+  const cpgs = pts.map(p => p.cpg);
+  const b100s = pts.map(p => p.base100);
+  const nombreFuente = `FUTBIN · ${estado.fuente}`;
+
+  const imgEl = document.getElementById("modal-carta");
+  imgEl.style.display = "none";
+
+  document.getElementById("modal-titulo").textContent = "Índice del fodder · Evolución general";
+  document.getElementById("modal-sub").textContent =
+    `${nombreFuente} · Cesta medias ${DATOS.config.cesta_indice.join("-")} (solo oro) · ${pts.length} captura(s)`;
+  document.getElementById("modal-th-etiqueta").textContent = "Base 100";
+
+  document.getElementById("modal-chips").innerHTML = `
+    <span class="chip">Ahora: <strong>${fmtDec(act.cpg)} CPG</strong> (base 100: ${fmtDec(act.base100, 1)})</span>
+    <span class="chip good">Mín: <strong>${fmtDec(Math.min(...cpgs))} CPG</strong> (${fmtDec(Math.min(...b100s), 1)})</span>
+    <span class="chip bad">Máx: <strong>${fmtDec(Math.max(...cpgs))} CPG</strong> (${fmtDec(Math.max(...b100s), 1)})</span>
+  `;
+
+  document.getElementById("modal-tabla").innerHTML = [...pts].reverse().map(p => `
+    <tr>
+      <td>${p.fecha}</td>
+      <td>${fmtDec(p.base100, 1)}</td>
+      <td class="num">—</td>
+      <td class="num"><strong>${fmtDec(p.cpg)}</strong></td>
+    </tr>
+  `).join("");
+
+  const campo = modalEstado.metrica;
+  const trazas = [{
+    name: campo === "cpg" ? "Índice del fodder (CPG)" : "Índice del fodder (Base 100)",
+    x: pts.map(p => p.fecha),
+    y: pts.map(p => p[campo]),
+    customdata: pts.map(p => `${fmtDec(p.cpg)} CPG · Base 100: ${fmtDec(p.base100, 1)}`),
+    text: pts.map((p, i) =>
+      (i === pts.length - 1 || pts.length <= 6)
+        ? (campo === "cpg" ? fmtDec(p.cpg) : fmtDec(p.base100, 1))
+        : ""
+    ),
+    hovertemplate: "%{x}<br>%{customdata}<extra></extra>",
+    type: "scatter",
+    mode: pts.length === 1 ? "markers+text" : "lines+markers+text",
+    textposition: "top center",
+    textfont: { size: 11, color: "#6cf03f" },
+    fill: "tozeroy",
+    fillcolor: "rgba(63,220,18,0.12)",
+    line: { color: "#3fdc12", width: 3, shape: "spline", smoothing: 0.5 },
+    marker: { size: 7, color: "#3fdc12", line: { color: "#050805", width: 1.5 } }
+  }];
+
+  if (typeof Plotly !== "undefined") {
+    const capasEv = capasEventosPlotly(obtenerEventos(), pts[0].ts - 3600 * 1000, pts[pts.length - 1].ts);
+    Plotly.newPlot("modal-grafico", trazas, {
+      paper_bgcolor: "transparent",
+      plot_bgcolor: "transparent",
+      font: { color: "#d8dcd8", family: "system-ui, sans-serif", size: 12 },
+      margin: { t: 22, r: 16, b: 36, l: 58 },
+      xaxis: { showgrid: false, linecolor: "rgba(255,255,255,0.10)", tickfont: { color: "#8c948c" } },
+      yaxis: {
+        gridcolor: "rgba(255,255,255,0.06)",
+        zeroline: false,
+        linecolor: "transparent",
+        tickfont: { color: "#8c948c" },
+        title: { text: campo === "cpg" ? "CPG medio (coins/gem)" : "Base 100 (inicio = 100)", font: { size: 12, color: "#8c948c" } }
+      },
+      showlegend: false,
+      hovermode: "x unified",
+      hoverlabel: { bgcolor: "#0d120d", bordercolor: "rgba(63,220,18,0.45)", font: { color: "#efefef", size: 12 } },
+      shapes: capasEv.shapes,
+      annotations: capasEv.annotations
+    }, { responsive: true, displayModeBar: false });
+  }
+}
+
+function renderModalMedia() {
+  const m = modalEstado.media;
+  if (m == null) return;
+  const series = construirSeriesFutbin(estado.fuente);
+  const pts = series[m] || [];
+  if (!pts.length) return;
+
+  const nombreFuente = `FUTBIN · ${estado.fuente}`;
+  const act = pts[pts.length - 1];
+  const precios = pts.map(p => p.precio);
+  const cpgs = pts.map(p => p.cpg);
+
+  const imgEl = document.getElementById("modal-carta");
+  const imgSrc = DATOS.cartas[String(m)];
+  if (imgSrc) {
+    imgEl.src = imgSrc;
+    imgEl.style.display = "block";
+  } else {
+    imgEl.style.display = "none";
+  }
+
+  document.getElementById("modal-titulo").textContent = `Media ${m} · Evolución`;
+  document.getElementById("modal-sub").textContent = `${nombreFuente} · ${pts.length} captura(s)`;
+  document.getElementById("modal-th-etiqueta").textContent = "Carta más rentable";
+
+  document.getElementById("modal-chips").innerHTML = `
+    <span class="chip">Ahora: <strong>${fmtMiles(act.precio)}</strong> (${fmtDec(act.cpg)} CPG)</span>
+    <span class="chip good">Mín: <strong>${fmtMiles(Math.min(...precios))}</strong> · ${fmtDec(Math.min(...cpgs))} CPG</span>
+    <span class="chip bad">Máx: <strong>${fmtMiles(Math.max(...precios))}</strong> · ${fmtDec(Math.max(...cpgs))} CPG</span>
+  `;
+
+  // Tabla del historial (más reciente arriba)
+  document.getElementById("modal-tabla").innerHTML = [...pts].reverse().map(p => `
+    <tr>
+      <td>${p.fecha}</td>
+      <td>${p.etiqueta}</td>
+      <td class="num"><strong>${fmtMiles(p.precio)}</strong></td>
+      <td class="num">${fmtDec(p.cpg)}</td>
+    </tr>
+  `).join("");
+
+  // Gráfica individual
+  const campo = modalEstado.metrica;
+  const color = COLORES[m] || "#3fdc12";
+  const trazas = [{
+    name: `${nombreFuente}`,
+    x: pts.map(p => p.fecha),
+    y: pts.map(p => p[campo]),
+    text: pts.map(p => `${p.etiqueta} · ${fmtMiles(p.precio)} monedas · ${fmtDec(p.cpg)} CPG`),
+    hovertemplate: "%{x}<br>%{text}<extra></extra>",
+    type: "scatter",
+    mode: pts.length === 1 ? "markers" : "lines+markers",
+    fill: "tozeroy",
+    fillcolor: color + "20",
+    line: { color, width: 3, shape: "spline", smoothing: 0.5 },
+    marker: { size: 7, color, line: { color: "#050805", width: 1.5 } }
+  }];
+
+  if (typeof Plotly !== "undefined") {
+    const capasEv = capasEventosPlotly(obtenerEventos(), pts[0].ts - 3600 * 1000, pts[pts.length - 1].ts);
+    Plotly.newPlot("modal-grafico", trazas, {
+      paper_bgcolor: "transparent",
+      plot_bgcolor: "transparent",
+      font: { color: "#d8dcd8", family: "system-ui, sans-serif", size: 12 },
+      margin: { t: 22, r: 16, b: 36, l: 58 },
+      xaxis: { showgrid: false, linecolor: "rgba(255,255,255,0.10)", tickfont: { color: "#8c948c" } },
+      yaxis: {
+        gridcolor: "rgba(255,255,255,0.06)",
+        zeroline: false,
+        linecolor: "transparent",
+        tickfont: { color: "#8c948c" },
+        title: { text: campo === "precio" ? "Precio (monedas)" : "CPG (coins per gem)", font: { size: 12, color: "#8c948c" } }
+      },
+      showlegend: false,
+      hovermode: "x unified",
+      hoverlabel: { bgcolor: "#0d120d", bordercolor: "rgba(63,220,18,0.45)", font: { color: "#efefef", size: 12 } },
+      shapes: capasEv.shapes,
+      annotations: capasEv.annotations
+    }, { responsive: true, displayModeBar: false });
+  }
+}
+
+document.getElementById("modal-cerrar").onclick = cerrarModalMedia;
+document.getElementById("modal-media").onclick = e => {
+  if (e.target.id === "modal-media") cerrarModalMedia();
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") cerrarModalMedia();
+});
+
+// Inicializar fecha del formulario de eventos a la hora actual
+(function initFechaEv() {
+  const d = new Date();
+  const z = n => String(n).padStart(2, "0");
+  document.getElementById("ev-fecha").value =
+    `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`;
+})();
+
+document.getElementById("form-evento").onsubmit = e => {
+  e.preventDefault();
+  const fechaRaw = document.getElementById("ev-fecha").value;
+  const tipo = document.getElementById("ev-tipo").value;
+  const titulo = document.getElementById("ev-titulo").value.trim();
+  const nota = document.getElementById("ev-nota").value.trim();
+  if (!fechaRaw || !titulo) return;
+  guardarEventoLocal({
+    id: "ev-" + Date.now(),
+    fecha: fechaRaw.replace("T", " "),
+    tipo,
+    titulo,
+    nota
+  });
+  document.getElementById("ev-titulo").value = "";
+  document.getElementById("ev-nota").value = "";
+  render();
+};
+
+document.getElementById("chk-ver-eventos").onchange = e => {
+  estado.mostrarEventos = e.target.checked;
+  render();
+  if (document.getElementById("modal-media").classList.contains("open")) renderModalActual();
+};
+
+document.getElementById("btn-exportar-ev").onclick = () => {
+  const blob = new Blob([JSON.stringify(obtenerEventos(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "eventos.json";
+  a.click();
+};
+
+document.querySelectorAll("#seg-fuente button").forEach(b => b.onclick = () => {
+  estado.fuente = b.dataset.val;
+  render();
+});
+document.querySelectorAll("#seg-metrica button").forEach(b => b.onclick = () => {
+  estado.metrica = b.dataset.val;
+  document.querySelectorAll("#seg-metrica button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+});
+document.querySelectorAll("#seg-periodo button").forEach(b => b.onclick = () => {
+  estado.horas = Number(b.dataset.val);
+  document.querySelectorAll("#seg-periodo button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "url_futgg": "https://www.fut.gg/cheapest-by-rating/",
+  "url_futbin": "https://www.futbin.com/27/squad-building-challenges/cheapest-item-score",
+  "plataforma_defecto": "Console",
+  "medias": [83, 84, 85, 86, 87, 88, 89, 90, 91],
+  "cesta_indice": [84, 85, 86, 87, 88, 89],
+  "alerta_cpg": 0.90,
+  "alertas_por_media": {},
+  "hora_inicio": "19:00",
+  "intervalo_horas": 8,
+  "item_score_base": {
+    "83": 410,
+    "84": 830,
+    "85": 2100,
+    "86": 4100,
+    "87": 5500,
+    "88": 8300,
+    "89": 11000,
+    "90": 14000,
+    "91": 19000
+  }
+}
