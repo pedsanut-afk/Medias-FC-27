@@ -430,14 +430,28 @@ def generar_panel(filas_futbin, cfg):
 
 # ---------- 5. Horario cada 8 horas desde las 19:00 ----------
 
-def proxima_ejecucion(ahora, hora_inicio="19:00", intervalo_horas=8):
+def ultima_franja(ahora, hora_inicio="19:00", intervalo_horas=8):
+    """Devuelve la última hora programada (03:00, 11:00 o 19:00) anterior o igual a 'ahora'."""
     hh, mm = map(int, hora_inicio.split(":"))
     ancla = ahora.replace(hour=hh, minute=mm, second=0, microsecond=0)
     while ancla > ahora:
         ancla -= timedelta(hours=intervalo_horas)
-    while ancla <= ahora:
+    while ancla + timedelta(hours=intervalo_horas) <= ahora:
         ancla += timedelta(hours=intervalo_horas)
     return ancla
+
+
+def necesita_captura(cfg, ahora=None):
+    """True si todavía no hay captura desde la última franja (03:00 / 11:00 / 19:00)."""
+    ahora = ahora or datetime.now()
+    franja = ultima_franja(ahora, cfg["hora_inicio"], cfg["intervalo_horas"])
+    filas = leer_csv(HIST_FUTBIN)
+    if not filas:
+        return True
+    ultima_fecha = max(datetime.strptime(r["fecha"], FMT) for r in filas)
+    return ultima_fecha < franja
+def proxima_ejecucion(ahora, hora_inicio="19:00", intervalo_horas=8):
+    return ultima_franja(ahora, hora_inicio, intervalo_horas) + timedelta(hours=intervalo_horas)
 
 
 def publicar_en_github(fecha_str):
@@ -511,10 +525,15 @@ def main():
     parser.add_argument("--solo-panel", action="store_true", help="Regenerar informe y panel sin descargar")
     parser.add_argument("--sin-inicial", action="store_true", help="En modo --bucle, esperar a la próxima hora sin capturar al arrancar")
     parser.add_argument("--sin-push", action="store_true", help="No subir automáticamente a GitHub")
+    parser.add_argument("--si-toca", action="store_true", help="Capturar solo si falta la captura de la franja actual (03:00/11:00/19:00)")
     parser.add_argument("--evento", nargs=3, metavar=("FECHA", "TIPO", "TITULO"), help="Añadir evento al diario")
     args = parser.parse_args()
 
     cfg = cargar_config()
+
+    if args.si_toca and not necesita_captura(cfg):
+        log("Franja actual ya cubierta; no hace falta capturar de nuevo.")
+        return
 
     if args.evento:
         fecha_ev, tipo_ev, titulo_ev = args.evento
