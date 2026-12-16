@@ -176,7 +176,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 <div class="wrap">
   <header>
     <div class="head-left">
-      <img class="logo" src="../img/logo.webp" alt="Logo" onerror="this.style.display='none'">
+      <img class="logo" src="assets/img/logo.webp" alt="Logo" onerror="this.src='../img/logo.webp';this.onerror=()=>this.style.display='none'">
       <div>
         <h1>Medias FC 27 · <span>FUTBIN CPG</span></h1>
         <p class="sub" id="subtitulo">Cargando datos...</p>
@@ -321,7 +321,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   </div>
 </div>
 
-<script src="../lib/plotly.min.js"></script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>if (typeof Plotly === "undefined") { document.write('<script src="../lib/plotly.min.js"><\/script>'); }</script>
 <script>
 const DATOS = /*__DATOS__*/null;
 const COLORES = {

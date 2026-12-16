@@ -32,6 +32,7 @@ EVENTOS_FILE = DATOS / "eventos.json"
 LOG = DATOS / "registro.log"
 PLANTILLA = AQUI / "plantilla_panel.html"
 PANEL = AQUI / "panel_futgg.html"
+INDEX = AQUI / "index.html"
 INFORME = AQUI / "informe_futgg.md"
 
 CAMPOS_FUTBIN = ["fecha", "plataforma", "media", "tipo", "precio", "jugadores", "item_score", "cpg"]
@@ -373,15 +374,24 @@ def generar_panel(filas_futbin, cfg):
     if not PLANTILLA.exists():
         log("Aviso: falta plantilla_panel.html, no se pudo generar el panel.")
         return
-    cartas_dir = RAIZ / "img" / "cartas"
+    cartas_local = AQUI / "assets" / "img" / "cartas"
+    if cartas_local.exists():
+        cartas_dir = cartas_local
+        prefijo_cartas = "assets/img/cartas"
+    else:
+        cartas_dir = RAIZ / "img" / "cartas"
+        prefijo_cartas = "../img/cartas"
+
     cartas = {}
     if cartas_dir.exists():
         for f in sorted(cartas_dir.glob("*")):
             if f.suffix.lower() in (".webp", ".png", ".jpg", ".jpeg") and f.stem.isdigit():
-                cartas[f.stem] = f"../img/cartas/{f.name}"
+                cartas[f.stem] = f"{prefijo_cartas}/{f.name}"
 
     logo_data = ""
-    logo_path = RAIZ / "img" / "logo.webp"
+    logo_path = AQUI / "assets" / "img" / "logo.webp"
+    if not logo_path.exists():
+        logo_path = RAIZ / "img" / "logo.webp"
     if logo_path.exists():
         b64 = base64.b64encode(logo_path.read_bytes()).decode("ascii")
         logo_data = f"data:image/webp;base64,{b64}"
@@ -414,6 +424,7 @@ def generar_panel(filas_futbin, cfg):
     js = json.dumps(datos, ensure_ascii=False).replace("<", "\\u003c")
     contenido = PLANTILLA.read_text(encoding="utf-8").replace("/*__DATOS__*/null", js)
     PANEL.write_text(contenido, encoding="utf-8")
+    INDEX.write_text(contenido, encoding="utf-8")
 
 
 # ---------- 5. Horario cada 8 horas desde las 19:00 ----------
