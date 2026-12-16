@@ -17,6 +17,7 @@ import csv
 import html as html_lib
 import json
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -439,7 +440,46 @@ def proxima_ejecucion(ahora, hora_inicio="19:00", intervalo_horas=8):
     return ancla
 
 
-def ejecutar_captura(cfg):
+def publicar_en_github(fecha_str):
+    """Hace commit y push automático de los datos y el panel web a GitHub."""
+    if not (AQUI / ".git").exists():
+        return
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+    def run_git(*args):
+        return subprocess.run(
+            ["git", *args],
+            cwd=str(AQUI),
+            capture_output=True,
+            text=True,
+            creationflags=flags,
+            timeout=60,
+        )
+
+    archivos = ["datos/historico_futbin_cpg.csv", "informe_futgg.md", "index.html", "panel_futgg.html"]
+    r_add = run_git("add", *archivos)
+    if r_add.returncode != 0:
+        log(f"Aviso git add: {r_add.stderr.strip()}")
+        return
+
+    r_diff = run_git("diff", "--cached", "--quiet")
+    if r_diff.returncode == 0:
+        log("GitHub: sin cambios nuevos que subir.")
+        return
+
+    r_commit = run_git("commit", "-m", f"Captura automática {fecha_str}")
+    if r_commit.returncode != 0:
+        log(f"Aviso git commit: {r_commit.stderr.strip()}")
+        return
+
+    r_push = run_git("push", "origin", "main")
+    if r_push.returncode == 0:
+        log("GitHub Pages actualizado automáticamente (git push OK).")
+    else:
+        log(f"Aviso git push: {r_push.stderr.strip()}")
+
+
+def ejecutar_captura(cfg, subir_github=True):
     fecha_str = datetime.now().strftime(FMT)
     log(f"Conectando a FUTBIN ({cfg['url_futbin']}) ...")
     html_fb = descargar_html(cfg["url_futbin"])
@@ -458,6 +498,11 @@ def ejecutar_captura(cfg):
     INFORME.write_text(generar_informe(todas_fb, cfg), encoding="utf-8")
     generar_panel(todas_fb, cfg)
     log("Informe y panel actualizados.")
+    if subir_github:
+        try:
+            publicar_en_github(fecha_str)
+        except Exception as exc:
+            log(f"Aviso al subir a GitHub: {exc}")
 
 
 def main():
@@ -465,6 +510,7 @@ def main():
     parser.add_argument("--bucle", action="store_true", help="Quedarse abierto capturando cada 8 h desde las 19:00")
     parser.add_argument("--solo-panel", action="store_true", help="Regenerar informe y panel sin descargar")
     parser.add_argument("--sin-inicial", action="store_true", help="En modo --bucle, esperar a la próxima hora sin capturar al arrancar")
+    parser.add_argument("--sin-push", action="store_true", help="No subir automáticamente a GitHub")
     parser.add_argument("--evento", nargs=3, metavar=("FECHA", "TIPO", "TITULO"), help="Añadir evento al diario")
     args = parser.parse_args()
 
@@ -485,14 +531,15 @@ def main():
         log("Informe y panel regenerados desde el histórico.")
         return
 
+    subir = not args.sin_push
     if not args.bucle:
-        ejecutar_captura(cfg)
+        ejecutar_captura(cfg, subir_github=subir)
         return
 
     log(f"Modo automático iniciado: cada {cfg['intervalo_horas']} h desde las {cfg['hora_inicio']} (Ctrl+C para detener).")
     if not args.sin_inicial:
         try:
-            ejecutar_captura(cfg)
+            ejecutar_captura(cfg, subir_github=subir)
         except Exception as exc:
             log(f"Error en captura inicial: {exc}")
 
@@ -506,7 +553,7 @@ def main():
                 break
             time.sleep(min(restante, 30))
         try:
-            ejecutar_captura(cfg)
+            ejecutar_captura(cfg, subir_github=subir)
         except Exception as exc:
             log(f"Error en captura programada: {exc}")
 
