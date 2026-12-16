@@ -17,7 +17,7 @@ $accion = New-ScheduledTaskAction -Execute $pythonCmd -Argument "`"$scriptPy`" -
 $t1 = New-ScheduledTaskTrigger -Daily -At "19:00"
 $t2 = New-ScheduledTaskTrigger -Daily -At "03:00"
 $t3 = New-ScheduledTaskTrigger -Daily -At "11:00"
-$t4 = New-ScheduledTaskTrigger -AtLogOn
+$t4 = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
 $t4.Delay = "PT45S"
 
 $config = New-ScheduledTaskSettingsSet `
