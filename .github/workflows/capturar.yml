@@ -2,8 +2,8 @@ name: Capturar medias FC 27 (cada 8 h)
 
 on:
   schedule:
-    # 03:00, 11:00 y 19:00 hora España (CET = UTC+1)
-    - cron: "0 2,10,18 * * *"
+    # 03:07, 11:07 y 19:07 hora España (CET = UTC+1; minuto 7 para evitar el atasco de :00 en GitHub)
+    - cron: "7 2,10,18 * * *"
   workflow_dispatch:
 
 permissions:
