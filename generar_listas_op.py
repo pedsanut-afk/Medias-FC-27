@@ -1,20 +1,24 @@
-"""Mercado FC 27 · Generador de listas de Ventas Infladas (OP Selling).
+"""Mercado FC 27 · Generador de listas de Ventas Infladas (OP Selling) desde FUTBIN.
 
-Genera 6 listas de 95 cartas UNICAS (1 copia por jugador) desde fut.gg:
-  - 100k  (~1.050 / carta)
-  - 250k  (~2.630 / carta)
-  - 500k  (~5.260 / carta)
+Genera 6 listas de 95 cartas UNICAS (1 copia por jugador) ordenadas por
+POPULARIDAD en FUTBIN, con el precio real exacto de Console de cada carta:
+  - 100K  (~1.050 / carta)
+  - 250K  (~2.630 / carta)
+  - 500K  (~5.260 / carta)
   - 1M    (~10.525 / carta)
   - 2M    (~21.050 / carta)
   - 5M    (~52.630 / carta)
 
-Si en el rango inicial no hay 95 cartas unicas, amplia el rango automaticamente
-(siguiendo el paso 5 de la guia de OP Selling) hasta completar las 95.
+Uso:
+  python generar_listas_op.py             -> descarga de FUTBIN, genera HTML y sube a GitHub
+  python generar_listas_op.py --sin-push  -> genera localmente sin subir a GitHub
+  python generar_listas_op.py --solo-html -> regenera ventas-infladas.html desde listas_op.json
 """
 import argparse
 import html as html_lib
 import json
 import re
+import subprocess
 import time
 import urllib.error
 import urllib.request
@@ -29,14 +33,14 @@ WEB_OP = AQUI / "ventas-infladas.html"
 
 TAMANO_LISTA = 95
 
-# Presupuesto -> (id, etiqueta, presupuesto, precio_objetivo, rangos_progresivos [(min, max), ...])
+# (id, etiqueta, presupuesto, precio_objetivo, rangos_progresivos [(min, max), ...])
 PRESUPUESTOS = [
-    ("100k", "100K", 100_000, 1_050, [(750, 1_400), (650, 1_700), (500, 2_000)]),
-    ("250k", "250K", 250_000, 2_650, [(2_000, 3_300), (1_700, 3_800), (1_400, 4_500)]),
-    ("500k", "500K", 500_000, 5_250, [(4_200, 6_500), (3_600, 7_500), (3_000, 8_500)]),
-    ("1M",   "1M", 1_000_000, 10_500, [(8_500, 13_000), (7_200, 15_000), (6_000, 17_500)]),
-    ("2M",   "2M", 2_000_000, 21_000, [(16_500, 26_000), (14_000, 31_000), (11_500, 38_000)]),
-    ("5M",   "5M", 5_000_000, 52_500, [(40_000, 68_000), (32_000, 85_000), (25_000, 110_000), (20_000, 140_000)]),
+    ("100k", "100K", 100_000, 1_050, [(750, 1_400), (600, 1_800)]),
+    ("250k", "250K", 250_000, 2_650, [(1_700, 3_800), (1_400, 4_500)]),
+    ("500k", "500K", 500_000, 5_250, [(3_400, 7_800), (2_800, 9_000)]),
+    ("1M",   "1M", 1_000_000, 10_500, [(7_500, 14_500), (6_000, 18_000)]),
+    ("2M",   "2M", 2_000_000, 21_000, [(15_000, 29_000), (12_000, 36_000)]),
+    ("5M",   "5M", 5_000_000, 52_500, [(32_000, 85_000), (24_000, 115_000)]),
 ]
 
 HEADERS = {
@@ -48,60 +52,109 @@ HEADERS = {
     "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
 }
 
-PATRON_CARTA = re.compile(
-    r'eaId:(\d+),overall:(\d+),commonName:"([^"]*)",cardName:"([^"]*)",rarityName:"([^"]*)"'
-    r'[^}]*?url:"([^"]+)",cardImageUrl:"([^"]+)"'
-)
+
+def parsear_km(texto):
+    s = re.sub(r"\s+", "", texto or "").replace(",", "")
+    m = re.match(r"^([\d.]+)([KM]?)$", s, re.I)
+    if not m:
+        return 0
+    return round(float(m.group(1)) * {"": 1, "K": 1000, "M": 1000000}[m.group(2).upper()])
 
 
-def descargar_pagina(min_p, max_p, page):
-    url = f"https://www.fut.gg/players/?page={page}&market_players=true&price__gte={min_p}&price__lte={max_p}"
-    req = urllib.request.Request(url, headers=HEADERS)
-    try:
-        with urllib.request.urlopen(req, timeout=20) as r:
-            return r.read().decode("utf-8", "ignore")
-    except urllib.error.HTTPError as e:
-        if e.code == 404:
-            return ""
-        raise
+def descargar_pagina_futbin(min_p, max_p, page):
+    url = f"https://www.futbin.com/27/players?page={page}&ps_price={min_p}-{max_p}&sort=likes&order=desc"
+    for intento in range(1, 4):
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return r.read().decode("utf-8", "ignore")
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return ""
+            if intento == 3:
+                raise
+            espera = 8 * intento
+            print(f"    (pausa {espera}s por limite HTTP {e.code}...)", flush=True)
+            time.sleep(espera)
+        except Exception:
+            if intento == 3:
+                raise
+            time.sleep(4)
+    return ""
 
 
-def obtener_lista_95(min_max_rangos):
-    vistos_ea = set()
+def parsear_filas_futbin(body):
+    rows = re.findall(r'<tr[^>]*class="[^"]*player-row[^"]*"[^>]*>(.*?)</tr>', body, re.S)
+    cartas = []
+    for r in rows:
+        m_url = re.search(r'href="(/27/player/(\d+)/[^"]+)"', r)
+        m_name = re.search(r'table-player-name[^>]*>([^<]+)<', r)
+        m_rat = re.search(r'playercard-s-27-rating[^>]*>\s*(\d+)', r)
+        m_img = re.search(
+            r'class="playercard-s-base-img[^"]*"[^>]*src="([^"]+)"|src="([^"]+)"[^>]*class="playercard-s-base-img',
+            r,
+        )
+        prices = re.findall(r'class="[^"]*price[^"]*"[^>]*>\s*([^<\s][^<]{0,18})<', r, re.I)
+        m_pop = re.search(r'table-popularity[^>]*>.*?(-?\d+)', r, re.S)
+
+        if not (m_url and m_name and m_rat and prices):
+            continue
+        precio_ps = parsear_km(prices[0])
+        if precio_ps < 200:
+            continue
+        pop = int(m_pop.group(1)) if m_pop else 0
+        img_url = (m_img.group(1) or m_img.group(2)) if m_img else ""
+        nombre = html_lib.unescape(m_name.group(1).strip())
+        cartas.append({
+            "id": m_url.group(2),
+            "nombre": nombre,
+            "media": int(m_rat.group(1)),
+            "rareza": f"Pop. {pop}",
+            "pop": pop,
+            "precio": precio_ps,
+            "url": "https://www.futbin.com" + m_url.group(1),
+            "img": img_url,
+        })
+    return cartas
+
+
+def obtener_lista_95_futbin(min_max_rangos):
+    vistos_id = set()
     vistos_nombre = set()
     cartas = []
     rango_usado = min_max_rangos[0]
 
-    for mn, mx in min_max_rangos:
-        rango_usado = (mn, mx)
-        for page in range(1, 8):
+    # Primera pasada: solo cartas con popularidad > 10 (regla de la guia)
+    # Si al ampliar rangos aun faltan para llegar a 95, aceptamos popularidad >= 0 en la ultima pasada.
+    for min_pop in (10, 0):
+        for mn, mx in min_max_rangos:
             if len(cartas) >= TAMANO_LISTA:
                 break
-            body = descargar_pagina(mn, mx, page)
-            if not body:
-                break
-            encontradas = PATRON_CARTA.findall(body)
-            if not encontradas:
-                break
-            for ea_id, ovr, common, card_name, rarity, rel_url, img_url in encontradas:
+            rango_usado = (mn, mx)
+            for page in range(1, 7):
                 if len(cartas) >= TAMANO_LISTA:
                     break
-                nombre = html_lib.unescape((card_name or common).strip())
-                clave_nombre = nombre.lower()
-                # Regla OP Selling: 1 sola copia de cada jugador (no repetir jugador)
-                if ea_id in vistos_ea or clave_nombre in vistos_nombre:
-                    continue
-                vistos_ea.add(ea_id)
-                vistos_nombre.add(clave_nombre)
-                cartas.append({
-                    "id": ea_id,
-                    "nombre": nombre,
-                    "media": int(ovr),
-                    "rareza": html_lib.unescape(rarity.strip()),
-                    "url": "https://www.fut.gg" + rel_url,
-                    "img": img_url,
-                })
-            time.sleep(0.15)
+                body = descargar_pagina_futbin(mn, mx, page)
+                if not body:
+                    break
+                encontradas = parsear_filas_futbin(body)
+                if not encontradas:
+                    break
+                for c in encontradas:
+                    if len(cartas) >= TAMANO_LISTA:
+                        break
+                    if c["pop"] <= min_pop and min_pop > 0:
+                        continue
+                    clave_nom = c["nombre"].lower()
+                    if c["id"] in vistos_id or clave_nom in vistos_nombre:
+                        continue
+                    vistos_id.add(c["id"])
+                    vistos_nombre.add(clave_nom)
+                    cartas.append(c)
+                # Si la ultima carta de la pagina ya bajo de min_pop (ordenado desc), pasamos al siguiente rango
+                if min_pop > 0 and encontradas[-1]["pop"] <= min_pop:
+                    break
+                time.sleep(3.0)
         if len(cartas) >= TAMANO_LISTA:
             break
 
@@ -116,9 +169,43 @@ def generar_html(datos):
     WEB_OP.write_text(html, encoding="utf-8")
 
 
+def publicar_en_github(fecha_str):
+    if not (AQUI / ".git").exists():
+        return
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+    def run_git(*args):
+        return subprocess.run(
+            ["git", *args],
+            cwd=str(AQUI),
+            capture_output=True,
+            text=True,
+            creationflags=flags,
+            timeout=60,
+        )
+
+    # Sincronizar primero por si GitHub Actions subio capturas de medias
+    run_git("pull", "--rebase", "--autostash", "origin", "main")
+    run_git("add", "datos/listas_op.json", "ventas-infladas.html")
+    if run_git("diff", "--cached", "--quiet").returncode == 0:
+        print("GitHub: sin cambios nuevos en listas OP.")
+        return
+    r_c = run_git("commit", "-m", f"Actualizar listas Ventas Infladas (FUTBIN) {fecha_str}")
+    if r_c.returncode != 0:
+        print("Aviso git commit:", r_c.stderr.strip())
+        return
+    r_p = run_git("push", "origin", "main")
+    if r_p.returncode == 0:
+        print("GitHub Pages actualizado automaticamente (git push OK).")
+    else:
+        print("Aviso git push:", r_p.stderr.strip())
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Genera las 6 listas de 95 cartas para Ventas Infladas.")
+    parser = argparse.ArgumentParser(description="Genera listas de 95 cartas desde FUTBIN con precios reales.")
     parser.add_argument("--solo-html", action="store_true", help="Regenerar ventas-infladas.html desde listas_op.json")
+    parser.add_argument("--sin-push", action="store_true", help="No subir automaticamente a GitHub")
+    parser.add_argument("--lista", help="Actualizar solo una lista: 100k, 250k, 500k, 1M, 2M o 5M")
     args = parser.parse_args()
 
     if args.solo_html and SALIDA_JSON.exists():
@@ -128,30 +215,55 @@ def main():
         return
 
     DATOS.mkdir(parents=True, exist_ok=True)
-    resultado = {
-        "generado": datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "tamano_lista": TAMANO_LISTA,
-        "listas": [],
-    }
+    fecha_str = datetime.now().strftime("%Y-%m-%d %H:%M")
 
-    for lid, etiqueta, presupuesto, objetivo, rangos in PRESUPUESTOS:
-        print(f"Generando lista {etiqueta} ({TAMANO_LISTA} cartas)...", flush=True)
-        cartas, (mn, mx) = obtener_lista_95(rangos)
-        print(f"  -> {len(cartas)} cartas unicas (rango {mn:,}-{mx:,})", flush=True)
-        resultado["listas"].append({
+    # Cargar listas previas para no perder las demas al actualizar poco a poco
+    previas = {}
+    if SALIDA_JSON.exists():
+        try:
+            old = json.loads(SALIDA_JSON.read_text(encoding="utf-8"))
+            for l in old.get("listas", []):
+                previas[l["id"].lower()] = l
+        except Exception:
+            pass
+
+    objetivos = PRESUPUESTOS
+    if args.lista:
+        filtro = args.lista.strip().lower()
+        objetivos = [p for p in PRESUPUESTOS if p[0].lower() == filtro]
+        if not objetivos:
+            raise ValueError(f"Lista desconocida: {args.lista}. Usa: 100k, 250k, 500k, 1M, 2M o 5M.")
+
+    for lid, etiqueta, presupuesto, objetivo, rangos in objetivos:
+        print(f"Descargando lista {etiqueta} ({TAMANO_LISTA} cartas populares de FUTBIN)...", flush=True)
+        cartas, (mn, mx) = obtener_lista_95_futbin(rangos)
+        total_real = sum(c["precio"] for c in cartas)
+        print(f"  -> {len(cartas)} cartas unicas | rango {mn:,}-{mx:,} | suma real: {total_real:,}", flush=True)
+        previas[lid.lower()] = {
             "id": lid,
             "etiqueta": etiqueta,
             "presupuesto": presupuesto,
             "precio_objetivo": objetivo,
             "rango_min": mn,
             "rango_max": mx,
-            "url_futgg": f"https://www.fut.gg/players/?page=1&market_players=true&price__gte={mn}&price__lte={mx}",
+            "actualizado": fecha_str,
+            "url_futbin": f"https://www.futbin.com/27/players?page=1&ps_price={mn}-{mx}&sort=likes&order=desc",
             "cartas": cartas,
-        })
+        }
+        # Guardar inmediatamente tras cada lista
+        listas_ordenadas = [previas[p[0].lower()] for p in PRESUPUESTOS if p[0].lower() in previas]
+        resultado = {
+            "generado": fecha_str,
+            "fuente": "FUTBIN (Console · Populares)",
+            "tamano_lista": TAMANO_LISTA,
+            "listas": listas_ordenadas,
+        }
+        SALIDA_JSON.write_text(json.dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8")
+        generar_html(resultado)
 
-    SALIDA_JSON.write_text(json.dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8")
-    generar_html(resultado)
     print(f"Listo: {SALIDA_JSON.name} y {WEB_OP.name} actualizados.")
+    if not args.sin_push:
+        publicar_en_github(fecha_str)
 
 
 if __name__ == "__main__":
