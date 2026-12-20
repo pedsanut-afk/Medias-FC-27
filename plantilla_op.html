@@ -124,6 +124,20 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 }
 tr.row-tengo td:first-child { border-left: 3px solid var(--brand); }
 .chk-tengo { width: 17px; height: 17px; accent-color: var(--brand); cursor: pointer; }
+.modal-bg {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,0.78); backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: min(540px, 100%); max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--brand-2);
+  border-radius: 14px; padding: 20px 22px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 24px -6px var(--glow);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.modal-head h2 { margin: 0; font-size: 19px; }
 </style>
 </head>
 <body>
@@ -142,6 +156,7 @@ tr.row-tengo td:first-child { border-left: 3px solid var(--brand); }
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn-sec" id="btn-regenerar" title="Cambiar las 95 cartas de cada lista al mercado actual">🔄 Regenerar listas</button>
       <button class="btn" id="btn-copiar-discord">📋 Copiar lista para Discord</button>
       <a class="btn-sec" id="btn-abrir-rango" href="https://www.fut.gg/players/" target="_blank" rel="noopener">Abrir rango ↗</a>
     </div>
@@ -211,6 +226,39 @@ tr.row-tengo td:first-child { border-left: 3px solid var(--brand); }
         <tbody id="lista-body"></tbody>
       </table>
     </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-regenerar" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2>Regenerar listas de 95 cartas</h2>
+        <p class="sub">Renueva las cartas de las 6 listas (100K a 5M) según los precios actuales del mercado</p>
+      </div>
+      <button class="btn-sec" id="reg-cerrar">✕ Cerrar</button>
+    </div>
+    <p id="reg-estado" style="font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.5">
+      Úsalo cuando baje o cambie mucho el mercado para sacar cartas nuevas en cada rango.
+    </p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="btn" id="reg-lanzar-directo" style="display:none;padding:10px 14px">🔄 Regenerar listas ahora (1 clic en la nube)</button>
+      <a class="btn-sec" href="https://github.com/pedsanut-afk/Medias-FC-27/actions/workflows/regenerar_listas.yml" target="_blank" rel="noopener" style="justify-content:center;padding:10px 14px;font-size:13px">
+        Abrir en GitHub Actions (pulsar Run workflow) ↗
+      </a>
+    </div>
+    <details style="margin-top:16px;border-top:1px solid var(--border);padding-top:12px">
+      <summary style="cursor:pointer;font-size:12px;color:var(--muted);font-weight:600">
+        Configurar 1 clic directo desde la web (opcional, usa el mismo token de Medias)
+      </summary>
+      <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:8px 0">
+        Pega tu Fine-grained token de GitHub (con permiso <b>Actions: Read and write</b> en <b>Medias-FC-27</b>). Se guarda solo en tu navegador.
+      </p>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <input type="password" id="reg-token" class="inp" placeholder="github_pat_..." style="flex:1">
+        <button class="btn-sec" id="reg-guardar-token">Guardar</button>
+      </div>
+    </details>
   </div>
 </div>
 
@@ -428,6 +476,75 @@ document.querySelectorAll("#seg-filtro button").forEach(b => b.onclick = () => {
 document.getElementById("buscador").oninput = e => {
   ui.busqueda = e.target.value;
   render();
+};
+
+// Botón "Regenerar listas" (GitHub Actions en la nube)
+const LS_GH_TOKEN = "mercado_fc27_gh_token_v1";
+const GH_REPO = "pedsanut-afk/Medias-FC-27";
+const GH_WF_REG = "regenerar_listas.yml";
+
+function refrescarUIRegenerar() {
+  const tok = localStorage.getItem(LS_GH_TOKEN) || "";
+  document.getElementById("reg-token").value = tok;
+  document.getElementById("reg-lanzar-directo").style.display = tok ? "block" : "none";
+}
+
+document.getElementById("btn-regenerar").onclick = () => {
+  refrescarUIRegenerar();
+  document.getElementById("reg-estado").style.color = "var(--muted)";
+  document.getElementById("reg-estado").textContent = localStorage.getItem(LS_GH_TOKEN)
+    ? "Token guardado en tu navegador. Pulsa abajo para regenerar las 6 listas de 95 cartas con el mercado actual:"
+    : "Úsalo cuando baje el mercado para renovar las cartas de cada rango (en GitHub Actions o configurando tu token abajo):";
+  document.getElementById("modal-regenerar").classList.add("open");
+};
+document.getElementById("reg-cerrar").onclick = () =>
+  document.getElementById("modal-regenerar").classList.remove("open");
+document.getElementById("modal-regenerar").onclick = e => {
+  if (e.target.id === "modal-regenerar") document.getElementById("modal-regenerar").classList.remove("open");
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") document.getElementById("modal-regenerar").classList.remove("open");
+});
+document.getElementById("reg-guardar-token").onclick = () => {
+  const v = document.getElementById("reg-token").value.trim();
+  if (v) localStorage.setItem(LS_GH_TOKEN, v);
+  refrescarUIRegenerar();
+  document.getElementById("reg-estado").style.color = "var(--brand-text)";
+  document.getElementById("reg-estado").textContent = "✅ Token guardado en este navegador. Ya puedes pulsar 'Regenerar listas ahora'.";
+};
+document.getElementById("reg-lanzar-directo").onclick = async () => {
+  const tok = localStorage.getItem(LS_GH_TOKEN) || "";
+  const btn = document.getElementById("reg-lanzar-directo");
+  const est = document.getElementById("reg-estado");
+  if (!tok) return;
+  btn.disabled = true;
+  btn.textContent = "Regenerando listas...";
+  est.style.color = "var(--brand-text)";
+  est.textContent = "Enviando orden a GitHub Actions...";
+  try {
+    const res = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/${GH_WF_REG}/dispatches`, {
+      method: "POST",
+      headers: {
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${tok}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ ref: "main" })
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    est.textContent = "✅ Regenerando las 6 listas en la nube. Recargando en ~60 segundos...";
+    let seg = 60;
+    const iv = setInterval(() => {
+      seg--;
+      if (seg <= 0) { clearInterval(iv); location.reload(true); }
+      else btn.textContent = `Actualizando listas (${seg}s)...`;
+    }, 1000);
+  } catch (err) {
+    est.style.color = "#eb6263";
+    est.textContent = `No se pudo lanzar automáticamente (${err.message}). Usa el enlace de GitHub Actions.`;
+    btn.disabled = false;
+    btn.textContent = "🔄 Regenerar listas ahora (1 clic en la nube)";
+  }
 };
 
 renderCalculadora();
