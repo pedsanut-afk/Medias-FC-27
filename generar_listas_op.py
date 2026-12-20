@@ -22,6 +22,7 @@ import subprocess
 import time
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -250,6 +251,59 @@ def descargar_fotos_futgg(rangos_lista):
     return por_media
 
 
+def buscar_foto_futgg_individual(nombre, media):
+    """Busca una carta concreta en fut.gg por apellido/nombre y media exacta."""
+    partes = [p for p in norm_nombre(nombre).split() if len(p) >= 3]
+    # Probar primero el apellido principal (penultimo o ultimo) y luego el nombre completo
+    candidatos_busq = []
+    if len(partes) >= 2:
+        candidatos_busq.append(partes[-1])
+        candidatos_busq.append(partes[0])
+    elif partes:
+        candidatos_busq.append(partes[0])
+
+    nn = norm_nombre(nombre)
+    toks_c = set(nn.split())
+    for q in candidatos_busq:
+        url = (
+            f"https://www.fut.gg/players/?page=1&overall__gte={media}&overall__lte={media}"
+            f"&name={urllib.parse.quote(q)}"
+        )
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=15) as r:
+                body = r.read().decode("utf-8", "ignore")
+        except Exception:
+            continue
+        encontradas = PATRON_FUTGG.findall(body)
+        mejor_img = None
+        mejor_score = 0
+        for ea_id, ovr, common, card_name, rarity, rel_url, img_url in encontradas:
+            if int(ovr) != media:
+                continue
+            for raw_n in (common, card_name):
+                ng = norm_nombre(html_lib.unescape(raw_n))
+                if not ng:
+                    continue
+                if ng == nn:
+                    return img_url
+                if ng in nn or nn in ng:
+                    if 80 > mejor_score:
+                        mejor_score = 80
+                        mejor_img = img_url
+                else:
+                    com = set(ng.split()) & toks_c
+                    if any(len(t) >= 4 for t in com):
+                        sc = 50 + len(com) * 10
+                        if sc > mejor_score:
+                            mejor_score = sc
+                            mejor_img = img_url
+        if mejor_img:
+            return mejor_img
+        time.sleep(0.1)
+    return None
+
+
 def aplicar_fotos_futgg(datos):
     """Rellena las fotos de cartas completas HD desde fut.gg para todas las listas en datos."""
     rangos_todos = [
@@ -264,6 +318,9 @@ def aplicar_fotos_futgg(datos):
     for lista in datos.get("listas", []):
         for c in lista.get("cartas", []):
             total_cartas += 1
+            if c.get("img", "").startswith("https://game-assets.fut.gg/"):
+                con_futgg += 1
+                continue
             if c.get("img"):
                 c["img"] = html_lib.unescape(c["img"])
             m = int(c["media"])
@@ -285,7 +342,6 @@ def aplicar_fotos_futgg(datos):
                     else:
                         toks_g = set(ng.split())
                         comunes = toks_g & tokens_c
-                        # Coincidencia por apellido significativo (>= 4 letras)
                         if any(len(t) >= 4 for t in comunes):
                             score = 50 + len(comunes) * 10
                             if score > mejor_score:
@@ -293,6 +349,8 @@ def aplicar_fotos_futgg(datos):
                                 mejor_img = img_gg
                 if mejor_score == 100:
                     break
+            if not mejor_img:
+                mejor_img = buscar_foto_futgg_individual(c["nombre"], m)
             if mejor_img:
                 c["img"] = mejor_img
                 con_futgg += 1
