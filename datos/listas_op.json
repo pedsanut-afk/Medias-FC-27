@@ -1,5 +1,6 @@
 {
-  "generado": "2026-12-20 01:28",
+  "generado": "2026-12-20 16:25",
+  "fuente": "FUTBIN (Console)",
   "tamano_lista": 95,
   "listas": [
     {
@@ -17,7 +18,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/243014-bryan-mbeumo/27-243014/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-243014.c0264c777ceb7b3dd2d8a5209ca8a09c426a0dbbcaaa268fa57e54cc5a26ea29.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-243014.c0264c777ceb7b3dd2d8a5209ca8a09c426a0dbbcaaa268fa57e54cc5a26ea29.webp",
+          "precio": 800
         },
         {
           "id": "256516",
@@ -33,7 +35,8 @@
           "media": 83,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/193080-de-gea/27-193080/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-193080.f2f401c27e7d194f4e5865bd6041ca5e4964417c2f6782d840e03d218823e4c6.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-193080.f2f401c27e7d194f4e5865bd6041ca5e4964417c2f6782d840e03d218823e4c6.webp",
+          "precio": 700
         },
         {
           "id": "261855",
@@ -49,7 +52,8 @@
           "media": 83,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/230899-ademola-lookman/27-230899/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-230899.40521a22139937ba13f47c99d3174b0ca0c526a274576b46777290ff8ff921c9.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-230899.40521a22139937ba13f47c99d3174b0ca0c526a274576b46777290ff8ff921c9.webp",
+          "precio": 800
         },
         {
           "id": "247257",
@@ -57,7 +61,8 @@
           "media": 83,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/247257-ibanez/27-247257/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-247257.50bdb270a8d78897ac607a6d0bc088a34835efabb018ba6f97d320dfe1cf06bd.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-247257.50bdb270a8d78897ac607a6d0bc088a34835efabb018ba6f97d320dfe1cf06bd.webp",
+          "precio": 1400
         },
         {
           "id": "50534459",
@@ -81,7 +86,8 @@
           "media": 83,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/240717-lineth-beerensteyn/27-240717/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-240717.aea2269dedc2589f5d955227e6d26072b7942933b4d97db2110be5c7ffd4bc14.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-240717.aea2269dedc2589f5d955227e6d26072b7942933b4d97db2110be5c7ffd4bc14.webp",
+          "precio": 800
         },
         {
           "id": "234396",
@@ -89,7 +95,8 @@
           "media": 82,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/234396-alphonso-davies/27-234396/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-234396.c9835cccd342fb67ec1dd0b90c1cb55fb04e3bd974522f736cc4d7c78d76ccfd.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-234396.c9835cccd342fb67ec1dd0b90c1cb55fb04e3bd974522f736cc4d7c78d76ccfd.webp",
+          "precio": 800
         },
         {
           "id": "242444",
@@ -97,7 +104,8 @@
           "media": 83,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/242444-joao-felix/27-242444/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-242444.855468b80d89f792aa7a4116cea224960c836707f778d642e2a6e4f8cdfb6822.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-242444.855468b80d89f792aa7a4116cea224960c836707f778d642e2a6e4f8cdfb6822.webp",
+          "precio": 1300
         },
         {
           "id": "194765",
@@ -105,7 +113,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/194765-antoine-griezmann/27-194765/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-194765.a880d5160a5d8d0c445e8f48f4695584bb85c05aa36162f2db93d7a36d5acbc8.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-194765.a880d5160a5d8d0c445e8f48f4695584bb85c05aa36162f2db93d7a36d5acbc8.webp",
+          "precio": 800
         },
         {
           "id": "246774",
@@ -121,7 +130,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/264947-nicole-anyomi/27-264947/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-264947.edb496f6f9b7fa95e34bef69300f38af6b15cfb880aa09eaa07d7bbbcdbd616d.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-264947.edb496f6f9b7fa95e34bef69300f38af6b15cfb880aa09eaa07d7bbbcdbd616d.webp",
+          "precio": 800
         },
         {
           "id": "265905",
@@ -129,7 +139,8 @@
           "media": 83,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/265905-vicki-becho/27-265905/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-265905.1f0ea2caf3985fdfde04248948fd322cab6a9d66822683a2a72f0ad6992e55ae.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-265905.1f0ea2caf3985fdfde04248948fd322cab6a9d66822683a2a72f0ad6992e55ae.webp",
+          "precio": 800
         },
         {
           "id": "261740",
@@ -137,7 +148,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/261740-jule-brand/27-261740/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-261740.5477da0f1fe1852ba152b4115f54088a7dee58aaaa062231d687ec9202f064b7.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-261740.5477da0f1fe1852ba152b4115f54088a7dee58aaaa062231d687ec9202f064b7.webp",
+          "precio": 750
         },
         {
           "id": "243812",
@@ -145,7 +157,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/243812-rodrygo/27-243812/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-243812.a924cfd7aec2ea536ff40ab40af2b50bafa99c7c6380a11a4333288258dc113e.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-243812.a924cfd7aec2ea536ff40ab40af2b50bafa99c7c6380a11a4333288258dc113e.webp",
+          "precio": 800
         },
         {
           "id": "256197",
@@ -153,7 +166,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/256197-piero-hincapie/27-256197/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-256197.87b36a0b1f1f9409d25ede15e1bd35da195b13a2b81ee05be96df4431c2470c7.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-256197.87b36a0b1f1f9409d25ede15e1bd35da195b13a2b81ee05be96df4431c2470c7.webp",
+          "precio": 800
         },
         {
           "id": "208722",
@@ -177,7 +191,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/277954-kenan-yildiz/27-277954/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-277954.7b685b21095911a9ebf77c9c2d76b07a5bb6cbf8c1489de9c405263d3e2bf6b7.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-277954.7b685b21095911a9ebf77c9c2d76b07a5bb6cbf8c1489de9c405263d3e2bf6b7.webp",
+          "precio": 800
         },
         {
           "id": "237197",
@@ -185,7 +200,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/237197-grace-geyoro/27-237197/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-237197.d67e10e88fe7aaa3348a81065d7cd7a784c679a59822aac25b22f18493c53242.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-237197.d67e10e88fe7aaa3348a81065d7cd7a784c679a59822aac25b22f18493c53242.webp",
+          "precio": 800
         },
         {
           "id": "259372",
@@ -193,7 +209,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/259372-athenea/27-259372/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-259372.829bd32c378d3902cc76b96e7cdfee7f07e77ac81be6a0f2cc6e04cd15959e13.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-259372.829bd32c378d3902cc76b96e7cdfee7f07e77ac81be6a0f2cc6e04cd15959e13.webp",
+          "precio": 800
         },
         {
           "id": "50603724",
@@ -209,7 +226,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/241461-ferran-torres/27-241461/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-241461.6f7d029c8bdb17cef90076dd1ab4b9a91e20c24146f45bb6b12388b23e3fd235.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-241461.6f7d029c8bdb17cef90076dd1ab4b9a91e20c24146f45bb6b12388b23e3fd235.webp",
+          "precio": 800
         },
         {
           "id": "210676",
@@ -217,7 +235,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/210676-wladimiro-falcone/27-210676/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-210676.8da3df9071e917eebc56ee6c84f86b639dcb1c2c9fe4784bcad6e3d09c3659f8.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-210676.8da3df9071e917eebc56ee6c84f86b639dcb1c2c9fe4784bcad6e3d09c3659f8.webp",
+          "precio": 800
         },
         {
           "id": "209981",
@@ -225,7 +244,8 @@
           "media": 82,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/209981-yassine-bounou/27-209981/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-209981.e5be0bd168c91241e89dd68a637e8b8b0cd06ce7b59365b445a4c57b3304e061.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-209981.e5be0bd168c91241e89dd68a637e8b8b0cd06ce7b59365b445a4c57b3304e061.webp",
+          "precio": 750
         },
         {
           "id": "271446",
@@ -241,7 +261,8 @@
           "media": 83,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/231447-donyell-malen/27-231447/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-231447.66ddd0b7ab7529f3ab6ba1e1ece47d9d9f8b6df322a82d78cc84ea04689c8ede.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-231447.66ddd0b7ab7529f3ab6ba1e1ece47d9d9f8b6df322a82d78cc84ea04689c8ede.webp",
+          "precio": 800
         },
         {
           "id": "268804",
@@ -249,7 +270,8 @@
           "media": 81,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/268804-mario-gila/27-268804/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-268804.ca3e66366346b4088ed922285edd252d7ec36f8b90534868230efb48d487739d.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-268804.ca3e66366346b4088ed922285edd252d7ec36f8b90534868230efb48d487739d.webp",
+          "precio": 950
         },
         {
           "id": "50560437",
@@ -265,7 +287,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/241637-aurelien-tchouameni/27-241637/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-241637.40294dbaf1a60803dd51f3f53173b63c46987c0c776a20f6d3094143e5f34a89.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-241637.40294dbaf1a60803dd51f3f53173b63c46987c0c776a20f6d3094143e5f34a89.webp",
+          "precio": 900
         },
         {
           "id": "234579",
@@ -273,7 +296,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/234579-julian-quinones/27-234579/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-234579.3c2e2026f3f0864d86e074313355e1429aa5bee93c5d770f0583f5c24d5ce171.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-234579.3c2e2026f3f0864d86e074313355e1429aa5bee93c5d770f0583f5c24d5ce171.webp",
+          "precio": 750
         },
         {
           "id": "238616",
@@ -289,7 +313,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/265025-selina-cerci/27-265025/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-265025.c37ba81344d7d302b119734d0cd8f46d8e6b3edcb754000403bb86c841e60f62.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-265025.c37ba81344d7d302b119734d0cd8f46d8e6b3edcb754000403bb86c841e60f62.webp",
+          "precio": 800
         },
         {
           "id": "278016",
@@ -297,7 +322,8 @@
           "media": 82,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/278016-murillo-costa-dos-santos-murillo/27-278016/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-278016.c6fc9e035741751ce52ecd88ba1a3df2ba0ba952b8569dcfcc4f97f2121c3b62.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-278016.c6fc9e035741751ce52ecd88ba1a3df2ba0ba952b8569dcfcc4f97f2121c3b62.webp",
+          "precio": 800
         },
         {
           "id": "232073",
@@ -321,7 +347,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/245802-beth-mead/27-245802/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-245802.63f4792f64c109c702300fc190aa690111a3f0f40bfe634bdf2cddce96fa3dc8.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-245802.63f4792f64c109c702300fc190aa690111a3f0f40bfe634bdf2cddce96fa3dc8.webp",
+          "precio": 750
         },
         {
           "id": "50588323",
@@ -329,7 +356,8 @@
           "media": 82,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/256675-omar-marmoush/27-50588323/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50588323.1d1070c7bc06345d002f4efffa8a9606deb4a46982012c0064893b091eaff25a.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50588323.1d1070c7bc06345d002f4efffa8a9606deb4a46982012c0064893b091eaff25a.webp",
+          "precio": 800
         },
         {
           "id": "263578",
@@ -337,7 +365,8 @@
           "media": 82,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/263578-balde/27-263578/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-263578.5b686d202e1b08ffea44affa91a3f0847e5ce83c882ef4bae0603c6fbad7fd17.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-263578.5b686d202e1b08ffea44affa91a3f0847e5ce83c882ef4bae0603c6fbad7fd17.webp",
+          "precio": 800
         },
         {
           "id": "210257",
@@ -345,7 +374,8 @@
           "media": 82,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/210257-ederson/27-210257/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-210257.2b53c679ef59882d9096f874a82cee11bd0bca9591b634af9083ca35ab1f7b73.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-210257.2b53c679ef59882d9096f874a82cee11bd0bca9591b634af9083ca35ab1f7b73.webp",
+          "precio": 800
         },
         {
           "id": "232756",
@@ -353,7 +383,8 @@
           "media": 80,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/232756-fikayo-tomori/27-232756/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-232756.5433271e6ea2f8e160da3e1c7feef05da2be0e5b494e95ef0f1c11256c81cfbb.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-232756.5433271e6ea2f8e160da3e1c7feef05da2be0e5b494e95ef0f1c11256c81cfbb.webp",
+          "precio": 1100
         },
         {
           "id": "268262",
@@ -417,7 +448,8 @@
           "media": 81,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/247246-khephren-thuram/27-247246/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-247246.1387555252aae0c793b13e7196762228c4ae6b952fbecf30c1dbe08e4ea0cf52.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-247246.1387555252aae0c793b13e7196762228c4ae6b952fbecf30c1dbe08e4ea0cf52.webp",
+          "precio": 700
         },
         {
           "id": "254803",
@@ -433,7 +465,8 @@
           "media": 83,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/262621-giorgi-mamardashvili/27-262621/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-262621.cba7d05f8567a21b84407bc8ff9738d39731402e43420adee409197673eb97e6.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-262621.cba7d05f8567a21b84407bc8ff9738d39731402e43420adee409197673eb97e6.webp",
+          "precio": 800
         },
         {
           "id": "266097",
@@ -449,7 +482,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/193698-oliver-baumann/27-193698/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-193698.8d5e58de321a2d7e3c1b99cc1a7c075b699ec6ae5ebeebcb913c2e3df0902a07.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-193698.8d5e58de321a2d7e3c1b99cc1a7c075b699ec6ae5ebeebcb913c2e3df0902a07.webp",
+          "precio": 800
         },
         {
           "id": "233364",
@@ -473,7 +507,8 @@
           "media": 82,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/251377-rodrigo-zalazar/27-251377/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-251377.55b39fc4307b42f1b99609b44fb202f563e54d3bd9c68c0df3fe071dde923492.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-251377.55b39fc4307b42f1b99609b44fb202f563e54d3bd9c68c0df3fe071dde923492.webp",
+          "precio": 850
         },
         {
           "id": "274780",
@@ -505,7 +540,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/258706-melvine-malard/27-258706/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-258706.0335e6df1e6710445e34b9de90c2e0011f91adb26f33b6e06784f07fe1ce7ceb.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-258706.0335e6df1e6710445e34b9de90c2e0011f91adb26f33b6e06784f07fe1ce7ceb.webp",
+          "precio": 800
         },
         {
           "id": "251805",
@@ -513,7 +549,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/251805-jurrien-timber/27-251805/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-251805.6d3082d62b21d216208b910738d5c8f12f683d0c5170495eb206297816b64b3c.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-251805.6d3082d62b21d216208b910738d5c8f12f683d0c5170495eb206297816b64b3c.webp",
+          "precio": 800
         },
         {
           "id": "227353",
@@ -529,7 +566,8 @@
           "media": 82,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/272007-paula-fernandez/27-272007/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-272007.22a4a7f2697b73bfa3fe5832a2c952bab153570835d10c4fcdcf098abc622a23.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-272007.22a4a7f2697b73bfa3fe5832a2c952bab153570835d10c4fcdcf098abc622a23.webp",
+          "precio": 800
         },
         {
           "id": "258437",
@@ -537,7 +575,8 @@
           "media": 78,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/258437-emanuel-emegha/27-258437/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-258437.23a2d2f7ff839aaccc71cf00ddbc37b0191e141a2235f7b81237161e6770e0ee.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-258437.23a2d2f7ff839aaccc71cf00ddbc37b0191e141a2235f7b81237161e6770e0ee.webp",
+          "precio": 900
         },
         {
           "id": "240130",
@@ -553,7 +592,8 @@
           "media": 81,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/246430-dusan-vlahovic/27-246430/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-246430.7396bb73bdd4c1bb89fce0833fcf580837d63c53dfffc29523d42434afc030cb.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-246430.7396bb73bdd4c1bb89fce0833fcf580837d63c53dfffc29523d42434afc030cb.webp",
+          "precio": 750
         },
         {
           "id": "233306",
@@ -561,7 +601,8 @@
           "media": 82,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/233306-dean-henderson/27-233306/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-233306.579f080bd7b45162b6a2533d002acc53917d78704fe6fc8e112481109f479c70.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-233306.579f080bd7b45162b6a2533d002acc53917d78704fe6fc8e112481109f479c70.webp",
+          "precio": 750
         },
         {
           "id": "267238",
@@ -569,7 +610,8 @@
           "media": 81,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/267238-denise-osullivan/27-267238/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-267238.df7e3588e4383368c30608e1c052a50f2e1406a65fb0434f6d4c4102cd61b515.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-267238.df7e3588e4383368c30608e1c052a50f2e1406a65fb0434f6d4c4102cd61b515.webp",
+          "precio": 800
         },
         {
           "id": "262330",
@@ -617,7 +659,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/188545-robert-lewandowski/27-188545/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-188545.395e80d0b65ffb45f883e9b2923ae7f57c91749d8fe4454db73831907455b380.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-188545.395e80d0b65ffb45f883e9b2923ae7f57c91749d8fe4454db73831907455b380.webp",
+          "precio": 800
         },
         {
           "id": "264936",
@@ -625,7 +668,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/264936-geraldine-reuteler/27-264936/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-264936.151530354dea1c1d29c960cfcee54f8ab540b8077a53390d08c37b08c45e33f1.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-264936.151530354dea1c1d29c960cfcee54f8ab540b8077a53390d08c37b08c45e33f1.webp",
+          "precio": 800
         },
         {
           "id": "240503",
@@ -633,7 +677,8 @@
           "media": 68,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/240503-teddy-okou/27-240503/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-240503.b8514bf5ae1f08f34bbcdc71b37a056219823c82d8d6c563b32b8ebd264ecea5.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-240503.b8514bf5ae1f08f34bbcdc71b37a056219823c82d8d6c563b32b8ebd264ecea5.webp",
+          "precio": 1200
         },
         {
           "id": "265058",
@@ -641,7 +686,8 @@
           "media": 82,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/265058-ereleta-memeti/27-265058/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-265058.1f8814955336a671850ac72ba681768199531b19970bc1dfcb27996853a52ac4.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-265058.1f8814955336a671850ac72ba681768199531b19970bc1dfcb27996853a52ac4.webp",
+          "precio": 800
         },
         {
           "id": "265035",
@@ -681,7 +727,8 @@
           "media": 82,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/220502-mattia-zaccagni/27-220502/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-220502.5cd75e94fc2bb9bbc9627e8746b99f05b03eb568f7ea8107135f760a6b76dea9.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-220502.5cd75e94fc2bb9bbc9627e8746b99f05b03eb568f7ea8107135f760a6b76dea9.webp",
+          "precio": 850
         },
         {
           "id": "243854",
@@ -705,7 +752,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/238074-reece-james/27-238074/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-238074.10ce10a6dd305e146a59aed322ceeb5ade21aa949f88cef280bdde4c4f6c8b51.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-238074.10ce10a6dd305e146a59aed322ceeb5ade21aa949f88cef280bdde4c4f6c8b51.webp",
+          "precio": 800
         },
         {
           "id": "252042",
@@ -713,7 +761,8 @@
           "media": 83,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/252042-joao-pedro/27-252042/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-252042.029f143f8122a69af63e036fafb1437fccd66100121efbd0e0f2641bac0326a1.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-252042.029f143f8122a69af63e036fafb1437fccd66100121efbd0e0f2641bac0326a1.webp",
+          "precio": 800
         },
         {
           "id": "228813",
@@ -721,7 +770,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/228813-aleix-garcia/27-228813/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-228813.7a0b922613a4b588b3fb63382d005dd36b511d00af56b6418360fe2816d1677d.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-228813.7a0b922613a4b588b3fb63382d005dd36b511d00af56b6418360fe2816d1677d.webp",
+          "precio": 800
         },
         {
           "id": "50541306",
@@ -729,7 +779,8 @@
           "media": 82,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/209658-leon-goretzka/27-50541306/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50541306.1cc9a1d93212c7fd517ae9f8b00e2e31157f7f255c09178a89941cf300805bbc.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50541306.1cc9a1d93212c7fd517ae9f8b00e2e31157f7f255c09178a89941cf300805bbc.webp",
+          "precio": 700
         },
         {
           "id": "229188",
@@ -737,7 +788,8 @@
           "media": 82,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/229188-vangelis-pavlidis/27-229188/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-229188.1aa4ea7d2ecfc61e05956f7b8cb2c9481d76a0c4b37f5387d64b4a0cbca657cd.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-229188.1aa4ea7d2ecfc61e05956f7b8cb2c9481d76a0c4b37f5387d64b4a0cbca657cd.webp",
+          "precio": 800
         },
         {
           "id": "240638",
@@ -745,7 +797,8 @@
           "media": 84,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/240638-tijjani-reijnders/27-240638/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-240638.9604da6dfd73be2b2952983bd722c7d1fca2b1e6eb54c18cfe9171e96887e2e9.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-240638.9604da6dfd73be2b2952983bd722c7d1fca2b1e6eb54c18cfe9171e96887e2e9.webp",
+          "precio": 800
         },
         {
           "id": "50568258",
@@ -753,7 +806,8 @@
           "media": 82,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/236610-moise-kean/27-50568258/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50568258.3003efe89f8cf3ddafa1e13f36dd2f870312fb0185a190a170b20b6a128186db.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50568258.3003efe89f8cf3ddafa1e13f36dd2f870312fb0185a190a170b20b6a128186db.webp",
+          "precio": 1100
         },
         {
           "id": "183898",
@@ -761,7 +815,8 @@
           "media": 82,
           "rareza": "Rare",
           "url": "https://www.fut.gg/players/183898-angel-di-maria/27-183898/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-183898.825f69be87139033a07d8abd9597d6dc14ee88b3671d0bc30e3c6ad1c6f4d083.webp"
+          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-183898.825f69be87139033a07d8abd9597d6dc14ee88b3671d0bc30e3c6ad1c6f4d083.webp",
+          "precio": 800
         },
         {
           "id": "272084",
@@ -771,7 +826,8 @@
           "url": "https://www.fut.gg/players/272084-lauren/27-272084/",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-272084.90ba3e34289d2ceccf6607b65f109fa24cb1952c4697d3f5334e41a18923cb2d.webp"
         }
-      ]
+      ],
+      "actualizado": "2026-12-20 16:25"
     },
     {
       "id": "250k",
