@@ -30,7 +30,44 @@ body {
   min-height: 100vh;
   padding: 20px 24px 48px;
 }
-.wrap { max-width: 1200px; margin: 0 auto; }
+.wrap { max-width: 1360px; margin: 0 auto; }
+.layout-op {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 18px;
+  align-items: start;
+}
+.sidebar-calc {
+  position: sticky;
+  top: 18px;
+}
+@media (max-width: 980px) {
+  .layout-op { grid-template-columns: 1fr; }
+  .sidebar-calc { position: static; order: -1; }
+}
+.tramos-list {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+}
+.tramo-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: var(--muted);
+  background: transparent;
+}
+.tramo-item.activo {
+  background: rgba(63,220,18,0.13);
+  color: var(--brand-text);
+  font-weight: 700;
+  border: 1px solid rgba(63,220,18,0.35);
+}
 .topnav {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
@@ -162,70 +199,87 @@ tr.row-tengo td:first-child { border-left: 3px solid var(--brand); }
     </div>
   </header>
 
-  <!-- Calculadora OP Selling con tu métrica del Discord -->
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
-      <div>
-        <div class="k" style="margin-bottom:6px">Calculadora rápida (Métrica Discord)</div>
-        <div class="calc-row">
-          <input type="number" id="calc-compra" class="inp inp-num" value="10000" min="200" step="100" title="Precio de compra">
-          <div class="seg" id="seg-margen">
-            <button data-val="30" aria-pressed="true">+30 %</button>
-            <button data-val="50" aria-pressed="false">+50 %</button>
-            <button data-val="70" aria-pressed="false">+70 %</button>
+  <!-- Layout principal: Listas a la izquierda + Calculadora fija a la derecha -->
+  <div class="layout-op">
+    <div>
+      <!-- Pestañas de las 6 listas de presupuesto -->
+      <div class="tabs-tier" id="tabs-tier"></div>
+
+      <!-- Lista activa -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div>
+            <div class="k" style="margin-bottom:4px" id="lista-titulo">Lista</div>
+            <div class="sub" id="lista-info"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-sec" id="btn-marcar-todas">✓ Marcar 95 como compradas</button>
+            <button class="btn-sec" id="btn-desmarcar-todas">Desmarcar todas</button>
           </div>
         </div>
-      </div>
-      <div style="text-align:right">
-        <div class="big-num" id="calc-res">—</div>
-        <div class="sub" id="calc-detalle" style="margin-top:4px"></div>
+        <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+        <div style="font-size:12px;color:var(--muted)" id="prog-txt">0 / 95 cartas en tu lista (1 copia por jugador)</div>
+
+        <div class="toolbar">
+          <div class="seg" id="seg-filtro">
+            <button data-val="todas" aria-pressed="true">Todas (95)</button>
+            <button data-val="tengo" aria-pressed="false">En mi lista</button>
+            <button data-val="faltan" aria-pressed="false">Faltan</button>
+          </div>
+          <input type="text" id="buscador" class="inp" placeholder="Buscar jugador..." style="width:220px">
+        </div>
+
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:42px">#</th>
+                <th style="width:56px" title="1 copia comprada">Tengo</th>
+                <th>Jugador (1 copia única)</th>
+                <th style="width:70px">Media</th>
+                <th class="num" style="width:120px">Precio actual</th>
+                <th class="num" style="width:115px">Listar a</th>
+                <th class="num" style="width:110px">Beneficio</th>
+              </tr>
+            </thead>
+            <tbody id="lista-body"></tbody>
+          </table>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- Pestañas de las 6 listas de presupuesto -->
-  <div class="tabs-tier" id="tabs-tier"></div>
+    <!-- Calculadora fija en el lateral derecho -->
+    <aside class="sidebar-calc">
+      <div class="card">
+        <div class="k" style="margin-bottom:10px">Calculadora OP Selling</div>
+        <label class="sub" for="calc-compra" style="display:block;margin-bottom:5px">Precio de compra (monedas)</label>
+        <input type="number" id="calc-compra" class="inp" value="10000" min="200" step="100" style="width:100%;font-size:16px;font-weight:700;margin-bottom:10px">
 
-  <!-- Lista activa -->
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-      <div>
-        <div class="k" style="margin-bottom:4px" id="lista-titulo">Lista</div>
-        <div class="sub" id="lista-info"></div>
+        <label class="sub" style="display:block;margin-bottom:5px">Margen tramo 0,5k – 15k</label>
+        <div class="seg" id="seg-margen" style="width:100%;margin-bottom:14px">
+          <button data-val="30" aria-pressed="true" style="flex:1">+30 %</button>
+          <button data-val="50" aria-pressed="false" style="flex:1">+50 %</button>
+          <button data-val="70" aria-pressed="false" style="flex:1">+70 %</button>
+        </div>
+
+        <div style="background:var(--surface-2);border:1px solid rgba(63,220,18,0.28);border-radius:10px;padding:12px">
+          <div class="sub" style="margin-bottom:4px">Listar a</div>
+          <div class="big-num" id="calc-res">—</div>
+          <div class="sub" id="calc-neto" style="margin-top:6px;color:var(--text);font-weight:600"></div>
+          <div class="sub" id="calc-detalle" style="margin-top:4px;font-size:12px"></div>
+        </div>
+
+        <div class="tramos-list" id="tramos-list">
+          <div class="k" style="margin-bottom:2px;font-size:11px">Patrones de listado (Discord)</div>
+          <div class="tramo-item" data-tramo="t1"><span>0,5k – 14,9k</span><span id="tramo-t1-val">+30 %</span></div>
+          <div class="tramo-item" data-tramo="t2"><span>15k – 19,9k</span><span>+4k + 5 % EA</span></div>
+          <div class="tramo-item" data-tramo="t3"><span>20k – 49,9k</span><span>+5k + 5 % EA</span></div>
+          <div class="tramo-item" data-tramo="t4"><span>50k – 59,9k</span><span>+6k + 5 % EA</span></div>
+          <div class="tramo-item" data-tramo="t5"><span>60k – 69,9k</span><span>+7k + 5 % EA</span></div>
+          <div class="tramo-item" data-tramo="t6"><span>70k+ (+1k / 10k)</span><span id="tramo-t6-val">120k → +13k + 5 %</span></div>
+        </div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn-sec" id="btn-marcar-todas">✓ Marcar 95 como compradas</button>
-        <button class="btn-sec" id="btn-desmarcar-todas">Desmarcar todas</button>
-      </div>
-    </div>
-    <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
-    <div style="font-size:12px;color:var(--muted)" id="prog-txt">0 / 95 cartas en tu lista (1 copia por jugador)</div>
-
-    <div class="toolbar">
-      <div class="seg" id="seg-filtro">
-        <button data-val="todas" aria-pressed="true">Todas (95)</button>
-        <button data-val="tengo" aria-pressed="false">En mi lista</button>
-        <button data-val="faltan" aria-pressed="false">Faltan</button>
-      </div>
-      <input type="text" id="buscador" class="inp" placeholder="Buscar jugador o rareza..." style="width:240px">
-    </div>
-
-    <div style="overflow-x:auto">
-      <table>
-        <thead>
-          <tr>
-            <th style="width:42px">#</th>
-            <th style="width:56px" title="1 copia comprada">Tengo</th>
-            <th>Jugador (1 copia única)</th>
-            <th style="width:70px">Media</th>
-            <th class="num" style="width:120px">Precio actual</th>
-            <th class="num" style="width:115px">Listar a</th>
-            <th class="num" style="width:110px">Beneficio</th>
-          </tr>
-        </thead>
-        <tbody id="lista-body"></tbody>
-      </table>
-    </div>
+    </aside>
   </div>
 </div>
 
@@ -278,26 +332,31 @@ function redondearEA(p) {
 
 function calcularListado(compra, margenBajoPct) {
   const c = Number(compra) || 0;
-  if (c <= 0) return { listar: 0, neto: 0, regla: "—" };
+  if (c <= 0) return { listar: 0, neto: 0, regla: "—", tramo: "" };
   let bruto = 0;
   let regla = "";
-  if (c <= 15000) {
+  let tramo = "";
+  if (c < 15000) {
     bruto = c * (1 + margenBajoPct / 100);
-    regla = `+${margenBajoPct} % (tramo 0,5k–15k)`;
+    regla = `+${margenBajoPct} % (tramo 0,5k – 15k)`;
+    tramo = "t1";
   } else if (c < 20000) {
     bruto = (c + 4000) / 0.95;
-    regla = "+4k + 5 % EA (15k–19k)";
+    regla = "+4k + 5 % EA (tramo 15k – 19k)";
+    tramo = "t2";
   } else if (c < 50000) {
     bruto = (c + 5000) / 0.95;
-    regla = "+5k + 5 % EA (20k–50k)";
+    regla = "+5k + 5 % EA (tramo 20k – 50k)";
+    tramo = "t3";
   } else {
     const milesExtra = Math.floor(c / 10000) + 1;
     bruto = (c + milesExtra * 1000) / 0.95;
     regla = `+${milesExtra}k + 5 % EA`;
+    tramo = milesExtra === 6 ? "t4" : (milesExtra === 7 ? "t5" : "t6");
   }
   const listar = redondearEA(bruto);
   const neto = Math.round(listar * 0.95 - c);
-  return { listar, neto, regla };
+  return { listar, neto, regla, tramo };
 }
 
 function cargarEstadoUsuario() {
@@ -317,8 +376,19 @@ let ui = {
 function renderCalculadora() {
   const c = Number(document.getElementById("calc-compra").value) || 0;
   const r = calcularListado(c, ui.margenPct);
-  document.getElementById("calc-res").innerHTML = `${fmtMiles(r.listar)} <small>monedas (neto: +${fmtMiles(r.neto)})</small>`;
-  document.getElementById("calc-detalle").textContent = `Regla aplicada: ${r.regla} · Tras 5 % de impuestos EA`;
+  document.getElementById("calc-res").innerHTML = `${fmtMiles(r.listar)} <small>monedas</small>`;
+  document.getElementById("calc-neto").textContent = `Beneficio neto: +${fmtMiles(r.neto)} monedas (tras 5 % EA)`;
+  document.getElementById("calc-detalle").textContent = `Regla aplicada: ${r.regla}`;
+  document.getElementById("tramo-t1-val").textContent = `+${ui.margenPct} %`;
+  if (c >= 70000) {
+    const k = Math.floor(c / 10000) + 1;
+    document.getElementById("tramo-t6-val").textContent = `${Math.floor(c / 1000)}k → +${k}k + 5 %`;
+  } else {
+    document.getElementById("tramo-t6-val").textContent = "120k → +13k + 5 %";
+  }
+  document.querySelectorAll("#tramos-list .tramo-item").forEach(el => {
+    el.classList.toggle("activo", el.dataset.tramo === r.tramo);
+  });
 }
 
 function render() {
