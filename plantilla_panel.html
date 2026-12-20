@@ -183,6 +183,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
       </div>
     </div>
     <div class="controls-group">
+      <button class="btn-sec" id="btn-actualizar" style="padding:8px 13px;font-size:13px" title="Lanzar una captura manual en la nube">↻ Actualizar ahora</button>
       <button class="btn-sec" id="btn-copiar" style="padding:8px 14px;font-size:13px">Copiar post para X</button>
       <button class="btn" id="btn-imagen-x">Descargar imagen X</button>
     </div>
@@ -281,6 +282,42 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
         <tbody id="tabla-body"></tbody>
       </table>
     </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-actualizar" role="dialog" aria-modal="true">
+  <div class="modal" style="width:min(540px, 100%)">
+    <div class="modal-head">
+      <div class="modal-title">
+        <div>
+          <h2>Actualizar datos manualmente</h2>
+          <p class="sub">Lanza una captura inmediata desde fut.gg en la nube</p>
+        </div>
+      </div>
+      <button class="modal-close" id="act-cerrar">✕ Cerrar</button>
+    </div>
+    <p id="act-estado" style="font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.5">
+      Puedes lanzar la captura de dos formas:
+    </p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="btn" id="act-lanzar-directo" style="display:none;padding:10px 14px">↻ Capturar ahora directamente (1 clic)</button>
+      <a class="btn-sec" href="https://github.com/pedsanut-afk/Medias-FC-27/actions/workflows/capturar.yml" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;padding:10px 14px;font-size:13px">
+        Abrir en GitHub Actions (pulsar Run workflow) ↗
+      </a>
+    </div>
+    <details style="margin-top:16px;border-top:1px solid var(--border);padding-top:12px">
+      <summary style="cursor:pointer;font-size:12px;color:var(--muted);font-weight:600">
+        Configurar captura directa en 1 clic (opcional, se guarda solo en tu navegador)
+      </summary>
+      <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:8px 0">
+        Crea un token en GitHub (<i>Settings → Developer settings → Personal access tokens → Fine-grained tokens</i>) con permiso <b>Actions: Read and write</b> solo para el repo <b>Medias-FC-27</b> y pégalo aquí. Nunca se sube a GitHub.
+      </p>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <input type="password" id="act-token" placeholder="github_pat_..." style="flex:1;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font:inherit;font-size:13px">
+        <button class="btn-sec" id="act-guardar-token">Guardar</button>
+        <button class="btn-del" id="act-borrar-token" title="Borrar token guardado">✕</button>
+      </div>
+    </details>
   </div>
 </div>
 
@@ -1381,8 +1418,92 @@ document.getElementById("modal-media").onclick = e => {
   if (e.target.id === "modal-media") cerrarModalMedia();
 };
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") cerrarModalMedia();
+  if (e.key === "Escape") {
+    cerrarModalMedia();
+    document.getElementById("modal-actualizar").classList.remove("open");
+  }
 });
+
+// Botón "Actualizar ahora" (GitHub Actions manual + modo directo con token local)
+const LS_GH_TOKEN = "mercado_fc27_gh_token_v1";
+const GH_REPO = "pedsanut-afk/Medias-FC-27";
+const GH_WF = "capturar.yml";
+
+function refrescarUIActualizar() {
+  const tok = localStorage.getItem(LS_GH_TOKEN) || "";
+  document.getElementById("act-token").value = tok;
+  document.getElementById("act-lanzar-directo").style.display = tok ? "block" : "none";
+}
+
+async function lanzarCapturaDirecta() {
+  const tok = localStorage.getItem(LS_GH_TOKEN) || "";
+  const btn = document.getElementById("act-lanzar-directo");
+  const est = document.getElementById("act-estado");
+  if (!tok) return;
+  btn.disabled = true;
+  btn.textContent = "Lanzando captura...";
+  est.style.color = "var(--brand-text)";
+  est.textContent = "Enviando orden a GitHub Actions...";
+  try {
+    const res = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/${GH_WF}/dispatches`, {
+      method: "POST",
+      headers: {
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${tok}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ ref: "main" })
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`HTTP ${res.status}: ${txt.slice(0, 120)}`);
+    }
+    est.textContent = "✅ Captura lanzada en la nube. Esperando ~55 segundos a que se publique la web...";
+    let seg = 55;
+    const iv = setInterval(() => {
+      seg--;
+      if (seg <= 0) {
+        clearInterval(iv);
+        location.reload(true);
+      } else {
+        btn.textContent = `Actualizando web (${seg}s)...`;
+      }
+    }, 1000);
+  } catch (err) {
+    est.style.color = "var(--bad)";
+    est.textContent = `No se pudo lanzar automáticamente (${err.message}). Revisa el token o usa el botón de GitHub Actions.`;
+    btn.disabled = false;
+    btn.textContent = "↻ Capturar ahora directamente (1 clic)";
+  }
+}
+
+document.getElementById("btn-actualizar").onclick = () => {
+  refrescarUIActualizar();
+  document.getElementById("act-estado").style.color = "var(--muted)";
+  document.getElementById("act-estado").textContent = localStorage.getItem(LS_GH_TOKEN)
+    ? "Token guardado en este navegador. Pulsa abajo para capturar y recargar automáticamente:"
+    : "Puedes lanzar la captura en GitHub Actions o configurar tu token abajo para hacerlo en 1 clic sin salir de la página:";
+  document.getElementById("modal-actualizar").classList.add("open");
+};
+document.getElementById("act-cerrar").onclick = () =>
+  document.getElementById("modal-actualizar").classList.remove("open");
+document.getElementById("modal-actualizar").onclick = e => {
+  if (e.target.id === "modal-actualizar") document.getElementById("modal-actualizar").classList.remove("open");
+};
+document.getElementById("act-lanzar-directo").onclick = lanzarCapturaDirecta;
+document.getElementById("act-guardar-token").onclick = () => {
+  const v = document.getElementById("act-token").value.trim();
+  if (v) localStorage.setItem(LS_GH_TOKEN, v);
+  refrescarUIActualizar();
+  document.getElementById("act-estado").style.color = "var(--brand-text)";
+  document.getElementById("act-estado").textContent = "✅ Token guardado solo en este navegador. Ya puedes pulsar 'Capturar ahora directamente'.";
+};
+document.getElementById("act-borrar-token").onclick = () => {
+  localStorage.removeItem(LS_GH_TOKEN);
+  refrescarUIActualizar();
+  document.getElementById("act-estado").style.color = "var(--muted)";
+  document.getElementById("act-estado").textContent = "Token eliminado de este navegador.";
+};
 
 // Inicializar fecha del formulario de eventos a la hora actual
 (function initFechaEv() {
