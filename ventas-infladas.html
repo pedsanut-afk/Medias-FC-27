@@ -187,41 +187,24 @@ tr.row-tengo td:first-child { border-left: 3px solid var(--brand); }
 
   <div class="banner-dia" id="banner-dia"></div>
 
-  <div class="grid-3">
-    <!-- Calculadora OP Selling con tu métrica del Discord -->
-    <div class="card" style="margin-bottom:0">
-      <div class="k">Calculadora rápida (Métrica Discord)</div>
-      <div class="calc-row">
-        <input type="number" id="calc-compra" class="inp inp-num" value="10000" min="200" step="100" title="Precio de compra">
-        <div class="seg" id="seg-margen">
-          <button data-val="30" aria-pressed="true">+30 %</button>
-          <button data-val="50" aria-pressed="false">+50 %</button>
-          <button data-val="70" aria-pressed="false">+70 %</button>
+  <!-- Calculadora OP Selling con tu métrica del Discord -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+      <div>
+        <div class="k" style="margin-bottom:6px">Calculadora rápida (Métrica Discord)</div>
+        <div class="calc-row" style="margin-bottom:0">
+          <input type="number" id="calc-compra" class="inp inp-num" value="10000" min="200" step="100" title="Precio de compra">
+          <div class="seg" id="seg-margen">
+            <button data-val="30" aria-pressed="true">+30 %</button>
+            <button data-val="50" aria-pressed="false">+50 %</button>
+            <button data-val="70" aria-pressed="false">+70 %</button>
+          </div>
         </div>
       </div>
-      <div class="big-num" id="calc-res">—</div>
-      <div class="sub" id="calc-detalle" style="margin-top:4px"></div>
-    </div>
-
-    <!-- Temporizador de 1 hora + relistados -->
-    <div class="card" style="margin-bottom:0">
-      <div class="k">Temporizador de relistado (1 hora)</div>
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
-        <div class="big-num" id="timer-txt">60:00</div>
-        <span class="chip" id="relist-count">Relistados hoy: 0 / 10</span>
+      <div style="text-align:right">
+        <div class="big-num" id="calc-res">—</div>
+        <div class="sub" id="calc-detalle" style="margin-top:4px"></div>
       </div>
-      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-        <button class="btn" id="btn-timer-start" style="padding:6px 12px;font-size:12px">▶ Iniciar 1 h</button>
-        <button class="btn-sec" id="btn-timer-reset">↺ Reiniciar</button>
-        <button class="btn-sec" id="btn-relist-plus">+1 Relistado</button>
-      </div>
-    </div>
-
-    <!-- Beneficio acumulado -->
-    <div class="card" style="margin-bottom:0">
-      <div class="k">Seguimiento de ventas (esta lista)</div>
-      <div class="big-num" id="stat-beneficio">0 <small>monedas netas</small></div>
-      <div class="chips" id="stat-chips"></div>
     </div>
   </div>
 
@@ -389,58 +372,6 @@ function renderCalculadora() {
   document.getElementById("calc-detalle").textContent = `Regla aplicada: ${r.regla} · Tras 5 % de impuestos EA`;
 }
 
-// Temporizador de 1 hora
-let timerRestante = 3600;
-let timerInt = null;
-function pintarTimer() {
-  const mm = String(Math.floor(timerRestante / 60)).padStart(2, "0");
-  const ss = String(timerRestante % 60).padStart(2, "0");
-  const el = document.getElementById("timer-txt");
-  el.textContent = `${mm}:${ss}`;
-  el.style.color = timerRestante <= 60 ? "#ffd166" : "var(--brand-text)";
-}
-document.getElementById("btn-timer-start").onclick = () => {
-  const btn = document.getElementById("btn-timer-start");
-  if (timerInt) {
-    clearInterval(timerInt);
-    timerInt = null;
-    btn.textContent = "▶ Reanudar";
-    return;
-  }
-  btn.textContent = "⏸ Pausar";
-  timerInt = setInterval(() => {
-    timerRestante = Math.max(0, timerRestante - 1);
-    pintarTimer();
-    if (timerRestante === 0) {
-      clearInterval(timerInt);
-      timerInt = null;
-      btn.textContent = "▶ Iniciar 1 h";
-      alert("⏰ ¡Hora cumplida! Revisa tus ventas, recompra las vendidas y vuelve a relistar.");
-    }
-  }, 1000);
-};
-document.getElementById("btn-timer-reset").onclick = () => {
-  if (timerInt) { clearInterval(timerInt); timerInt = null; }
-  timerRestante = 3600;
-  document.getElementById("btn-timer-start").textContent = "▶ Iniciar 1 h";
-  pintarTimer();
-};
-
-function renderRelistados() {
-  const hoy = new Date().toISOString().slice(0, 10);
-  let data = { fecha: hoy, n: 0 };
-  try {
-    const saved = JSON.parse(localStorage.getItem(LS_RELIST_KEY) || "null");
-    if (saved && saved.fecha === hoy) data = saved;
-  } catch {}
-  document.getElementById("relist-count").textContent = `Relistados hoy: ${data.n} / 10`;
-  document.getElementById("btn-relist-plus").onclick = () => {
-    data.n += 1;
-    localStorage.setItem(LS_RELIST_KEY, JSON.stringify(data));
-    renderRelistados();
-  };
-}
-
 function render() {
   if (!DATOS_OP || !DATOS_OP.listas?.length) {
     document.getElementById("subtitulo").textContent = "Sin listas generadas todavía.";
@@ -489,13 +420,6 @@ function render() {
   document.getElementById("prog-fill").style.width = `${Math.min(100, (nTengo / lista.cartas.length) * 100)}%`;
   document.getElementById("prog-txt").textContent = `${nTengo} / ${lista.cartas.length} cartas compradas (1 copia por jugador)`;
   document.getElementById("prog-inversion").textContent = `Invertido en lista: ${fmtMiles(inversionEst)} monedas`;
-
-  document.getElementById("stat-beneficio").innerHTML = `+${fmtMiles(totalBeneficio)} <small>monedas netas</small>`;
-  document.getElementById("stat-chips").innerHTML = `
-    <span class="chip good">Ventas: <strong>${totalVentas}</strong></span>
-    <span class="chip ${nRecomprar ? "warn" : ""}">Recomprar: <strong>${nRecomprar}</strong></span>
-    <span class="chip">En lista: <strong>${nTengo}/${lista.cartas.length}</strong></span>
-  `;
 
   // Filtrar cartas
   const q = ui.busqueda.trim().toLowerCase();
@@ -688,8 +612,6 @@ document.getElementById("imp-aplicar").onclick = () => {
 
 renderBannerDia();
 renderCalculadora();
-renderRelistados();
-pintarTimer();
 render();
 </script>
 </body>
