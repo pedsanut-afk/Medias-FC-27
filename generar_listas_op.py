@@ -20,6 +20,7 @@ import json
 import re
 import subprocess
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from datetime import datetime
@@ -161,6 +162,55 @@ def obtener_lista_95_futbin(min_max_rangos):
     return cartas, rango_usado
 
 
+def norm_nombre(s):
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+
+
+def actualizar_precios_lista(lista_existente, rangos):
+    """Mantiene EXACTAMENTE las mismas 95 cartas y solo actualiza el campo 'precio'
+    buscando sus precios actuales en FUTBIN dentro de los rangos de esa lista."""
+    cartas_fb = []
+    vistos = set()
+    for mn, mx in rangos:
+        for page in range(1, 6):
+            body = descargar_pagina_futbin(mn, mx, page)
+            if not body:
+                break
+            encontradas = parsear_filas_futbin(body)
+            if not encontradas:
+                break
+            for c in encontradas:
+                if c["id"] not in vistos:
+                    vistos.add(c["id"])
+                    cartas_fb.append(c)
+            time.sleep(4.0)
+
+    # Indexar precios de FUTBIN por (nombre normalizado, media) y por tokens de apellido + media
+    por_exacto = {}
+    por_media = {}
+    for c in cartas_fb:
+        nn = norm_nombre(c["nombre"])
+        por_exacto[(nn, c["media"])] = c["precio"]
+        por_media.setdefault(c["media"], []).append((nn, c["precio"]))
+
+    actualizadas = 0
+    for carta in lista_existente["cartas"]:
+        nn = norm_nombre(carta["nombre"])
+        m = int(carta["media"])
+        precio = por_exacto.get((nn, m))
+        if precio is None:
+            # Coincidencia parcial por nombre corto (ej. "Mbeumo" dentro de "Bryan Mbeumo") con misma media
+            for fb_nom, fb_precio in por_media.get(m, []):
+                if nn and (nn in fb_nom or fb_nom in nn):
+                    precio = fb_precio
+                    break
+        if precio:
+            carta["precio"] = precio
+            actualizadas += 1
+    return actualizadas
+
+
 def generar_html(datos):
     if not PLANTILLA_OP.exists():
         return
@@ -202,11 +252,12 @@ def publicar_en_github(fecha_str):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Genera listas de 95 cartas desde FUTBIN con precios reales.")
+    parser = argparse.ArgumentParser(description="Actualiza precios (o regenera listas) de Ventas Infladas desde FUTBIN.")
     parser.add_argument("--solo-html", action="store_true", help="Regenerar ventas-infladas.html desde listas_op.json")
     parser.add_argument("--sin-push", action="store_true", help="No subir automaticamente a GitHub")
     parser.add_argument("--lista", help="Actualizar solo una lista: 100k, 250k, 500k, 1M, 2M o 5M")
-    parser.add_argument("--espera-min", type=int, default=20, help="Minutos de pausa entre listas para no disparar limites de FUTBIN (defecto: 20)")
+    parser.add_argument("--espera-min", type=int, default=20, help="Minutos de pausa entre listas (defecto: 20)")
+    parser.add_argument("--regenerar-listas", action="store_true", help="Cambiar los 95 jugadores por una lista nueva de FUTBIN (por defecto SOLO actualiza precios)")
     args = parser.parse_args()
 
     if args.solo_html and SALIDA_JSON.exists():
@@ -217,7 +268,6 @@ def main():
 
     DATOS.mkdir(parents=True, exist_ok=True)
 
-    # Cargar listas previas para no perder las demas al actualizar poco a poco
     previas = {}
     if SALIDA_JSON.exists():
         try:
@@ -236,37 +286,43 @@ def main():
 
     for idx, (lid, etiqueta, presupuesto, objetivo, rangos) in enumerate(objetivos):
         fecha_str = datetime.now().strftime("%Y-%m-%d %H:%M")
-        print(f"\n[{fecha_str}] Descargando lista {etiqueta} ({TAMANO_LISTA} cartas populares de FUTBIN)...", flush=True)
+        clave = lid.lower()
         try:
-            cartas, (mn, mx) = obtener_lista_95_futbin(rangos)
-            total_real = sum(c["precio"] for c in cartas)
-            print(f"  -> {len(cartas)} cartas unicas | rango {mn:,}-{mx:,} | suma real: {total_real:,}", flush=True)
-            previas[lid.lower()] = {
-                "id": lid,
-                "etiqueta": etiqueta,
-                "presupuesto": presupuesto,
-                "precio_objetivo": objetivo,
-                "rango_min": mn,
-                "rango_max": mx,
-                "actualizado": fecha_str,
-                "url_futbin": f"https://www.futbin.com/27/players?page=1&ps_price={mn}-{mx}&sort=likes&order=desc",
-                "cartas": cartas,
-            }
+            if not args.regenerar_listas and clave in previas and previas[clave].get("cartas"):
+                print(f"\n[{fecha_str}] Actualizando SOLO PRECIOS de la lista {etiqueta} (sin cambiar tus 95 cartas)...", flush=True)
+                n_act = actualizar_precios_lista(previas[clave], rangos)
+                previas[clave]["actualizado"] = fecha_str
+                print(f"  -> Precios actualizados en {n_act}/{len(previas[clave]['cartas'])} cartas.", flush=True)
+            else:
+                print(f"\n[{fecha_str}] Creando lista nueva {etiqueta} ({TAMANO_LISTA} cartas populares de FUTBIN)...", flush=True)
+                cartas, (mn, mx) = obtener_lista_95_futbin(rangos)
+                total_real = sum(c["precio"] for c in cartas)
+                print(f"  -> {len(cartas)} cartas unicas | rango {mn:,}-{mx:,} | suma real: {total_real:,}", flush=True)
+                previas[clave] = {
+                    "id": lid,
+                    "etiqueta": etiqueta,
+                    "presupuesto": presupuesto,
+                    "precio_objetivo": objetivo,
+                    "rango_min": mn,
+                    "rango_max": mx,
+                    "actualizado": fecha_str,
+                    "url_futbin": f"https://www.futbin.com/27/players?page=1&ps_price={mn}-{mx}&sort=likes&order=desc",
+                    "cartas": cartas,
+                }
             listas_ordenadas = [previas[p[0].lower()] for p in PRESUPUESTOS if p[0].lower() in previas]
             resultado = {
                 "generado": fecha_str,
-                "fuente": "FUTBIN (Console · Populares)",
+                "fuente": "FUTBIN (Console)",
                 "tamano_lista": TAMANO_LISTA,
                 "listas": listas_ordenadas,
             }
             SALIDA_JSON.write_text(json.dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8")
             generar_html(resultado)
             if not args.sin_push:
-                publicar_en_github(f"{etiqueta} {fecha_str}")
+                publicar_en_github(f"precios {etiqueta} {fecha_str}")
         except Exception as exc:
             print(f"  Aviso en lista {etiqueta}: {exc}", flush=True)
 
-        # Pausa entre listas (excepto tras la ultima)
         if idx < len(objetivos) - 1 and args.espera_min > 0:
             siguiente = objetivos[idx + 1][1]
             print(f"Esperando {args.espera_min} minutos antes de la lista {siguiente} (Ctrl+C para parar)...", flush=True)
@@ -275,7 +331,7 @@ def main():
                 time.sleep(60)
             print(" " * 60, end="\r", flush=True)
 
-    print("\nProceso completado: todas las listas procesadas.")
+    print("\nProceso completado.")
 
 
 if __name__ == "__main__":
