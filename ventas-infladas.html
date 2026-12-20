@@ -185,8 +185,6 @@ tr.row-tengo td:first-child { border-left: 3px solid var(--brand); }
     </div>
   </header>
 
-  <div class="banner-dia" id="banner-dia"></div>
-
   <!-- Calculadora OP Selling con tu métrica del Discord -->
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
@@ -345,25 +343,6 @@ let ui = {
   filtro: "todas",
   busqueda: ""
 };
-
-// Banner contextual segun el dia (tuits 13 y 14/15)
-function renderBannerDia() {
-  const d = new Date().getDay(); // 0=Dom, 4=Jue, 5=Vie, 6=Sab
-  const el = document.getElementById("banner-dia");
-  if (d === 4 || d === 5) {
-    el.className = "banner-dia warn";
-    el.innerHTML = "<span>⚠️ <b>Jueves / Viernes:</b> suele bajar el mercado por sobres de la tienda. En listas altas (500k–5M), vigila o vende antes tus cartas más caras.</span><span>OP Selling · Consejo del día</span>";
-  } else if (d === 0) {
-    el.className = "banner-dia warn";
-    el.innerHTML = "<span>🔥 <b>Domingo (Fin de semana + Champs):</b> buen volumen de casuals, pero la gente vende sus equipos de FUT Champions → cuidado al recomprar cartas meta.</span><span>OP Selling · Consejo del día</span>";
-  } else if (d === 6) {
-    el.className = "banner-dia";
-    el.innerHTML = "<span>🟢 <b>Sábado (Pico de jugadores casual):</b> el mejor momento de la semana para OP Selling. Aprovecha para hacer 8–10 relistados.</span><span>OP Selling · Consejo del día</span>";
-  } else {
-    el.className = "banner-dia";
-    el.innerHTML = "<span>🟢 <b>Entre semana:</b> ritmo más tranquilo. Recuerda la regla de oro: 1 copia por carta, recomprar al acabar la hora y relistar 8–10 veces al día.</span><span>OP Selling · Consejo del día</span>";
-  }
-}
 
 function renderCalculadora() {
   const c = Number(document.getElementById("calc-compra").value) || 0;
@@ -610,7 +589,6 @@ document.getElementById("imp-aplicar").onclick = () => {
     : "No coincidió ninguna carta con las listas (comprueba que estés en el rango de alguna lista).";
 };
 
-renderBannerDia();
 renderCalculadora();
 render();
 </script>
