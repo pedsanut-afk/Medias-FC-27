@@ -115,6 +115,7 @@ tbody tr:hover { background: rgba(63,220,18,0.06); }
 .spark-svg { width: 100%; height: 48px; display: block; overflow: visible; }
 .spark-meta { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 2px; }
 .chart-box { width: 100%; height: 390px; }
+.chart-box-idx { width: 100%; height: 250px; }
 .chart-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
 .chart-pills { display: flex; flex-wrap: wrap; gap: 6px; }
 .pill {
@@ -209,11 +210,23 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   </div>
 
   <div class="hero" id="hero"></div>
+
+  <div class="card" id="card-grafico-indice">
+    <div class="chart-head">
+      <div class="k" style="margin:0">Evolución del Índice del fodder (solo índice general)</div>
+      <div class="seg" id="seg-indice-modo">
+        <button data-val="cpg" aria-pressed="true">CPG medio</button>
+        <button data-val="base100" aria-pressed="false">Base 100</button>
+      </div>
+    </div>
+    <div class="chart-box-idx" id="grafico-indice"></div>
+  </div>
+
   <div class="tiles" id="tiles"></div>
 
   <div class="card">
     <div class="chart-head">
-      <div class="k" id="titulo-grafico" style="margin:0">Evolución del Índice del fodder</div>
+      <div class="k" id="titulo-grafico" style="margin:0">Evolución por media</div>
       <div class="chart-pills" id="chart-pills"></div>
     </div>
     <div class="chart-box" id="grafico"></div>
@@ -381,7 +394,8 @@ let estado = {
   metrica: "cpg",
   horas: 0,
   mostrarEventos: true,
-  vistaGrafico: "indice" // "indice" | "todas" | número de media (ej. 84)
+  modoIndice: "cpg",
+  vistaGrafico: "todas" // "todas" | número de media (ej. 84)
 };
 
 function obtenerEventos() {
@@ -646,19 +660,17 @@ function render() {
     const h24 = valorHace(idx, 24, "cpg");
     const cAnt = fmtPct(act.cpg, ant);
     const c24 = fmtPct(act.cpg, h24);
-    const sparkIdx = crearSparkline(idx, "cpg", "#3fdc12");
     heroHtml += `
-      <div class="card tile" id="card-indice" title="Haz clic para ver la evolución del Índice del fodder">
+      <div class="card tile" id="card-indice" title="Haz clic para ver el historial completo del Índice del fodder">
         <div class="tile-top" style="margin-bottom:4px">
           <div class="k" style="margin:0">Índice del fodder (medias ${DATOS.config.cesta_indice.join("-")})</div>
-          <span class="ver-link" style="font-size:12px">Ver evolución →</span>
+          <span class="ver-link" style="font-size:12px">Historial →</span>
         </div>
         <div class="big">${fmtDec(act.cpg)} <small>CPG · base 100: ${fmtDec(base100, 1)}</small></div>
         <div class="chips">
           <span class="chip">vs anterior: <strong class="${cAnt.cls}">${cAnt.txt}</strong></span>
           <span class="chip">vs 24 h: <strong class="${c24.cls}">${c24.txt}</strong></span>
         </div>
-        ${sparkIdx}
       </div>`;
   }
 
@@ -742,18 +754,55 @@ function render() {
     el.onclick = () => abrirModalMedia(Number(el.dataset.media));
   });
 
-  // Gráfico principal limpio (estilo trading, sin textos montados ni barra de iconos)
+  // 1) Gráfica dedicada SOLO al Índice del fodder (ancho completo, sin deformar)
   const campo = estado.metrica;
   const maxTs = Math.max(...medias.flatMap(m => series[m].map(p => p.ts)));
   const minTs = estado.horas ? maxTs - estado.horas * 3600 * 1000 : 0;
+  const cardGrafIdx = document.getElementById("card-grafico-indice");
+  if (idx.length && typeof Plotly !== "undefined") {
+    cardGrafIdx.style.display = "block";
+    const baseIdx = idx[0].cpg;
+    const ptsIdx = idx.filter(p => p.ts >= minTs).map(p => ({ ...p, base100: (p.cpg / baseIdx) * 100 }));
+    const mIdx = estado.modoIndice;
+    const capasEvIdx = capasEventosPlotly(obtenerEventos(), minTs, maxTs);
+    Plotly.newPlot("grafico-indice", [{
+      name: "Índice del fodder",
+      x: ptsIdx.map(p => p.fecha),
+      y: ptsIdx.map(p => p[mIdx]),
+      customdata: ptsIdx.map(p => `${fmtDec(p.cpg)} CPG · Base 100: ${fmtDec(p.base100, 1)}`),
+      hovertemplate: "<b>%{customdata}</b><extra>Índice del fodder</extra>",
+      type: "scatter",
+      mode: ptsIdx.length === 1 ? "markers" : "lines+markers",
+      fill: "tozeroy",
+      fillcolor: "rgba(63,220,18,0.12)",
+      line: { color: "#3fdc12", width: 3, shape: "spline", smoothing: 0.45 },
+      marker: { size: 7, color: "#3fdc12", line: { color: "#050805", width: 1.5 } }
+    }], {
+      paper_bgcolor: "transparent",
+      plot_bgcolor: "transparent",
+      font: { color: "#d8dcd8", family: "system-ui, sans-serif", size: 12 },
+      margin: { t: 18, r: 18, b: 34, l: 56 },
+      xaxis: { showgrid: false, linecolor: "rgba(255,255,255,0.10)", tickfont: { color: "#8c948c" } },
+      yaxis: {
+        gridcolor: "rgba(255,255,255,0.06)",
+        zeroline: false,
+        linecolor: "transparent",
+        tickfont: { color: "#8c948c" },
+        title: { text: mIdx === "cpg" ? "CPG medio" : "Base 100", font: { size: 12, color: "#8c948c" } }
+      },
+      showlegend: false,
+      hovermode: "x unified",
+      hoverlabel: { bgcolor: "#0d120d", bordercolor: "rgba(63,220,18,0.45)", font: { color: "#efefef", size: 12 } },
+      shapes: capasEvIdx.shapes,
+      annotations: capasEvIdx.annotations
+    }, { responsive: true, displayModeBar: false });
+  } else {
+    cardGrafIdx.style.display = "none";
+  }
 
-  // Pills de selección rápida arriba del gráfico
+  // 2) Gráfico de medias (comparativa o media individual)
   const pillsEl = document.getElementById("chart-pills");
-  const idxAct = idx.length ? idx[idx.length - 1].cpg : null;
   let pillsHtml = `
-    <button class="pill ${estado.vistaGrafico === "indice" ? "active" : ""}" style="--pill-col:#3fdc12" data-vista="indice">
-      <span class="p-dot"></span>Índice${idxAct != null ? ` <span class="p-val">${fmtDec(idxAct)}</span>` : ""}
-    </button>
     <button class="pill ${estado.vistaGrafico === "todas" ? "active" : ""}" style="--pill-col:#efefef" data-vista="todas">
       Comparar 84–88
     </button>`;
@@ -769,7 +818,7 @@ function render() {
   pillsEl.querySelectorAll(".pill").forEach(btn => {
     btn.onclick = () => {
       const v = btn.dataset.vista;
-      estado.vistaGrafico = (v === "indice" || v === "todas") ? v : Number(v);
+      estado.vistaGrafico = v === "todas" ? "todas" : Number(v);
       render();
     };
   });
@@ -777,24 +826,7 @@ function render() {
   let trazas = [];
   let yTitulo = campo === "cpg" ? "CPG (coins per gem)" : "Precio (monedas)";
 
-  if (estado.vistaGrafico === "indice" && idx.length) {
-    const ptsIdx = idx.filter(p => p.ts >= minTs);
-    document.getElementById("titulo-grafico").textContent = `Índice del fodder · ${nombreFuente}`;
-    yTitulo = "CPG medio (84–89 oro)";
-    trazas = [{
-      name: "Índice del fodder",
-      x: ptsIdx.map(p => p.fecha),
-      y: ptsIdx.map(p => p.cpg),
-      customdata: ptsIdx.map(p => `${fmtDec(p.cpg)} CPG`),
-      hovertemplate: "<b>%{customdata}</b><extra>Índice del fodder</extra>",
-      type: "scatter",
-      mode: ptsIdx.length === 1 ? "markers" : "lines+markers",
-      fill: "tozeroy",
-      fillcolor: "rgba(63,220,18,0.12)",
-      line: { color: "#3fdc12", width: 3, shape: "spline", smoothing: 0.5 },
-      marker: { size: 7, color: "#3fdc12", line: { color: "#050805", width: 1.5 } }
-    }];
-  } else if (typeof estado.vistaGrafico === "number" && series[estado.vistaGrafico]) {
+  if (typeof estado.vistaGrafico === "number" && series[estado.vistaGrafico]) {
     const m = estado.vistaGrafico;
     const pts = series[m].filter(p => p.ts >= minTs);
     const col = COLORES[m] || "#3fdc12";
@@ -815,7 +847,7 @@ function render() {
     }];
   } else {
     document.getElementById("titulo-grafico").textContent =
-      campo === "cpg" ? `Comparativa de CPG (${nombreFuente})` : `Comparativa de precios (${nombreFuente})`;
+      campo === "cpg" ? `Comparativa de CPG por media (${nombreFuente})` : `Comparativa de precios por media (${nombreFuente})`;
     trazas = medias.map(m => {
       const pts = series[m].filter(p => p.ts >= minTs);
       const col = COLORES[m] || "#aaa";
@@ -1545,6 +1577,12 @@ document.getElementById("btn-exportar-ev").onclick = () => {
   a.download = "eventos.json";
   a.click();
 };
+
+document.querySelectorAll("#seg-indice-modo button").forEach(b => b.onclick = () => {
+  estado.modoIndice = b.dataset.val;
+  document.querySelectorAll("#seg-indice-modo button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+});
 
 document.querySelectorAll("#seg-fuente button").forEach(b => b.onclick = () => {
   estado.fuente = b.dataset.val;
