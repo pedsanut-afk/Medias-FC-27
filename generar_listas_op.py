@@ -159,6 +159,7 @@ def obtener_lista_95_futbin(min_max_rangos):
         if len(cartas) >= TAMANO_LISTA:
             break
 
+    cartas.sort(key=lambda c: (c.get("precio", 0), c.get("nombre", "")))
     return cartas, rango_usado
 
 

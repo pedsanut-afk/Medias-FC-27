@@ -362,8 +362,14 @@ function render() {
   document.getElementById("prog-fill").style.width = `${Math.min(100, (nTengo / lista.cartas.length) * 100)}%`;
   document.getElementById("prog-txt").textContent = `${nTengo} / ${lista.cartas.length} cartas compradas (1 copia por jugador)`;
 
+  const ordenadas = [...lista.cartas].sort((a, b) => {
+    const pa = (typeof a.precio === "number" && a.precio > 0) ? a.precio : Number.MAX_SAFE_INTEGER;
+    const pb = (typeof b.precio === "number" && b.precio > 0) ? b.precio : Number.MAX_SAFE_INTEGER;
+    return pa !== pb ? pa - pb : a.nombre.localeCompare(b.nombre);
+  });
+
   const q = ui.busqueda.trim().toLowerCase();
-  const filtradas = lista.cartas.map((c, idx) => ({ c, idx })).filter(({ c }) => {
+  const filtradas = ordenadas.map((c, idx) => ({ c, idx })).filter(({ c }) => {
     const tengo = !!userLista[c.id]?.tengo;
     if (ui.filtro === "tengo" && !tengo) return false;
     if (ui.filtro === "faltan" && tengo) return false;
@@ -450,8 +456,13 @@ function render() {
       `Rango: ${fmtMiles(lista.rango_min)} – ${fmtMiles(lista.rango_max)} · Media ~${fmtMiles(lista.precio_objetivo)} monedas`,
       ""
     ];
-    lista.cartas.forEach((c, i) => {
-      lineas.push(`${i + 1}. ${c.nombre} (${c.media} · ${c.rareza})`);
+    ordenadas.forEach((c, i) => {
+      const p = (typeof c.precio === "number" && c.precio > 0) ? c.precio : null;
+      const calcC = p ? calcularListado(p, ui.margenPct) : null;
+      lineas.push(p
+        ? `${i + 1}. ${c.nombre} (${c.media}) · ${fmtMiles(p)} → Listar: ${fmtMiles(calcC.listar)}`
+        : `${i + 1}. ${c.nombre} (${c.media} · ${c.rareza})`
+      );
     });
     navigator.clipboard.writeText(lineas.join("\n")).then(() => {
       const b = document.getElementById("btn-copiar-discord");
