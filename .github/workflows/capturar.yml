@@ -1,7 +1,9 @@
-name: Capturar medias FC 27 (manual)
+name: Capturar medias FC 27 (nube cada 8 h)
 
 on:
-  # Cron desactivado porque FUTBIN bloquea IPs de la nube; la captura automática corre desde Windows y hace git push.
+  schedule:
+    # 03:07, 11:07 y 19:07 hora España (CET = UTC+1)
+    - cron: "7 2,10,18 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,8 +23,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Capturar precios de FUTBIN y actualizar web
-        run: python capturar_futgg.py
+      - name: Capturar precios de oro desde fut.gg y actualizar web
+        run: python capturar_futgg.py --fuente futgg --sin-push
 
       - name: Guardar cambios en el repositorio
         run: |
@@ -32,6 +34,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Sin cambios nuevos."
           else
-            git commit -m "Captura automática $(date +'%Y-%m-%d %H:%M')"
+            git commit -m "Captura nube (fut.gg) $(date +'%Y-%m-%d %H:%M')"
             git push
           fi

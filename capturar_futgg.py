@@ -17,6 +17,7 @@ import csv
 import html as html_lib
 import json
 import re
+import statistics
 import subprocess
 import sys
 import time
@@ -50,12 +51,25 @@ HEADERS = {
 
 CONFIG_DEFECTO = {
     "url_futbin": "https://www.futbin.com/27/squad-building-challenges/cheapest-item-score",
+    "url_futgg": "https://www.fut.gg/cheapest-by-rating/",
     "plataforma_defecto": "Console",
+    "medias": [83, 84, 85, 86, 87, 88, 89, 90, 91],
     "cesta_indice": [84, 85, 86, 87, 88, 89],
     "alerta_cpg": 0.90,
     "alertas_por_media": {},
     "hora_inicio": "19:00",
     "intervalo_horas": 8,
+    "item_score_base": {
+        "83": 410,
+        "84": 830,
+        "85": 2100,
+        "86": 4100,
+        "87": 5500,
+        "88": 8300,
+        "89": 11000,
+        "90": 14000,
+        "91": 19000,
+    },
 }
 
 
@@ -153,6 +167,66 @@ def extraer_futbin(pagina_html, fecha_str):
     return filas
 
 
+def extraer_futgg_oro(pagina_html, cfg, fecha_str):
+    """Extrae solo cartas de ORO (rarity 0/1) de fut.gg/cheapest-by-rating/.
+    Usa la mediana del Top 5 de oro para evitar precios desfasados de 1 carta
+    (si hay <= 2 cartas de oro, como en media 91, usa la mas barata)."""
+    bloques = list(re.finditer(r'<div id="rating-(\d+)"', pagina_html))
+    if not bloques:
+        raise ValueError("No se encontraron bloques de medias (id='rating-XX') en fut.gg.")
+
+    medias_objetivo = set(cfg.get("medias", [83, 84, 85, 86, 87, 88, 89, 90, 91]))
+    item_scores = cfg["item_score_base"]
+    patron_carta = re.compile(
+        r'<a href="/players/[^"]+"[^>]*>.*?'
+        r'rarities-level-3-large/(\d+)\.[^)]*\).*?'
+        r'<div class="text-white font-bold[^"]*">([^<]+)</div>.*?'
+        r'alt="FC Coin"[^/]*/?>([^<]+)</div>',
+        re.S,
+    )
+
+    filas = []
+    for idx, match in enumerate(bloques):
+        rating = int(match.group(1))
+        if rating not in medias_objetivo:
+            continue
+        inicio = match.start()
+        fin = bloques[idx + 1].start() if idx + 1 < len(bloques) else inicio + 35000
+        trozo = pagina_html[inicio:fin]
+
+        oros = []
+        for rar_id, nombre_raw, precio_raw in patron_carta.findall(trozo):
+            if int(rar_id) not in (0, 1):
+                continue
+            precio = int(re.sub(r"\D", "", precio_raw) or 0)
+            if precio > 0:
+                oros.append((html_lib.unescape(nombre_raw.strip()), precio))
+
+        if not oros:
+            continue
+
+        oros.sort(key=lambda c: c[1])
+        precios_top = [p for _, p in oros[:5]]
+        precio_mercado = precios_top[0] if len(precios_top) <= 2 else int(round(statistics.median(precios_top)))
+        item_score = int(item_scores.get(str(rating), 0))
+        if item_score <= 0:
+            continue
+        cpg = round(precio_mercado / item_score, 2)
+
+        filas.append({
+            "fecha": fecha_str,
+            "plataforma": "Console",
+            "media": str(rating),
+            "tipo": "Gold (fut.gg)",
+            "precio": str(precio_mercado),
+            "jugadores": str(len(oros)),
+            "item_score": str(item_score),
+            "cpg": f"{cpg:.2f}",
+        })
+
+    return filas
+
+
 # ---------- 2. Persistencia CSV y eventos ----------
 
 def leer_csv(ruta):
@@ -163,6 +237,66 @@ def leer_csv(ruta):
     for r in filas:
         if "cpg" not in r and "cpp" in r:
             r["cpg"] = r["cpp"]
+    return filas
+
+
+def extraer_futgg_oro(pagina_html, cfg, fecha_str):
+    """Extrae solo cartas de ORO (rarity 0/1) de fut.gg/cheapest-by-rating/.
+    Usa la mediana del Top 5 de oro para evitar precios desfasados de 1 carta
+    (si hay <= 2 cartas de oro, como en media 91, usa la mas barata)."""
+    bloques = list(re.finditer(r'<div id="rating-(\d+)"', pagina_html))
+    if not bloques:
+        raise ValueError("No se encontraron bloques de medias (id='rating-XX') en fut.gg.")
+
+    medias_objetivo = set(cfg.get("medias", [83, 84, 85, 86, 87, 88, 89, 90, 91]))
+    item_scores = cfg["item_score_base"]
+    patron_carta = re.compile(
+        r'<a href="/players/[^"]+"[^>]*>.*?'
+        r'rarities-level-3-large/(\d+)\.[^)]*\).*?'
+        r'<div class="text-white font-bold[^"]*">([^<]+)</div>.*?'
+        r'alt="FC Coin"[^/]*/?>([^<]+)</div>',
+        re.S,
+    )
+
+    filas = []
+    for idx, match in enumerate(bloques):
+        rating = int(match.group(1))
+        if rating not in medias_objetivo:
+            continue
+        inicio = match.start()
+        fin = bloques[idx + 1].start() if idx + 1 < len(bloques) else inicio + 35000
+        trozo = pagina_html[inicio:fin]
+
+        oros = []
+        for rar_id, nombre_raw, precio_raw in patron_carta.findall(trozo):
+            if int(rar_id) not in (0, 1):
+                continue
+            precio = int(re.sub(r"\D", "", precio_raw) or 0)
+            if precio > 0:
+                oros.append((html_lib.unescape(nombre_raw.strip()), precio))
+
+        if not oros:
+            continue
+
+        oros.sort(key=lambda c: c[1])
+        precios_top = [p for _, p in oros[:5]]
+        precio_mercado = precios_top[0] if len(precios_top) <= 2 else int(round(statistics.median(precios_top)))
+        item_score = int(item_scores.get(str(rating), 0))
+        if item_score <= 0:
+            continue
+        cpg = round(precio_mercado / item_score, 2)
+
+        filas.append({
+            "fecha": fecha_str,
+            "plataforma": "Console",
+            "media": str(rating),
+            "tipo": "Gold (fut.gg)",
+            "precio": str(precio_mercado),
+            "jugadores": str(len(oros)),
+            "item_score": str(item_score),
+            "cpg": f"{cpg:.2f}",
+        })
+
     return filas
 
 
@@ -493,13 +627,31 @@ def publicar_en_github(fecha_str):
         log(f"Aviso git push: {r_push.stderr.strip()}")
 
 
-def ejecutar_captura(cfg, subir_github=True):
+def ejecutar_captura(cfg, subir_github=True, fuente="auto"):
     fecha_str = datetime.now().strftime(FMT)
-    log(f"Conectando a FUTBIN ({cfg['url_futbin']}) ...")
-    html_fb = descargar_html(cfg["url_futbin"])
-    nuevas_fb = extraer_futbin(html_fb, fecha_str)
+    nuevas_fb = []
+    fuente_usada = ""
+
+    if fuente in ("auto", "futbin"):
+        try:
+            log(f"Conectando a FUTBIN ({cfg['url_futbin']}) ...")
+            html_fb = descargar_html(cfg["url_futbin"], reintentos=2)
+            nuevas_fb = extraer_futbin(html_fb, fecha_str)
+            fuente_usada = "FUTBIN"
+        except Exception as exc:
+            if fuente == "futbin":
+                raise
+            log(f"FUTBIN no disponible ({exc}). Cambiando a fut.gg (solo oro, mediana Top 5)...")
+
+    if not nuevas_fb and fuente in ("auto", "futgg"):
+        log(f"Conectando a fut.gg ({cfg['url_futgg']}) ...")
+        html_gg = descargar_html(cfg["url_futgg"], reintentos=3)
+        nuevas_fb = extraer_futgg_oro(html_gg, cfg, fecha_str)
+        fuente_usada = "fut.gg"
+
     if not nuevas_fb:
-        raise ValueError("No se extrajo ninguna fila de FUTBIN.")
+        raise ValueError("No se extrajo ninguna fila ni de FUTBIN ni de fut.gg.")
+
     todas_fb, agr_fb = guardar_futbin(nuevas_fb)
 
     con_fb = [r for r in nuevas_fb if r["plataforma"] == cfg["plataforma_defecto"] and es_oro(r.get("tipo"))]
@@ -507,7 +659,7 @@ def ejecutar_captura(cfg, subir_github=True):
         f"{m}:{miles(int(min([r for r in con_fb if int(r['media']) == m], key=lambda x: float(x['cpg']))['precio']))}"
         for m in sorted({int(r["media"]) for r in con_fb})
     )
-    log(f"FUTBIN OK ({agr_fb} filas nuevas, Console+PC) -> {resumen}")
+    log(f"{fuente_usada} OK ({agr_fb} filas nuevas) -> {resumen}")
 
     INFORME.write_text(generar_informe(todas_fb, cfg), encoding="utf-8")
     generar_panel(todas_fb, cfg)
@@ -520,12 +672,13 @@ def ejecutar_captura(cfg, subir_github=True):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Capturador de medias cada 8 horas desde FUTBIN (CPG).")
+    parser = argparse.ArgumentParser(description="Capturador de medias cada 8 horas (FUTBIN / fut.gg solo oro).")
     parser.add_argument("--bucle", action="store_true", help="Quedarse abierto capturando cada 8 h desde las 19:00")
     parser.add_argument("--solo-panel", action="store_true", help="Regenerar informe y panel sin descargar")
     parser.add_argument("--sin-inicial", action="store_true", help="En modo --bucle, esperar a la próxima hora sin capturar al arrancar")
     parser.add_argument("--sin-push", action="store_true", help="No subir automáticamente a GitHub")
     parser.add_argument("--si-toca", action="store_true", help="Capturar solo si falta la captura de la franja actual (03:00/11:00/19:00)")
+    parser.add_argument("--fuente", choices=["auto", "futbin", "futgg"], default="auto", help="Fuente de datos: auto, futbin o futgg")
     parser.add_argument("--evento", nargs=3, metavar=("FECHA", "TIPO", "TITULO"), help="Añadir evento al diario")
     args = parser.parse_args()
 
@@ -552,13 +705,13 @@ def main():
 
     subir = not args.sin_push
     if not args.bucle:
-        ejecutar_captura(cfg, subir_github=subir)
+        ejecutar_captura(cfg, subir_github=subir, fuente=args.fuente)
         return
 
     log(f"Modo automático iniciado: cada {cfg['intervalo_horas']} h desde las {cfg['hora_inicio']} (Ctrl+C para detener).")
     if not args.sin_inicial:
         try:
-            ejecutar_captura(cfg, subir_github=subir)
+            ejecutar_captura(cfg, subir_github=subir, fuente=args.fuente)
         except Exception as exc:
             log(f"Error en captura inicial: {exc}")
 
@@ -572,7 +725,7 @@ def main():
                 break
             time.sleep(min(restante, 30))
         try:
-            ejecutar_captura(cfg, subir_github=subir)
+            ejecutar_captura(cfg, subir_github=subir, fuente=args.fuente)
         except Exception as exc:
             log(f"Error en captura programada: {exc}")
 
