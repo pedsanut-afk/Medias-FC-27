@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ventas Infladas (OP Selling) · Listas de 95 cartas · FC 27</title>
+<style>
+:root {
+  color-scheme: dark;
+  --page: #050805;
+  --surface: #121612;
+  --surface-2: #191f19;
+  --text: #efefef;
+  --muted: #9c9c9c;
+  --border: rgba(255,255,255,0.10);
+  --brand: #3fdc12;
+  --brand-2: #2c8a30;
+  --brand-ink: #071a04;
+  --brand-text: #6cf03f;
+  --brand-soft: rgba(85,253,0,0.08);
+  --glow: rgba(85,253,0,0.32);
+  --good: #0aac23;
+  --warn: #fbb315;
+  --bad: #eb6263;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: radial-gradient(900px 420px at 15% -80px, var(--brand-soft), transparent 70%), var(--page);
+  background-attachment: fixed;
+  color: var(--text);
+  min-height: 100vh;
+  padding: 20px 24px 48px;
+}
+.wrap { max-width: 1240px; margin: 0 auto; }
+.topnav {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.topnav a {
+  text-decoration: none; font-size: 13px; font-weight: 700;
+  padding: 7px 14px; border-radius: 999px; color: var(--muted);
+  background: var(--surface); border: 1px solid var(--border);
+  transition: all .14s ease;
+}
+.topnav a:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+.topnav a.active {
+  background: linear-gradient(180deg, var(--brand), var(--brand-2));
+  color: var(--brand-ink); border-color: transparent;
+}
+header {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding-bottom: 16px; margin-bottom: 16px;
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--brand), var(--brand-2) 40%, transparent) 1;
+}
+.head-left { display: flex; align-items: center; gap: 16px; }
+header .logo { width: 54px; height: 54px; border-radius: 50%; box-shadow: 0 0 14px var(--glow); }
+header h1 { font-size: 24px; margin: 0 0 4px; }
+header h1 span { background: linear-gradient(90deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { color: var(--muted); font-size: 13px; margin: 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+.k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; font-weight: 700; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.btn {
+  font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  border: 0; border-radius: 8px; padding: 8px 14px;
+  background: linear-gradient(180deg, var(--brand), var(--brand-2)); color: var(--brand-ink);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn-sec {
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-sec:hover { border-color: var(--brand); color: var(--brand-text); }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface-2); flex-wrap: wrap; }
+.seg button { font: inherit; font-size: 13px; border: 0; background: transparent; color: var(--muted); padding: 7px 14px; cursor: pointer; font-weight: 600; }
+.seg button[aria-pressed="true"] { background: linear-gradient(180deg, var(--brand), var(--brand-2)); color: var(--brand-ink); font-weight: 800; }
+.tabs-tier { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tier-btn {
+  font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+  padding: 10px 18px; border-radius: 10px;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+  transition: all .14s ease;
+}
+.tier-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+.tier-btn.active {
+  background: linear-gradient(180deg, var(--brand), var(--brand-2));
+  color: var(--brand-ink); border-color: transparent;
+  box-shadow: 0 0 18px -6px var(--glow);
+}
+.banner-dia {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 11px 16px; border-radius: 10px; margin-bottom: 16px; font-size: 13px;
+  background: rgba(63,220,18,0.08); border: 1px solid rgba(63,220,18,0.28); color: var(--text);
+}
+.banner-dia.warn { background: rgba(251,179,21,0.10); border-color: rgba(251,179,21,0.35); }
+.calc-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.inp {
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 13px;
+}
+.inp:focus { outline: none; border-color: var(--brand); }
+.inp-num { width: 100px; text-align: right; font-variant-numeric: tabular-nums; }
+.big-num { font-size: 28px; font-weight: 800; color: var(--brand-text); line-height: 1.1; }
+.big-num small { font-size: 13px; color: var(--muted); font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+.chip.good { border-color: rgba(10,172,35,0.45); color: #6ef07a; }
+.chip.warn { border-color: rgba(251,179,21,0.45); color: #ffd166; }
+.prog-bar { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 10px 0 6px; border: 1px solid var(--border); }
+.prog-fill { height: 100%; background: linear-gradient(90deg, var(--brand-2), var(--brand)); width: 0%; transition: width .2s ease; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.p-cell { display: flex; align-items: center; gap: 10px; }
+.p-img { height: 46px; width: auto; border-radius: 4px; flex: none; }
+.p-link { color: var(--text); text-decoration: none; font-weight: 700; }
+.p-link:hover { color: var(--brand-text); text-decoration: underline; }
+.p-rar { font-size: 11px; color: var(--muted); }
+.ovr-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 26px; border-radius: 6px; font-weight: 800; font-size: 13px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+}
+.tag-recomprar {
+  display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: rgba(251,179,21,0.16); border: 1px solid rgba(251,179,21,0.45); color: #ffd166;
+}
+.btn-mini {
+  font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text);
+}
+.btn-mini:hover { border-color: var(--brand); color: var(--brand-text); }
+.btn-mini.ok { background: rgba(63,220,18,0.14); border-color: rgba(63,220,18,0.45); color: #6ef07a; }
+.btn-mini.warn { background: rgba(251,179,21,0.14); border-color: rgba(251,179,21,0.45); color: #ffd166; }
+tr.row-recomprar { background: rgba(251,179,21,0.05); }
+tr.row-tengo td:first-child { border-left: 3px solid var(--brand); }
+.chk-tengo { width: 17px; height: 17px; accent-color: var(--brand); cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <a href="index.html">📊 Medias / Fodder</a>
+    <a href="ventas-infladas.html" class="active">💰 Ventas Infladas (OP Selling · 95 cartas)</a>
+  </nav>
+
+  <header>
+    <div class="head-left">
+      <img class="logo" src="assets/img/logo.webp" alt="Logo" onerror="this.src='../img/logo.webp';this.onerror=()=>this.style.display='none'">
+      <div>
+        <h1>Ventas Infladas · <span>Listas de 95 cartas</span></h1>
+        <p class="sub" id="subtitulo">Cargando listas desde fut.gg...</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn-sec" id="btn-copiar-discord">📋 Copiar lista para Discord</button>
+      <a class="btn-sec" id="btn-abrir-futgg" href="https://www.fut.gg/players/" target="_blank" rel="noopener">Abrir rango en fut.gg ↗</a>
+    </div>
+  </header>
+
+  <div class="banner-dia" id="banner-dia"></div>
+
+  <div class="grid-3">
+    <!-- Calculadora OP Selling con tu métrica del Discord -->
+    <div class="card" style="margin-bottom:0">
+      <div class="k">Calculadora rápida (Métrica Discord)</div>
+      <div class="calc-row">
+        <input type="number" id="calc-compra" class="inp inp-num" value="10000" min="200" step="100" title="Precio de compra">
+        <div class="seg" id="seg-margen">
+          <button data-val="30" aria-pressed="true">+30 %</button>
+          <button data-val="50" aria-pressed="false">+50 %</button>
+          <button data-val="70" aria-pressed="false">+70 %</button>
+        </div>
+      </div>
+      <div class="big-num" id="calc-res">—</div>
+      <div class="sub" id="calc-detalle" style="margin-top:4px"></div>
+    </div>
+
+    <!-- Temporizador de 1 hora + relistados -->
+    <div class="card" style="margin-bottom:0">
+      <div class="k">Temporizador de relistado (1 hora)</div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+        <div class="big-num" id="timer-txt">60:00</div>
+        <span class="chip" id="relist-count">Relistados hoy: 0 / 10</span>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn" id="btn-timer-start" style="padding:6px 12px;font-size:12px">▶ Iniciar 1 h</button>
+        <button class="btn-sec" id="btn-timer-reset">↺ Reiniciar</button>
+        <button class="btn-sec" id="btn-relist-plus">+1 Relistado</button>
+      </div>
+    </div>
+
+    <!-- Beneficio acumulado -->
+    <div class="card" style="margin-bottom:0">
+      <div class="k">Seguimiento de ventas (esta lista)</div>
+      <div class="big-num" id="stat-beneficio">0 <small>monedas netas</small></div>
+      <div class="chips" id="stat-chips"></div>
+    </div>
+  </div>
+
+  <!-- Pestañas de las 6 listas de presupuesto -->
+  <div class="tabs-tier" id="tabs-tier"></div>
+
+  <!-- Resumen de la lista activa -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div>
+        <div class="k" style="margin-bottom:4px" id="lista-titulo">Lista</div>
+        <div class="sub" id="lista-info"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-sec" id="btn-marcar-todas">✓ Marcar 95 como compradas</button>
+        <button class="btn-sec" id="btn-limpiar-recompras">Limpiar recompras</button>
+      </div>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)">
+      <span id="prog-txt">0 / 95 cartas en tu lista (1 copia por jugador)</span>
+      <span id="prog-inversion">Inversión estimada: —</span>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg" id="seg-filtro">
+        <button data-val="todas" aria-pressed="true">Todas (95)</button>
+        <button data-val="tengo" aria-pressed="false">En mi lista</button>
+        <button data-val="faltan" aria-pressed="false">Faltan</button>
+        <button data-val="recomprar" aria-pressed="false">Pendientes de recomprar</button>
+      </div>
+      <input type="text" id="buscador" class="inp" placeholder="Buscar jugador o rareza..." style="width:230px">
+    </div>
+
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:36px">#</th>
+            <th style="width:46px" title="1 copia comprada">Tengo</th>
+            <th>Jugador (1 copia única)</th>
+            <th style="width:60px">Media</th>
+            <th class="num" style="width:120px">Compra</th>
+            <th class="num" style="width:115px">Listar a</th>
+            <th class="num" style="width:110px">Beneficio neto</th>
+            <th class="num" style="width:155px">Ventas / Recomprar</th>
+          </tr>
+        </thead>
+        <tbody id="lista-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATOS_OP = /*__DATOS_OP__*/null;
+const LS_OP_KEY = "mercado_fc27_op_selling_v1";
+const LS_RELIST_KEY = "mercado_fc27_op_relist_v1";
+
+const fmtMiles = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+// Redondeo a saltos validos del mercado de EA FC
+function redondearEA(p) {
+  if (p < 1000) return Math.max(200, Math.round(p / 50) * 50);
+  if (p < 10000) return Math.round(p / 100) * 100;
+  if (p < 50000) return Math.round(p / 250) * 250;
+  if (p < 100000) return Math.round(p / 500) * 500;
+  return Math.round(p / 1000) * 1000;
+}
+
+// Metrica exacta del Discord (tuit 9 y 10/15)
+function calcularListado(compra, margenBajoPct) {
+  const c = Number(compra) || 0;
+  if (c <= 0) return { listar: 0, neto: 0, regla: "—" };
+  let bruto = 0;
+  let regla = "";
+  if (c <= 15000) {
+    bruto = c * (1 + margenBajoPct / 100);
+    regla = `+${margenBajoPct} % (tramo 0,5k–15k)`;
+  } else if (c < 20000) {
+    bruto = (c + 4000) / 0.95;
+    regla = "+4k + 5 % EA (15k–19k)";
+  } else if (c < 50000) {
+    bruto = (c + 5000) / 0.95;
+    regla = "+5k + 5 % EA (20k–50k)";
+  } else {
+    const milesExtra = Math.floor(c / 10000) + 1;
+    bruto = (c + milesExtra * 1000) / 0.95;
+    regla = `+${milesExtra}k + 5 % EA`;
+  }
+  const listar = redondearEA(bruto);
+  const neto = Math.round(listar * 0.95 - c);
+  return { listar, neto, regla };
+}
+
+function cargarEstadoUsuario() {
+  try { return JSON.parse(localStorage.getItem(LS_OP_KEY) || "{}"); } catch { return {}; }
+}
+function guardarEstadoUsuario(obj) {
+  localStorage.setItem(LS_OP_KEY, JSON.stringify(obj));
+}
+
+let ui = {
+  tierId: DATOS_OP?.listas?.[0]?.id || "100k",
+  margenPct: 30,
+  filtro: "todas",
+  busqueda: ""
+};
+
+// Banner contextual segun el dia (tuits 13 y 14/15)
+function renderBannerDia() {
+  const d = new Date().getDay(); // 0=Dom, 4=Jue, 5=Vie, 6=Sab
+  const el = document.getElementById("banner-dia");
+  if (d === 4 || d === 5) {
+    el.className = "banner-dia warn";
+    el.innerHTML = "<span>⚠️ <b>Jueves / Viernes:</b> suele bajar el mercado por sobres de la tienda. En listas altas (500k–5M), vigila o vende antes tus cartas más caras.</span><span>OP Selling · Consejo del día</span>";
+  } else if (d === 0) {
+    el.className = "banner-dia warn";
+    el.innerHTML = "<span>🔥 <b>Domingo (Fin de semana + Champs):</b> buen volumen de casuals, pero la gente vende sus equipos de FUT Champions → cuidado al recomprar cartas meta.</span><span>OP Selling · Consejo del día</span>";
+  } else if (d === 6) {
+    el.className = "banner-dia";
+    el.innerHTML = "<span>🟢 <b>Sábado (Pico de jugadores casual):</b> el mejor momento de la semana para OP Selling. Aprovecha para hacer 8–10 relistados.</span><span>OP Selling · Consejo del día</span>";
+  } else {
+    el.className = "banner-dia";
+    el.innerHTML = "<span>🟢 <b>Entre semana:</b> ritmo más tranquilo. Recuerda la regla de oro: 1 copia por carta, recomprar al acabar la hora y relistar 8–10 veces al día.</span><span>OP Selling · Consejo del día</span>";
+  }
+}
+
+function renderCalculadora() {
+  const c = Number(document.getElementById("calc-compra").value) || 0;
+  const r = calcularListado(c, ui.margenPct);
+  document.getElementById("calc-res").innerHTML = `${fmtMiles(r.listar)} <small>monedas (neto: +${fmtMiles(r.neto)})</small>`;
+  document.getElementById("calc-detalle").textContent = `Regla aplicada: ${r.regla} · Tras 5 % de impuestos EA`;
+}
+
+// Temporizador de 1 hora
+let timerRestante = 3600;
+let timerInt = null;
+function pintarTimer() {
+  const mm = String(Math.floor(timerRestante / 60)).padStart(2, "0");
+  const ss = String(timerRestante % 60).padStart(2, "0");
+  const el = document.getElementById("timer-txt");
+  el.textContent = `${mm}:${ss}`;
+  el.style.color = timerRestante <= 60 ? "#ffd166" : "var(--brand-text)";
+}
+document.getElementById("btn-timer-start").onclick = () => {
+  const btn = document.getElementById("btn-timer-start");
+  if (timerInt) {
+    clearInterval(timerInt);
+    timerInt = null;
+    btn.textContent = "▶ Reanudar";
+    return;
+  }
+  btn.textContent = "⏸ Pausar";
+  timerInt = setInterval(() => {
+    timerRestante = Math.max(0, timerRestante - 1);
+    pintarTimer();
+    if (timerRestante === 0) {
+      clearInterval(timerInt);
+      timerInt = null;
+      btn.textContent = "▶ Iniciar 1 h";
+      alert("⏰ ¡Hora cumplida! Revisa tus ventas, recompra las vendidas y vuelve a relistar.");
+    }
+  }, 1000);
+};
+document.getElementById("btn-timer-reset").onclick = () => {
+  if (timerInt) { clearInterval(timerInt); timerInt = null; }
+  timerRestante = 3600;
+  document.getElementById("btn-timer-start").textContent = "▶ Iniciar 1 h";
+  pintarTimer();
+};
+
+function renderRelistados() {
+  const hoy = new Date().toISOString().slice(0, 10);
+  let data = { fecha: hoy, n: 0 };
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS_RELIST_KEY) || "null");
+    if (saved && saved.fecha === hoy) data = saved;
+  } catch {}
+  document.getElementById("relist-count").textContent = `Relistados hoy: ${data.n} / 10`;
+  document.getElementById("btn-relist-plus").onclick = () => {
+    data.n += 1;
+    localStorage.setItem(LS_RELIST_KEY, JSON.stringify(data));
+    renderRelistados();
+  };
+}
+
+function render() {
+  if (!DATOS_OP || !DATOS_OP.listas?.length) {
+    document.getElementById("subtitulo").textContent = "Sin listas generadas todavía.";
+    return;
+  }
+  document.getElementById("subtitulo").textContent =
+    `Actualizado: ${DATOS_OP.generado} · ${DATOS_OP.listas.length} presupuestos (100K a 5M) · ${DATOS_OP.tamano_lista} cartas únicas por lista · Fuente: fut.gg`;
+
+  // Pestañas de los 6 presupuestos
+  const tabsEl = document.getElementById("tabs-tier");
+  tabsEl.innerHTML = DATOS_OP.listas.map(l => `
+    <button class="tier-btn ${l.id === ui.tierId ? "active" : ""}" data-tier="${l.id}">
+      Lista ${l.etiqueta} <span style="opacity:.75;font-weight:600;font-size:12px">(${l.cartas.length})</span>
+    </button>
+  `).join("");
+  tabsEl.querySelectorAll(".tier-btn").forEach(b => b.onclick = () => {
+    ui.tierId = b.dataset.tier;
+    const lista = DATOS_OP.listas.find(x => x.id === ui.tierId);
+    if (lista) {
+      document.getElementById("calc-compra").value = lista.precio_objetivo;
+      renderCalculadora();
+    }
+    render();
+  });
+
+  const lista = DATOS_OP.listas.find(x => x.id === ui.tierId) || DATOS_OP.listas[0];
+  const userAll = cargarEstadoUsuario();
+  const userLista = userAll[lista.id] || {};
+
+  document.getElementById("btn-abrir-futgg").href = lista.url_futgg;
+  document.getElementById("lista-titulo").textContent = `Lista ${lista.etiqueta} · ${lista.cartas.length} cartas únicas`;
+  document.getElementById("lista-info").textContent =
+    `Presupuesto: ${fmtMiles(lista.presupuesto)} monedas · Media por carta: ~${fmtMiles(lista.precio_objetivo)} · Rango fut.gg: ${fmtMiles(lista.rango_min)} – ${fmtMiles(lista.rango_max)}`;
+
+  // Calcular estadisticas de la lista
+  let nTengo = 0, nRecomprar = 0, totalVentas = 0, totalBeneficio = 0, inversionEst = 0;
+  for (const c of lista.cartas) {
+    const st = userLista[c.id] || {};
+    const compra = st.compra ?? lista.precio_objetivo;
+    if (st.tengo) { nTengo++; inversionEst += compra; }
+    if (st.recomprar) nRecomprar++;
+    totalVentas += st.ventas || 0;
+    totalBeneficio += st.beneficio || 0;
+  }
+
+  document.getElementById("prog-fill").style.width = `${Math.min(100, (nTengo / lista.cartas.length) * 100)}%`;
+  document.getElementById("prog-txt").textContent = `${nTengo} / ${lista.cartas.length} cartas compradas (1 copia por jugador)`;
+  document.getElementById("prog-inversion").textContent = `Invertido en lista: ${fmtMiles(inversionEst)} monedas`;
+
+  document.getElementById("stat-beneficio").innerHTML = `+${fmtMiles(totalBeneficio)} <small>monedas netas</small>`;
+  document.getElementById("stat-chips").innerHTML = `
+    <span class="chip good">Ventas: <strong>${totalVentas}</strong></span>
+    <span class="chip ${nRecomprar ? "warn" : ""}">Recomprar: <strong>${nRecomprar}</strong></span>
+    <span class="chip">En lista: <strong>${nTengo}/${lista.cartas.length}</strong></span>
+  `;
+
+  // Filtrar cartas
+  const q = ui.busqueda.trim().toLowerCase();
+  const filtradas = lista.cartas.map((c, idx) => ({ c, idx })).filter(({ c }) => {
+    const st = userLista[c.id] || {};
+    if (ui.filtro === "tengo" && !st.tengo) return false;
+    if (ui.filtro === "faltan" && st.tengo) return false;
+    if (ui.filtro === "recomprar" && !st.recomprar) return false;
+    if (q && !(`${c.nombre} ${c.rareza} ${c.media}`).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const tbody = document.getElementById("lista-body");
+  if (!filtradas.length) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:20px">No hay cartas con ese filtro.</td></tr>`;
+  } else {
+    tbody.innerHTML = filtradas.map(({ c, idx }) => {
+      const st = userLista[c.id] || {};
+      const compra = st.compra ?? lista.precio_objetivo;
+      const calc = calcularListado(compra, ui.margenPct);
+      const cls = st.recomprar ? "row-recomprar" : (st.tengo ? "row-tengo" : "");
+      return `
+        <tr class="${cls}">
+          <td style="color:var(--muted)">${idx + 1}</td>
+          <td><input type="checkbox" class="chk-tengo" data-tengo="${c.id}" ${st.tengo ? "checked" : ""}></td>
+          <td>
+            <div class="p-cell">
+              <img class="p-img" src="${c.img}" alt="${c.nombre}" loading="lazy">
+              <div>
+                <a class="p-link" href="${c.url}" target="_blank" rel="noopener">${c.nombre}</a>
+                <div class="p-rar">${c.rareza} ${st.recomprar ? '<span class="tag-recomprar">Recomprar</span>' : ""}</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="ovr-badge">${c.media}</span></td>
+          <td class="num"><input type="number" class="inp inp-num" style="width:92px;padding:5px 7px" data-compra="${c.id}" value="${compra}" min="200" step="50"></td>
+          <td class="num"><strong style="color:var(--brand-text)">${fmtMiles(calc.listar)}</strong></td>
+          <td class="num">+${fmtMiles(calc.neto)}</td>
+          <td class="num" style="white-space:nowrap">
+            <button class="btn-mini ok" data-vender="${c.id}" title="Registrar venta y marcar para recomprar">+1 Venta${st.ventas ? ` (${st.ventas})` : ""}</button>
+            ${st.recomprar ? `<button class="btn-mini warn" data-recomprada="${c.id}" title="Ya recomprada">✓</button>` : ""}
+          </td>
+        </tr>`;
+    }).join("");
+  }
+
+  // Eventos de tabla
+  const actualizarCarta = (cid, fn) => {
+    const all = cargarEstadoUsuario();
+    all[lista.id] ||= {};
+    all[lista.id][cid] ||= { tengo: false, compra: lista.precio_objetivo, ventas: 0, beneficio: 0, recomprar: false };
+    fn(all[lista.id][cid]);
+    guardarEstadoUsuario(all);
+    render();
+  };
+
+  tbody.querySelectorAll("[data-tengo]").forEach(el => el.onchange = () =>
+    actualizarCarta(el.dataset.tengo, st => { st.tengo = el.checked; if (el.checked) st.recomprar = false; })
+  );
+  tbody.querySelectorAll("[data-compra]").forEach(el => el.onchange = () =>
+    actualizarCarta(el.dataset.compra, st => { st.compra = Math.max(200, Number(el.value) || lista.precio_objetivo); })
+  );
+  tbody.querySelectorAll("[data-vender]").forEach(el => el.onclick = () =>
+    actualizarCarta(el.dataset.vender, st => {
+      const calc = calcularListado(st.compra ?? lista.precio_objetivo, ui.margenPct);
+      st.ventas = (st.ventas || 0) + 1;
+      st.beneficio = (st.beneficio || 0) + calc.neto;
+      st.recomprar = true;
+      st.tengo = true;
+    })
+  );
+  tbody.querySelectorAll("[data-recomprada]").forEach(el => el.onclick = () =>
+    actualizarCarta(el.dataset.recomprada, st => { st.recomprar = false; st.tengo = true; })
+  );
+
+  // Botones masivos
+  document.getElementById("btn-marcar-todas").onclick = () => {
+    const all = cargarEstadoUsuario();
+    all[lista.id] ||= {};
+    for (const c of lista.cartas) {
+      all[lista.id][c.id] ||= { compra: lista.precio_objetivo, ventas: 0, beneficio: 0, recomprar: false };
+      all[lista.id][c.id].tengo = true;
+    }
+    guardarEstadoUsuario(all);
+    render();
+  };
+  document.getElementById("btn-limpiar-recompras").onclick = () => {
+    const all = cargarEstadoUsuario();
+    if (!all[lista.id]) return;
+    for (const st of Object.values(all[lista.id])) st.recomprar = false;
+    guardarEstadoUsuario(all);
+    render();
+  };
+
+  // Copiar lista para Discord
+  document.getElementById("btn-copiar-discord").onclick = () => {
+    const calcBase = calcularListado(lista.precio_objetivo, ui.margenPct);
+    const lineas = [
+      `🟢 **LISTA VENTAS INFLADAS · ${lista.etiqueta} (${lista.cartas.length} cartas únicas)**`,
+      `Rango: ${fmtMiles(lista.rango_min)} – ${fmtMiles(lista.rango_max)} · Media ~${fmtMiles(lista.precio_objetivo)} · Listar aprox: ${fmtMiles(calcBase.listar)} (${calcBase.regla})`,
+      ""
+    ];
+    lista.cartas.forEach((c, i) => {
+      lineas.push(`${i + 1}. ${c.nombre} (${c.media} · ${c.rareza})`);
+    });
+    navigator.clipboard.writeText(lineas.join("\n")).then(() => {
+      const b = document.getElementById("btn-copiar-discord");
+      b.textContent = "✅ ¡Copiada para Discord!";
+      setTimeout(() => b.textContent = "📋 Copiar lista para Discord", 1800);
+    });
+  };
+}
+
+document.getElementById("calc-compra").oninput = renderCalculadora;
+document.querySelectorAll("#seg-margen button").forEach(b => b.onclick = () => {
+  ui.margenPct = Number(b.dataset.val);
+  document.querySelectorAll("#seg-margen button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderCalculadora();
+  render();
+});
+document.querySelectorAll("#seg-filtro button").forEach(b => b.onclick = () => {
+  ui.filtro = b.dataset.val;
+  document.querySelectorAll("#seg-filtro button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+});
+document.getElementById("buscador").oninput = e => {
+  ui.busqueda = e.target.value;
+  render();
+};
+
+renderBannerDia();
+renderCalculadora();
+renderRelistados();
+pintarTimer();
+render();
+</script>
+</body>
+</html>

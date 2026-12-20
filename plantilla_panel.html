@@ -34,6 +34,21 @@ body {
   padding: 24px;
 }
 .wrap { max-width: 1200px; margin: 0 auto; }
+.topnav {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.topnav a {
+  text-decoration: none; font-size: 13px; font-weight: 700;
+  padding: 7px 14px; border-radius: 999px; color: var(--muted);
+  background: var(--surface); border: 1px solid var(--border);
+  transition: all .14s ease;
+}
+.topnav a:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+.topnav a.active {
+  background: linear-gradient(180deg, var(--brand), var(--brand-2));
+  color: var(--brand-ink); border-color: transparent;
+}
 header {
   display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   padding-bottom: 16px;
@@ -175,6 +190,10 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 </head>
 <body>
 <div class="wrap">
+  <nav class="topnav">
+    <a href="index.html" class="active">📊 Medias / Fodder</a>
+    <a href="ventas-infladas.html">💰 Ventas Infladas (OP Selling · 95 cartas)</a>
+  </nav>
   <header>
     <div class="head-left">
       <img class="logo" src="assets/img/logo.webp" alt="Logo" onerror="this.src='../img/logo.webp';this.onerror=()=>this.style.display='none'">
