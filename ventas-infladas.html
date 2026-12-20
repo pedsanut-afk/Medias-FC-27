@@ -142,6 +142,25 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 tr.row-recomprar { background: rgba(251,179,21,0.05); }
 tr.row-tengo td:first-child { border-left: 3px solid var(--brand); }
 .chk-tengo { width: 17px; height: 17px; accent-color: var(--brand); cursor: pointer; }
+.modal-bg {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,0.78); backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: min(640px, 100%); max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--brand-2);
+  border-radius: 14px; padding: 20px 22px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 24px -6px var(--glow);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.modal-head h2 { margin: 0; font-size: 19px; }
+.code-box {
+  background: #080b08; border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px; font-family: ui-monospace, Consolas, monospace; font-size: 11px;
+  color: var(--brand-text); word-break: break-all; max-height: 96px; overflow-y: auto;
+}
 </style>
 </head>
 <body>
@@ -160,6 +179,7 @@ tr.row-tengo td:first-child { border-left: 3px solid var(--brand); }
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="btn-importar-op">📥 Importar precios fut.gg</button>
       <button class="btn-sec" id="btn-copiar-discord">📋 Copiar lista para Discord</button>
       <a class="btn-sec" id="btn-abrir-futgg" href="https://www.fut.gg/players/" target="_blank" rel="noopener">Abrir rango en fut.gg ↗</a>
     </div>
@@ -252,6 +272,38 @@ tr.row-tengo td:first-child { border-left: 3px solid var(--brand); }
         </thead>
         <tbody id="lista-body"></tbody>
       </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-importar" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2>Importar precios reales desde fut.gg</h2>
+        <p class="sub">Copia los precios visibles en tu Chrome en 1 clic y pégalos aquí</p>
+      </div>
+      <button class="btn-sec" id="imp-cerrar">✕ Cerrar</button>
+    </div>
+
+    <div class="k">Paso 1 · Botón de favoritos en Chrome (instalar 1 vez)</div>
+    <p class="sub" style="margin-bottom:8px;line-height:1.5">
+      Clic derecho en tu barra de favoritos → <b>Añadir página…</b> → Nombre: <b>💰 Precios fut.gg</b> → en URL pega este código:
+    </p>
+    <div class="code-box" id="imp-bookmarklet"></div>
+    <div style="margin:8px 0 16px;display:flex;gap:8px;align-items:center">
+      <button class="btn-sec" id="imp-copiar-bm">📋 Copiar código del botón</button>
+      <span class="sub" id="imp-bm-msg"></span>
+    </div>
+
+    <div class="k">Paso 2 · Pega aquí los precios copiados</div>
+    <p class="sub" style="margin-bottom:8px;line-height:1.5">
+      Abre cualquier página de <b>fut.gg/players/</b>, pulsa tu botón <b>💰 Precios fut.gg</b> y pega aquí el resultado (actualiza automáticamente todas las cartas que coincidan en tus 6 listas):
+    </p>
+    <textarea id="imp-texto" class="inp" rows="6" style="width:100%;font-family:ui-monospace,Consolas,monospace;font-size:12px" placeholder="256516;Nico Williams;1200&#10;230899;Lookman;1100"></textarea>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap">
+      <span class="sub" id="imp-res"></span>
+      <button class="btn" id="imp-aplicar">✓ Aplicar precios a mis listas</button>
     </div>
   </div>
 </div>
@@ -572,6 +624,66 @@ document.querySelectorAll("#seg-filtro button").forEach(b => b.onclick = () => {
 document.getElementById("buscador").oninput = e => {
   ui.busqueda = e.target.value;
   render();
+};
+
+// Modal importar precios reales desde fut.gg (bookmarklet 1 clic)
+const BOOKMARKLET_OP = `javascript:(()=>{const n=s=>{s=s.trim().replace(/,/g,'');const m=s.match(/^([\\d.]+)\\s*([KM]?)$/i);return m?Math.round(parseFloat(m[1])*({K:1e3,M:1e6}[m[2].toUpperCase()]||1)):0};const out=[];document.querySelectorAll('a[href*="/players/"]').forEach(a=>{const h=a.getAttribute('href')||'';const idm=h.match(/\\/\\d+-(\\d+)\\/?$/);if(!idm)return;const id=idm[1];const img=a.querySelector('img[alt]');const nom=(img?img.alt.split(' - ')[0]:'').trim();let p=0;const coin=a.querySelector('img[alt*="coin" i]');if(coin&&coin.parentElement){const t=coin.parentElement.textContent.trim();const m=t.match(/([\\d.,]+\\s*[KM]?)\\s*$/i);if(m)p=n(m[1]);}if(!p){const ms=[...a.textContent.matchAll(/(\\d[\\d.,]*\\s*[KM]?)/gi)];if(ms.length)p=n(ms[ms.length-1][1]);}if(p>=200)out.push(id+';'+nom+';'+p);});if(!out.length){alert('No se encontraron precios visibles en esta página de fut.gg');return}const txt=out.join('\\n');navigator.clipboard.writeText(txt).then(()=>alert('Precios copiados: '+out.length+' cartas. Pégalos en Ventas Infladas.')).catch(()=>prompt('Copia estos precios ('+out.length+' cartas):',txt))})()`;
+
+document.getElementById("imp-bookmarklet").textContent = BOOKMARKLET_OP;
+document.getElementById("btn-importar-op").onclick = () => {
+  document.getElementById("imp-res").textContent = "";
+  document.getElementById("modal-importar").classList.add("open");
+};
+document.getElementById("imp-cerrar").onclick = () =>
+  document.getElementById("modal-importar").classList.remove("open");
+document.getElementById("modal-importar").onclick = e => {
+  if (e.target.id === "modal-importar") document.getElementById("modal-importar").classList.remove("open");
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") document.getElementById("modal-importar").classList.remove("open");
+});
+document.getElementById("imp-copiar-bm").onclick = () => {
+  navigator.clipboard.writeText(BOOKMARKLET_OP).then(() => {
+    const m = document.getElementById("imp-bm-msg");
+    m.style.color = "var(--brand-text)";
+    m.textContent = "✅ Código copiado";
+    setTimeout(() => m.textContent = "", 2000);
+  });
+};
+document.getElementById("imp-aplicar").onclick = () => {
+  const raw = document.getElementById("imp-texto").value.trim();
+  if (!raw) return;
+  const porId = new Map();
+  const porNombre = new Map();
+  for (const linea of raw.split(/\r?\n/)) {
+    const partes = linea.split(/[;,\t]/).map(x => x.trim());
+    if (partes.length < 2) continue;
+    const precio = Number(String(partes[partes.length - 1]).replace(/[^\d]/g, ""));
+    if (!precio || precio < 200) continue;
+    if (/^\d+$/.test(partes[0])) porId.set(partes[0], precio);
+    if (partes.length >= 3 && partes[1]) porNombre.set(partes[1].toLowerCase(), precio);
+    else if (!/^\d+$/.test(partes[0])) porNombre.set(partes[0].toLowerCase(), precio);
+  }
+  const all = cargarEstadoUsuario();
+  let actualizadas = 0;
+  for (const lista of (DATOS_OP?.listas || [])) {
+    all[lista.id] ||= {};
+    for (const c of lista.cartas) {
+      const p = porId.get(String(c.id)) ?? porNombre.get(c.nombre.toLowerCase());
+      if (p) {
+        all[lista.id][c.id] ||= { tengo: false, compra: p, ventas: 0, beneficio: 0, recomprar: false };
+        all[lista.id][c.id].compra = p;
+        actualizadas++;
+      }
+    }
+  }
+  guardarEstadoUsuario(all);
+  render();
+  const res = document.getElementById("imp-res");
+  res.style.color = actualizadas ? "var(--brand-text)" : "var(--warn)";
+  res.textContent = actualizadas
+    ? `✅ Actualizados ${actualizadas} precios reales y recalculados sus listados.`
+    : "No coincidió ninguna carta con las listas (comprueba que estés en el rango de alguna lista).";
 };
 
 renderBannerDia();
