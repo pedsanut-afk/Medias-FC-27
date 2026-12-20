@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-20 17:32",
+  "generado": "2026-12-20 17:52",
   "fuente": "FUTBIN (Console)",
   "tamano_lista": 95,
   "listas": [
@@ -3856,769 +3856,960 @@
       "etiqueta": "2M",
       "presupuesto": 2000000,
       "precio_objetivo": 21000,
-      "rango_min": 16500,
-      "rango_max": 26000,
-      "url_futgg": "https://www.fut.gg/players/?page=1&market_players=true&price__gte=16500&price__lte=26000",
+      "rango_min": 15000,
+      "rango_max": 29000,
+      "actualizado": "2026-12-20 17:52",
+      "url_futbin": "https://www.futbin.com/27/players?page=1&ps_price=15000-29000&sort=likes&order=desc",
       "cartas": [
         {
-          "id": "50577478",
-          "nombre": "Hasegawa",
+          "id": "6",
+          "nombre": "Aitana Bonmatí Conca",
+          "media": 90,
+          "rareza": "Pop. 806",
+          "pop": 806,
+          "precio": 17500,
+          "url": "https://www.futbin.com/27/player/6/aitana-bonmati-conca",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/241667.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=3&amp;w=51&amp;s=af9ee5ac364ccde7dce15e622ffaf312"
+        },
+        {
+          "id": "55",
+          "nombre": "Harry Kane",
+          "media": 90,
+          "rareza": "Pop. 746",
+          "pop": 746,
+          "precio": 18250,
+          "url": "https://www.futbin.com/27/player/55/harry-kane",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/202126.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=3&amp;w=51&amp;s=5d44638fa713fc18ff9800da9c81a0b1"
+        },
+        {
+          "id": "18",
+          "nombre": "Ewa Pajor",
           "media": 89,
-          "rareza": "UEFA Women's Champions League RTTK",
-          "url": "https://www.fut.gg/players/245830-yui-hasegawa/27-50577478/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50577478.ea5716e1b15453338398c27191943b9ac14d07d6c9543186a7b389533f83b992.webp"
+          "rareza": "Pop. 645",
+          "pop": 645,
+          "precio": 15250,
+          "url": "https://www.futbin.com/27/player/18/ewa-pajor",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/241846.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=3&amp;w=51&amp;s=aed324ed2794573a0bf4aa76025ccd77"
         },
         {
-          "id": "192119",
-          "nombre": "Courtois",
+          "id": "62",
+          "nombre": "Michael Olise",
           "media": 90,
-          "rareza": "Rare",
-          "url": "https://www.fut.gg/players/192119-thibaut-courtois/27-192119/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-192119.448d08257ab4449584114d4700fb5d22d8f6665fc80c975001021a166cf6da38.webp"
+          "rareza": "Pop. 620",
+          "pop": 620,
+          "precio": 17750,
+          "url": "https://www.futbin.com/27/player/62/michael-olise",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/247827.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=3&amp;w=51&amp;s=6d6da0b1d2bc0cf59a9d191b7cf8c8de"
         },
         {
-          "id": "50563126",
-          "nombre": "Martínez",
+          "id": "547",
+          "nombre": "Federico Valverde",
+          "media": 87,
+          "rareza": "Pop. 564",
+          "pop": 564,
+          "precio": 18500,
+          "url": "https://www.futbin.com/27/player/547/federico-valverde",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/239053.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=3&amp;w=51&amp;s=d211add5ee4a680cd67b495d63245300"
+        },
+        {
+          "id": "90",
+          "nombre": "Jude Bellingham",
+          "media": 90,
+          "rareza": "Pop. 425",
+          "pop": 425,
+          "precio": 19000,
+          "url": "https://www.futbin.com/27/player/90/jude-bellingham",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/252371.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=3&amp;w=51&amp;s=9f2170af7fcdf30ede714ad0fd26c0c8"
+        },
+        {
+          "id": "24169",
+          "nombre": "Arda Güler",
+          "media": 84,
+          "rareza": "Pop. 408",
+          "pop": 408,
+          "precio": 19250,
+          "url": "https://www.futbin.com/27/player/24169/arda-guler",
+          "img": ""
+        },
+        {
+          "id": "25",
+          "nombre": "Willian Pacho",
           "media": 89,
-          "rareza": "Winter Wildcards",
-          "url": "https://www.fut.gg/players/231478-lautaro-martinez/27-50563126/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50563126.1edec12132a598b5478f93e7beb8caa95951ca5281a48f1437a31ca42027fc4b.webp"
+          "rareza": "Pop. 397",
+          "pop": 397,
+          "precio": 23000,
+          "url": "https://www.futbin.com/27/player/25/willian-pacho",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/256196.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=3&amp;w=51&amp;s=ef1644ffb509220d9ac80db4d4868350"
         },
         {
-          "id": "50578820",
-          "nombre": "Durán",
-          "media": 88,
-          "rareza": "Thunderstruck",
-          "url": "https://www.fut.gg/players/247172-jhon-duran/27-50578820/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50578820.a6303c18fe86b0b5b9f8c71f211b809ef6c73fb5630d22a5e753b1bce34508b9.webp"
-        },
-        {
-          "id": "50580365",
-          "nombre": "Oberdorf",
-          "media": 88,
-          "rareza": "Thunderstruck",
-          "url": "https://www.fut.gg/players/248717-lena-oberdorf/27-50580365/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50580365.5f6eacc686addc63799990b6d2357a46aa2e3eafe1dcfcd04f84a9b4db7b985e.webp"
-        },
-        {
-          "id": "50603811",
-          "nombre": "Elena Julve",
-          "media": 88,
-          "rareza": "Thunderstruck",
-          "url": "https://www.fut.gg/players/272163-elena-julve/27-50603811/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50603811.c1f8685850c4e64bfe2d0abe0f2cdeb62a8a325c5663bb90fa79d076499bb31c.webp"
-        },
-        {
-          "id": "50577345",
-          "nombre": "Mateo",
-          "media": 88,
-          "rareza": "Thunderstruck",
-          "url": "https://www.fut.gg/players/245697-clara-mateo/27-50577345/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50577345.6593c1562d11f851afa2c4af5a32e761757ea9f3ef6c1ac20ea27eddff20e4c3.webp"
-        },
-        {
-          "id": "50588501",
-          "nombre": "Tillman",
-          "media": 88,
-          "rareza": "Thunderstruck",
-          "url": "https://www.fut.gg/players/256853-malik-tillman/27-50588501/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50588501.5a86497e5e2b69cddb3980c67b827cb542ca4ba727695b55ac3bee88073dec35.webp"
-        },
-        {
-          "id": "251854",
-          "nombre": "Pedri",
-          "media": 90,
-          "rareza": "Rare",
-          "url": "https://www.fut.gg/players/251854-pedri/27-251854/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-251854.384b46ff744661562a313ab76b9594e6536468ff1425e73cc8852791b3d253a5.webp"
-        },
-        {
-          "id": "50574082",
-          "nombre": "Jones",
+          "id": "24393",
+          "nombre": "Curtis Jones",
           "media": 87,
-          "rareza": "Thunderstruck",
-          "url": "https://www.fut.gg/players/242434-curtis-jones/27-50574082/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50574082.a47e792662df58bc143cd3f10bc123f9abc13ed16506cb110c018f785f030ec4.webp"
+          "rareza": "Pop. 357",
+          "pop": 357,
+          "precio": 24250,
+          "url": "https://www.futbin.com/27/player/24393/curtis-jones",
+          "img": ""
         },
         {
-          "id": "241667",
-          "nombre": "Aitana Bonmatí",
-          "media": 90,
-          "rareza": "Rare",
-          "url": "https://www.fut.gg/players/241667-aitana-bonmati/27-241667/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-241667.67f9eeed6d88e705ef7eba9de15fb7381b2d66b6844e08036c421365e8d18339.webp"
+          "id": "24220",
+          "nombre": "Mario Balotelli",
+          "media": 88,
+          "rareza": "Pop. 337",
+          "pop": 337,
+          "precio": 16000,
+          "url": "https://www.futbin.com/27/player/24220/mario-balotelli",
+          "img": ""
         },
         {
-          "id": "50575052",
-          "nombre": "Stanway",
-          "media": 87,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/243404-georgia-stanway/27-50575052/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50575052.6850bed8449f8e1798ca288e2d446749306c7f0883607d1bf126dbeadad24afa.webp"
-        },
-        {
-          "id": "239085",
-          "nombre": "Haaland",
+          "id": "1",
+          "nombre": "Erling Haaland",
           "media": 91,
-          "rareza": "Rare",
-          "url": "https://www.fut.gg/players/239085-erling-haaland/27-239085/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-239085.0b1624765b14cbd2b889c0416931c2494f1e9b324914016e6bbab32af08f331a.webp"
+          "rareza": "Pop. 336",
+          "pop": 336,
+          "precio": 24000,
+          "url": "https://www.futbin.com/27/player/1/erling-haaland",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/239085.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=3&amp;w=51&amp;s=10d0eaeaa9ba9353574a03759507c77d"
         },
         {
-          "id": "50564304",
-          "nombre": "Hernández",
-          "media": 87,
-          "rareza": "Winter Wildcards",
-          "url": "https://www.fut.gg/players/232656-theo-hernandez/27-50564304/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50564304.35c32756768b272c71ef4dcf7fe07cc888a72a16c76bdc681d398a579616fee3.webp"
-        },
-        {
-          "id": "117666874",
-          "nombre": "Necib",
+          "id": "24040",
+          "nombre": "Yui Hasegawa",
           "media": 89,
-          "rareza": "Winter Wildcards Hero",
-          "url": "https://www.fut.gg/players/226362-louisa-necib/27-117666874/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-117666874.7043d9183e2b72c8c7ee97a31bf6a26611d7ba7eb392ff9c5b8ff32735a619ac.webp"
+          "rareza": "Pop. 332",
+          "pop": 332,
+          "precio": 27500,
+          "url": "https://www.futbin.com/27/player/24040/yui-hasegawa",
+          "img": ""
         },
         {
-          "id": "50611447",
-          "nombre": "Chawinga",
-          "media": 90,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/279799-temwa-chawinga/27-50611447/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50611447.ca8ec7834452e436dffc975569e8eeb8617f841d1865dd2439dd72dfa09e2373.webp"
-        },
-        {
-          "id": "84114173",
-          "nombre": "Thuram",
-          "media": 87,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/228093-marcus-thuram/27-84114173/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-84114173.fa4ca79914b1b7a8f3580ebf9a86a74b1710a86a8a4e2ec2146ff4fbc837cbb8.webp"
-        },
-        {
-          "id": "50409024",
-          "nombre": "Mazurek",
-          "media": 85,
-          "rareza": "Star Performer",
-          "url": "https://www.fut.gg/players/77376-bartosz-mazurek/27-50409024/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50409024.1d79e70c09f8ab62c74ef98b8155852256d57e80d29ae82f9c22180e0d515e14.webp"
-        },
-        {
-          "id": "50576859",
-          "nombre": "Teze",
-          "media": 87,
-          "rareza": "Thunderstruck",
-          "url": "https://www.fut.gg/players/245211-jordan-teze/27-50576859/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50576859.1179faaba63cc42a97e82d8f8ddeda497f7d68099e89e5bf870a63f8bebbf16a.webp"
-        },
-        {
-          "id": "50562547",
-          "nombre": "Lookman",
-          "media": 86,
-          "rareza": "Destined for Glory",
-          "url": "https://www.fut.gg/players/230899-ademola-lookman/27-50562547/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50562547.b4ae17bdaa280c1651f38e8929bbcb89f813d627022e502979e9a00ab0fb1246.webp"
-        },
-        {
-          "id": "50587727",
-          "nombre": "Caicedo",
-          "media": 87,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/256079-moises-caicedo/27-50587727/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50587727.d9eb6055c376401af37db91a8855bfc1f96bfddbc7486d4ad3442dca7b854d9e.webp"
-        },
-        {
-          "id": "50604626",
-          "nombre": "Hato",
-          "media": 85,
-          "rareza": "Future Stars",
-          "url": "https://www.fut.gg/players/272978-jorrel-hato/27-50604626/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50604626.ec79a25a0a8f637c5e4331207325dcfee12c03e925302b369fcadf210a4a8cc9.webp"
-        },
-        {
-          "id": "67349948",
-          "nombre": "Díaz",
-          "media": 89,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/241084-luis-diaz/27-67349948/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-67349948.32b69ed425b199ac8634597ea1f00644eda55b62a79bf9419da5e68cc4dae10e.webp"
-        },
-        {
-          "id": "50566227",
-          "nombre": "Quiñones",
-          "media": 88,
-          "rareza": "Thunderstruck",
-          "url": "https://www.fut.gg/players/234579-julian-quinones/27-50566227/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50566227.bbbb559dbec536e2c5fcef6eb30389e2c7cc6ed4329148e85cd5b781069250e8.webp"
-        },
-        {
-          "id": "50590935",
-          "nombre": "Harder",
-          "media": 88,
-          "rareza": "Destined for Glory",
-          "url": "https://www.fut.gg/players/259287-pernille-harder/27-50590935/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50590935.d53847a94225883b6c6e8b2c9c0e1b13166f3bc97bd990714b6ffd5b8d1f171f.webp"
-        },
-        {
-          "id": "239053",
-          "nombre": "Valverde",
-          "media": 87,
-          "rareza": "Rare",
-          "url": "https://www.fut.gg/players/239053-federico-valverde/27-239053/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-239053.03afe0b43f8982f27e97180efcce913e7a35c3a0b9615a2b24bf229ae825873f.webp"
-        },
-        {
-          "id": "50597057",
-          "nombre": "Levels",
-          "media": 87,
-          "rareza": "Thunderstruck",
-          "url": "https://www.fut.gg/players/265409-janou-levels/27-50597057/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50597057.066e0e140b580df37d076ea60858aa81b300e5053c25d603c75461566b087178.webp"
-        },
-        {
-          "id": "226307",
-          "nombre": "Laudehr",
-          "media": 88,
-          "rareza": "Base Hero",
-          "url": "https://www.fut.gg/players/226307-simone-laudehr/27-226307/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-226307.aed95a1113471e60b64cccd7a374f3eaeef241a8edc2b01d1a6851b18be0d030.webp"
-        },
-        {
-          "id": "50596897",
-          "nombre": "James",
-          "media": 86,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/265249-lauren-james/27-50596897/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50596897.0182f01be30c07bbc537d67bb1e277b8c04efe68c1328668d8f647cf9f6a3c20.webp"
-        },
-        {
-          "id": "275049",
-          "nombre": "Francescoli",
-          "media": 88,
-          "rareza": "Base Hero",
-          "url": "https://www.fut.gg/players/275049-enzo-francescoli/27-275049/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-275049.0912cb1789855824b8733f2d90e13002a873a88b1de5363a4612771ce34eac3b.webp"
-        },
-        {
-          "id": "50536198",
-          "nombre": "Ibarbo",
-          "media": 86,
-          "rareza": "Hall of FUT: Unleashed",
-          "url": "https://www.fut.gg/players/204550-victor-ibarbo/27-50536198/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50536198.91877e75c7600d59a3c78ec2f7e75a9ca80e392ce53b172028447897d008fa41.webp"
-        },
-        {
-          "id": "50606461",
-          "nombre": "Thompson",
-          "media": 87,
-          "rareza": "Future Stars",
-          "url": "https://www.fut.gg/players/274813-gisele-thompson/27-50606461/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50606461.aee0eb940b6744b9348d2d5d0bf1342b1e9ba7cdaebe9f96a4d453da96343a5b.webp"
-        },
-        {
-          "id": "50593750",
-          "nombre": "Kluivert",
-          "media": 86,
-          "rareza": "Thunderstruck",
-          "url": "https://www.fut.gg/players/262102-ruben-kluivert/27-50593750/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50593750.835b97dcae2b40d9cdfcbafd1dd0f6c1ca0499d87097435b53c4ad80a265e915.webp"
-        },
-        {
-          "id": "50406873",
-          "nombre": "Fellipe Jack",
-          "media": 86,
-          "rareza": "Star Performer",
-          "url": "https://www.fut.gg/players/75225-fellipe-jack/27-50406873/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50406873.db1642778a2558158d0201847c8b3456338d4a553ef1f66e3b6119cd4d295d7c.webp"
-        },
-        {
-          "id": "1025",
-          "nombre": "Rui Costa",
-          "media": 87,
-          "rareza": "Base Hero",
-          "url": "https://www.fut.gg/players/1025-rui-costa/27-1025/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-1025.a8a4331ec699c4ab903ac263009ad3b10f26946b235a994c1b4dbc27afe8491a.webp"
-        },
-        {
-          "id": "50511175",
-          "nombre": "Rémy",
-          "media": 86,
-          "rareza": "Hall of FUT: Unleashed",
-          "url": "https://www.fut.gg/players/179527-loic-remy/27-50511175/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50511175.27df863197b6b5b959d8c0282fd8b63b2c50e075420aaad5923a0cb09143180e.webp"
-        },
-        {
-          "id": "50592947",
-          "nombre": "Scott",
-          "media": 86,
-          "rareza": "Future Stars",
-          "url": "https://www.fut.gg/players/261299-alex-scott/27-50592947/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50592947.529b201c5ea3fba7d389c6aa30c637ee5d3765615c70cb2792444bc7b55a3481.webp"
-        },
-        {
-          "id": "50590628",
-          "nombre": "Russo",
-          "media": 89,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/258980-alessia-russo/27-50590628/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50590628.eafd831297911a2e1002e3f8820a15e38d34facc37f884b82ea71a436b69e779.webp"
-        },
-        {
-          "id": "50571891",
-          "nombre": "Matheus Cunha",
-          "media": 87,
-          "rareza": "Ultimate Scream",
-          "url": "https://www.fut.gg/players/240243-matheus-cunha/27-50571891/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50571891.f3f08294a7dd5d61101b2fcf492b692b6b8d3778b9cdac847fe1a2b928bf6f40.webp"
-        },
-        {
-          "id": "50402953",
-          "nombre": "Seys",
-          "media": 85,
-          "rareza": "Star Performer",
-          "url": "https://www.fut.gg/players/71305-joaquin-seys/27-50402953/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50402953.30c7fe0f65a2cc77e37d6f9334a04bb2f2e8b4ba696531024537bbc20c27341a.webp"
-        },
-        {
-          "id": "247827",
-          "nombre": "Olise",
-          "media": 90,
-          "rareza": "Rare",
-          "url": "https://www.fut.gg/players/247827-michael-olise/27-247827/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-247827.19d4478ddecac359aa85aa9f1a1e93d79cf4dd37b833c1f9d437da3384db459b.webp"
-        },
-        {
-          "id": "252371",
-          "nombre": "Bellingham",
-          "media": 90,
-          "rareza": "Rare",
-          "url": "https://www.fut.gg/players/252371-jude-bellingham/27-252371/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-252371.8cd00d9ad485e3978cbb003ea0862b153ddb67915753f9c5fa3c961e2c653d2c.webp"
-        },
-        {
-          "id": "50539513",
-          "nombre": "Marquinhos",
-          "media": 88,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/207865-marquinhos/27-50539513/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50539513.3e2df2fba05858e17595a36eff4499186fda0957de3c059c94b5777a6053304d.webp"
-        },
-        {
-          "id": "50592698",
+          "id": "24054",
           "nombre": "Francisco Conceição",
           "media": 87,
-          "rareza": "UEFA Europa League RTTK",
-          "url": "https://www.fut.gg/players/261050-francisco-conceicao/27-50592698/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50592698.eb39561f4ef65ca8df387ce32d1ffc2ddd2475d088984bb946a9798f20c52a65.webp"
+          "rareza": "Pop. 279",
+          "pop": 279,
+          "precio": 25500,
+          "url": "https://www.futbin.com/27/player/24054/francisco-conceicao",
+          "img": ""
         },
         {
-          "id": "50591213",
-          "nombre": "Bonny",
-          "media": 87,
-          "rareza": "Future Stars",
-          "url": "https://www.fut.gg/players/259565-yoan-bonny/27-50591213/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50591213.7e788c0657bccb7f5e79427564885eded5c799344cfb9096a719102f400eae48.webp"
+          "id": "44",
+          "nombre": "Vítor Machado Ferreira",
+          "media": 90,
+          "rareza": "Pop. 267",
+          "pop": 267,
+          "precio": 21500,
+          "url": "https://www.futbin.com/27/player/44/vitor-machado-ferreira",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/255253.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=3&amp;w=51&amp;s=80c2bbb5f255aaa3a2c944df122c9ef0"
         },
         {
-          "id": "191694",
-          "nombre": "Campos",
-          "media": 87,
-          "rareza": "Base Hero",
-          "url": "https://www.fut.gg/players/191694-jorge-campos/27-191694/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-191694.5a0cc45325055bdc97f6351ae967bdb526c8662b8a6219fcaae8ff89d0733262.webp"
-        },
-        {
-          "id": "44897",
-          "nombre": "Dudek",
-          "media": 86,
-          "rareza": "Base Hero",
-          "url": "https://www.fut.gg/players/44897-jerzy-dudek/27-44897/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-44897.fffc53a8bfa93065a39ad0e77044ce0bd493b61cc35f8cc9539038b4ec247471.webp"
-        },
-        {
-          "id": "50583127",
-          "nombre": "De Cuyper",
-          "media": 86,
-          "rareza": "UEFA Conference League RTTK",
-          "url": "https://www.fut.gg/players/251479-maxim-de-cuyper/27-50583127/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50583127.9c4aaead61b8a7e0adce621e1a13c395a99e1752ce6793b05857086a7554ea73.webp"
-        },
-        {
-          "id": "256196",
-          "nombre": "Pacho",
-          "media": 89,
-          "rareza": "Rare",
-          "url": "https://www.fut.gg/players/256196-william-pacho/27-256196/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-256196.8d6002187183ad9da79c5d2d6dd606a17f170d17fcc21716a53c323b8f852f2f.webp"
-        },
-        {
-          "id": "50584200",
-          "nombre": "Tzolakis",
-          "media": 81,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/252552-konstantinos-tzolakis/27-50584200/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50584200.21e71610ec5d0b746b00b3dfcd48eca292d81ce98421bcfbd50a689d94c4b043.webp"
-        },
-        {
-          "id": "117663177",
-          "nombre": "Ødegaard",
-          "media": 88,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/222665-martin-odegaard/27-117663177/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-117663177.740a1418920f86fac59d0c2a910e0f4f5ebb02e4897534ee469a63560b1a28d5.webp"
-        },
-        {
-          "id": "50503697",
-          "nombre": "Elia",
-          "media": 86,
-          "rareza": "Hall of FUT: Unleashed",
-          "url": "https://www.fut.gg/players/172049-eljero-elia/27-50503697/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50503697.c9917a1f5a4cb87fb3ec88b712a44c38c08acc64abbfa248cf6a890d48245089.webp"
-        },
-        {
-          "id": "266473",
-          "nombre": "Park Ji Sung",
-          "media": 86,
-          "rareza": "Base Hero",
-          "url": "https://www.fut.gg/players/266473-park-ji-sung/27-266473/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-266473.fa6b4f4b4e3db3a91fd40ee53c8a139b975fdb134dc0bc3306420d2ed42f6691.webp"
-        },
-        {
-          "id": "5739",
-          "nombre": "Kerimoğlu",
-          "media": 86,
-          "rareza": "Base Hero",
-          "url": "https://www.fut.gg/players/5739-tugay-kerimoglu/27-5739/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-5739.79ee5a141c9d85545db72abd8ba39aab151d765f24a98d25ab08cdad5c261542.webp"
-        },
-        {
-          "id": "81644",
-          "nombre": "Hoeneß",
-          "media": 86,
-          "rareza": "Base Hero",
-          "url": "https://www.fut.gg/players/81644-ulrich-hoeness/27-81644/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-81644.ed5e9e86d9f8e2893beb550ab2a8ff38beffbb8e5b8194d1f9348c9724c5d7a9.webp"
-        },
-        {
-          "id": "67360716",
-          "nombre": "Adeyemi",
-          "media": 85,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/251852-karim-adeyemi/27-67360716/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-67360716.9f20cf1626dfb8dbf2d723e050f8fccf5757e8804b4bf7e64b8656dad79ba3f6.webp"
-        },
-        {
-          "id": "50580470",
-          "nombre": "Bühl",
-          "media": 89,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/248822-klara-buhl/27-50580470/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50580470.00e531cb97f59e232ba258587d9d96c0a13c755d13caa59077a41ab0232c9fbc.webp"
-        },
-        {
-          "id": "50542",
-          "nombre": "Defoe",
-          "media": 86,
-          "rareza": "Base Hero",
-          "url": "https://www.fut.gg/players/50542-jermain-defoe/27-50542/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50542.4ecedb2523425cfb54b3cecbd44512a6580ada2a56fe17d75f657cf3a8ea1513.webp"
-        },
-        {
-          "id": "50596036",
-          "nombre": "Moleiro",
-          "media": 84,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/264388-moleiro/27-50596036/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50596036.d611c5d164602a952eef5f0f349ec25398db477ace79a3ee43579c188bf80929.webp"
-        },
-        {
-          "id": "16254",
-          "nombre": "Howard",
-          "media": 85,
-          "rareza": "Base Hero",
-          "url": "https://www.fut.gg/players/16254-tim-howard/27-16254/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-16254.7de7d2a6be564fb64b7eee4fa687afadbacfca95d8aaac434aa54b561201db72.webp"
-        },
-        {
-          "id": "50575305",
-          "nombre": "Garner",
-          "media": 86,
-          "rareza": "Ultimate Scream",
-          "url": "https://www.fut.gg/players/243657-james-garner/27-50575305/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50575305.fe37f73dbf9b14695df6c30119704d740fc98f41ec59b9c71c1ad66384ff1f70.webp"
-        },
-        {
-          "id": "50609974",
-          "nombre": "Cissè",
-          "media": 85,
-          "rareza": "Star Performer",
-          "url": "https://www.fut.gg/players/278326-alphadjo-cisse/27-50609974/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50609974.b6def97003008868fe1817b4f3b43ea6fd856f781c442ba887c0c7aa9ff3b8ac.webp"
-        },
-        {
-          "id": "50559326",
-          "nombre": "Konsa",
-          "media": 86,
-          "rareza": "Destined for Glory",
-          "url": "https://www.fut.gg/players/227678-ezri-konsa/27-50559326/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50559326.11a65ef0b145400134ec4e355430cf865db593ea021b4ef836549be77a48a825.webp"
-        },
-        {
-          "id": "50569329",
-          "nombre": "Kubo",
+          "id": "23374",
+          "nombre": "Christopher Nkunku",
           "media": 82,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/237681-takefusa-kubo/27-50569329/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50569329.39b5b1765c046df22ce64570ca8e9baa65ec99ad9e1b9138a60e7f496069dceb.webp"
+          "rareza": "Pop. 257",
+          "pop": 257,
+          "precio": 16500,
+          "url": "https://www.futbin.com/27/player/23374/christopher-nkunku",
+          "img": ""
         },
         {
-          "id": "50578078",
-          "nombre": "Vlahović",
-          "media": 83,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/246430-dusan-vlahovic/27-50578078/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50578078.30a6ee527d88f1ec054627ff7f3927860ddd7d26ce65de8fac7ba6decfac98a5.webp"
+          "id": "12",
+          "nombre": "Caroline Graham Hansen",
+          "media": 89,
+          "rareza": "Pop. 239",
+          "pop": 239,
+          "precio": 17000,
+          "url": "https://www.futbin.com/27/player/12/caroline-graham-hansen",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/227102.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=3&amp;w=51&amp;s=0ca354141a8a17624ff116a7d12bcd06"
         },
         {
-          "id": "50541147",
-          "nombre": "Fabinho",
+          "id": "23433",
+          "nombre": "Jorrel Hato",
+          "media": 85,
+          "rareza": "Pop. 232",
+          "pop": 232,
+          "precio": 21500,
+          "url": "https://www.futbin.com/27/player/23433/jorrel-hato",
+          "img": ""
+        },
+        {
+          "id": "23754",
+          "nombre": "Matheus Santos Carneiro da Cunha",
           "media": 87,
-          "rareza": "Ultimate Scream",
-          "url": "https://www.fut.gg/players/209499-fabinho/27-50541147/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50541147.d3abfc46e80c400e9dc5f7ac6fc0ac7755b7fff27462d759bf5fb271d12e72c4.webp"
+          "rareza": "Pop. 230",
+          "pop": 230,
+          "precio": 27250,
+          "url": "https://www.futbin.com/27/player/23754/matheus-santos-carneiro-da-cunha",
+          "img": ""
         },
         {
-          "id": "138123",
+          "id": "23987",
+          "nombre": "Fermín López Marín",
+          "media": 86,
+          "rareza": "Pop. 222",
+          "pop": 222,
+          "precio": 15000,
+          "url": "https://www.futbin.com/27/player/23987/fermin-lopez-marin",
+          "img": ""
+        },
+        {
+          "id": "24396",
+          "nombre": "Gabriel Silva Vieira",
+          "media": 86,
+          "rareza": "Pop. 216",
+          "pop": 216,
+          "precio": 16750,
+          "url": "https://www.futbin.com/27/player/24396/gabriel-silva-vieira",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/271132.png?fm=png&amp;ixlib=java-2.1.0&amp;w=51&amp;s=807dbdb186fd3d5270c4682912ef0bc2"
+        },
+        {
+          "id": "98",
+          "nombre": "Thibaut Courtois",
+          "media": 90,
+          "rareza": "Pop. 209",
+          "pop": 209,
+          "precio": 20250,
+          "url": "https://www.futbin.com/27/player/98/thibaut-courtois",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/192119.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=3&amp;w=51&amp;s=e4aa87a84e828599672446d3ddc63564"
+        },
+        {
+          "id": "23497",
+          "nombre": "Alphadjo Cissè",
+          "media": 85,
+          "rareza": "Pop. 205",
+          "pop": 205,
+          "precio": 23000,
+          "url": "https://www.futbin.com/27/player/23497/alphadjo-cisse",
+          "img": ""
+        },
+        {
+          "id": "23422",
+          "nombre": "Alex Scott",
+          "media": 86,
+          "rareza": "Pop. 202",
+          "pop": 202,
+          "precio": 23000,
+          "url": "https://www.futbin.com/27/player/23422/alex-scott",
+          "img": ""
+        },
+        {
+          "id": "23122",
+          "nombre": "Ademola Lookman",
+          "media": 86,
+          "rareza": "Pop. 201",
+          "pop": 201,
+          "precio": 25000,
+          "url": "https://www.futbin.com/27/player/23122/ademola-lookman",
+          "img": ""
+        },
+        {
+          "id": "22959",
+          "nombre": "Alberto Moleiro González",
+          "media": 84,
+          "rareza": "Pop. 184",
+          "pop": 184,
+          "precio": 16500,
+          "url": "https://www.futbin.com/27/player/22959/alberto-moleiro-gonzalez",
+          "img": ""
+        },
+        {
+          "id": "24065",
+          "nombre": "Maxim De Cuyper",
+          "media": 86,
+          "rareza": "Pop. 170",
+          "pop": 170,
+          "precio": 17000,
+          "url": "https://www.futbin.com/27/player/24065/maxim-de-cuyper",
+          "img": ""
+        },
+        {
+          "id": "24238",
+          "nombre": "Eljero Elia",
+          "media": 86,
+          "rareza": "Pop. 164",
+          "pop": 164,
+          "precio": 18000,
+          "url": "https://www.futbin.com/27/player/24238/eljero-elia",
+          "img": ""
+        },
+        {
+          "id": "23011",
+          "nombre": "Ezri Konsa",
+          "media": 86,
+          "rareza": "Pop. 156",
+          "pop": 156,
+          "precio": 25500,
+          "url": "https://www.futbin.com/27/player/23011/ezri-konsa",
+          "img": ""
+        },
+        {
+          "id": "24723",
+          "nombre": "Hamza Abdelkarim",
+          "media": 73,
+          "rareza": "Pop. 156",
+          "pop": 156,
+          "precio": 20000,
+          "url": "https://www.futbin.com/27/player/24723/hamza-abdelkarim",
+          "img": ""
+        },
+        {
+          "id": "22770",
+          "nombre": "Esmee Brugts",
+          "media": 85,
+          "rareza": "Pop. 152",
+          "pop": 152,
+          "precio": 25500,
+          "url": "https://www.futbin.com/27/player/22770/esmee-brugts",
+          "img": ""
+        },
+        {
+          "id": "24874",
+          "nombre": "van der Vaart",
+          "media": 88,
+          "rareza": "Pop. 144",
+          "pop": 144,
+          "precio": 15000,
+          "url": "https://www.futbin.com/27/player/24874/van-der-vaart",
+          "img": ""
+        },
+        {
+          "id": "24643",
+          "nombre": "Clara Mateo",
+          "media": 88,
+          "rareza": "Pop. 137",
+          "pop": 137,
+          "precio": 18250,
+          "url": "https://www.futbin.com/27/player/24643/clara-mateo",
+          "img": ""
+        },
+        {
+          "id": "21652",
+          "nombre": "César Costa",
+          "media": 87,
+          "rareza": "Pop. 135",
+          "pop": 135,
+          "precio": 18000,
+          "url": "https://www.futbin.com/27/player/21652/cesar-costa",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/1025.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=4&amp;w=51&amp;s=f9e9634ad236596b9d4dba3594f3dc9a"
+        },
+        {
+          "id": "24395",
+          "nombre": "Janou Levels",
+          "media": 87,
+          "rareza": "Pop. 133",
+          "pop": 133,
+          "precio": 20750,
+          "url": "https://www.futbin.com/27/player/24395/janou-levels",
+          "img": ""
+        },
+        {
+          "id": "23413",
+          "nombre": "Paris Brunner",
+          "media": 88,
+          "rareza": "Pop. 130",
+          "pop": 130,
+          "precio": 28000,
+          "url": "https://www.futbin.com/27/player/23413/paris-brunner",
+          "img": ""
+        },
+        {
+          "id": "25142",
+          "nombre": "Martin Ødegaard",
+          "media": 88,
+          "rareza": "Pop. 127",
+          "pop": 127,
+          "precio": 15250,
+          "url": "https://www.futbin.com/27/player/25142/martin-odegaard",
+          "img": ""
+        },
+        {
+          "id": "22984",
+          "nombre": "Marco Reus",
+          "media": 80,
+          "rareza": "Pop. 125",
+          "pop": 125,
+          "precio": 17000,
+          "url": "https://www.futbin.com/27/player/22984/marco-reus",
+          "img": ""
+        },
+        {
+          "id": "21693",
           "nombre": "Cambiasso",
           "media": 86,
-          "rareza": "Base Hero",
-          "url": "https://www.fut.gg/players/138123-esteban-cambiasso/27-138123/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-138123.4feb70f49c5b44acade555788c64a7cdbd07b3e6f430322f47e537608b4f48aa.webp"
+          "rareza": "Pop. 121",
+          "pop": 121,
+          "precio": 22750,
+          "url": "https://www.futbin.com/27/player/21693/cambiasso",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/138123.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=4&amp;w=51&amp;s=b92d473037306ebfcc46afaebcb3d8d1"
         },
         {
-          "id": "246219",
-          "nombre": "Shaw",
+          "id": "24242",
+          "nombre": "Victor Ibarbo",
+          "media": 86,
+          "rareza": "Pop. 121",
+          "pop": 121,
+          "precio": 18000,
+          "url": "https://www.futbin.com/27/player/24242/victor-ibarbo",
+          "img": ""
+        },
+        {
+          "id": "23069",
+          "nombre": "Michael Kayode",
+          "media": 83,
+          "rareza": "Pop. 117",
+          "pop": 117,
+          "precio": 22000,
+          "url": "https://www.futbin.com/27/player/23069/michael-kayode",
+          "img": ""
+        },
+        {
+          "id": "24005",
+          "nombre": "Diego Manuel J. da Silva Moreira",
+          "media": 81,
+          "rareza": "Pop. 117",
+          "pop": 117,
+          "precio": 17500,
+          "url": "https://www.futbin.com/27/player/24005/diego-manuel-j-da-silva-moreira",
+          "img": ""
+        },
+        {
+          "id": "13",
+          "nombre": "Rodrigo Hernández Cascante",
           "media": 90,
-          "rareza": "Rare",
-          "url": "https://www.fut.gg/players/246219-khadija-shaw/27-246219/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-246219.3f86ef26c23efda8e967e99a2bf82554cb410b90d37c357c0097417de0dd438d.webp"
+          "rareza": "Pop. 115",
+          "pop": 115,
+          "precio": 27000,
+          "url": "https://www.futbin.com/27/player/13/rodrigo-hernandez-cascante",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/231866.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=4&amp;w=51&amp;s=1dd6474a380a8f442dd71bdac84a093f"
         },
         {
-          "id": "50574178",
-          "nombre": "Okafor",
+          "id": "24644",
+          "nombre": "Lena Oberdorf",
+          "media": 88,
+          "rareza": "Pop. 115",
+          "pop": 115,
+          "precio": 18000,
+          "url": "https://www.futbin.com/27/player/24644/lena-oberdorf",
+          "img": ""
+        },
+        {
+          "id": "21696",
+          "nombre": "Larsson",
+          "media": 86,
+          "rareza": "Pop. 113",
+          "pop": 113,
+          "precio": 24000,
+          "url": "https://www.futbin.com/27/player/21696/larsson",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/239261.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=4&amp;w=51&amp;s=e84158786d3bd37ed3a0c4e492838d1b"
+        },
+        {
+          "id": "22764",
+          "nombre": "Felix Nmecha",
+          "media": 86,
+          "rareza": "Pop. 113",
+          "pop": 113,
+          "precio": 15000,
+          "url": "https://www.futbin.com/27/player/22764/felix-nmecha",
+          "img": ""
+        },
+        {
+          "id": "22956",
+          "nombre": "Marcos Aoás Corrêa",
+          "media": 88,
+          "rareza": "Pop. 112",
+          "pop": 112,
+          "precio": 16500,
+          "url": "https://www.futbin.com/27/player/22956/marcos-aoas-correa",
+          "img": ""
+        },
+        {
+          "id": "24052",
+          "nombre": "Romelu Lukaku",
+          "media": 87,
+          "rareza": "Pop. 112",
+          "pop": 112,
+          "precio": 15500,
+          "url": "https://www.futbin.com/27/player/24052/romelu-lukaku",
+          "img": ""
+        },
+        {
+          "id": "22773",
+          "nombre": "Matvey Safonov",
+          "media": 84,
+          "rareza": "Pop. 108",
+          "pop": 108,
+          "precio": 17000,
+          "url": "https://www.futbin.com/27/player/22773/matvey-safonov",
+          "img": ""
+        },
+        {
+          "id": "23714",
+          "nombre": "Nicolas Jackson",
+          "media": 81,
+          "rareza": "Pop. 108",
+          "pop": 108,
+          "precio": 16500,
+          "url": "https://www.futbin.com/27/player/23714/nicolas-jackson",
+          "img": ""
+        },
+        {
+          "id": "24464",
+          "nombre": "Quentin Ndjantou",
+          "media": 73,
+          "rareza": "Pop. 107",
+          "pop": 107,
+          "precio": 20000,
+          "url": "https://www.futbin.com/27/player/24464/quentin-ndjantou",
+          "img": ""
+        },
+        {
+          "id": "25232",
+          "nombre": "Theo Hernández",
+          "media": 87,
+          "rareza": "Pop. 103",
+          "pop": 103,
+          "precio": 24750,
+          "url": "https://www.futbin.com/27/player/25232/theo-hernandez",
+          "img": ""
+        },
+        {
+          "id": "21706",
+          "nombre": "Uli Hoeneß",
+          "media": 86,
+          "rareza": "Pop. 102",
+          "pop": 102,
+          "precio": 26000,
+          "url": "https://www.futbin.com/27/player/21706/uli-hoene",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/81644.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=4&amp;w=51&amp;s=0a203232d8ef7892073615eff7721783"
+        },
+        {
+          "id": "23224",
+          "nombre": "Yoan Bonny",
+          "media": 87,
+          "rareza": "Pop. 102",
+          "pop": 102,
+          "precio": 17750,
+          "url": "https://www.futbin.com/27/player/23224/yoan-bonny",
+          "img": ""
+        },
+        {
+          "id": "24593",
+          "nombre": "Kessya Bussy",
+          "media": 88,
+          "rareza": "Pop. 101",
+          "pop": 101,
+          "precio": 20000,
+          "url": "https://www.futbin.com/27/player/24593/kessya-bussy",
+          "img": ""
+        },
+        {
+          "id": "24642",
+          "nombre": "Julián Quiñones",
+          "media": 88,
+          "rareza": "Pop. 98",
+          "pop": 98,
+          "precio": 23250,
+          "url": "https://www.futbin.com/27/player/24642/julian-quinones",
+          "img": ""
+        },
+        {
+          "id": "25222",
+          "nombre": "Ángel Di María",
+          "media": 88,
+          "rareza": "Pop. 97",
+          "pop": 97,
+          "precio": 16000,
+          "url": "https://www.futbin.com/27/player/25222/angel-di-maria",
+          "img": ""
+        },
+        {
+          "id": "21680",
+          "nombre": "Hernández",
+          "media": 86,
+          "rareza": "Pop. 96",
+          "pop": 96,
+          "precio": 17000,
+          "url": "https://www.futbin.com/27/player/21680/hernandez",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/156353.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=4&amp;w=51&amp;s=224896f2e8823268daa9432f648ad72b"
+        },
+        {
+          "id": "23604",
+          "nombre": "Fábio Henrique Tavares",
+          "media": 87,
+          "rareza": "Pop. 96",
+          "pop": 96,
+          "precio": 19250,
+          "url": "https://www.futbin.com/27/player/23604/fabio-henrique-tavares",
+          "img": ""
+        },
+        {
+          "id": "21657",
+          "nombre": "Aimar",
+          "media": 87,
+          "rareza": "Pop. 92",
+          "pop": 92,
+          "precio": 15000,
+          "url": "https://www.futbin.com/27/player/21657/aimar",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/10959.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=4&amp;w=51&amp;s=ba6e729f02eba7107beecbaa96a90ab6"
+        },
+        {
+          "id": "23509",
+          "nombre": "Luis Díaz",
+          "media": 89,
+          "rareza": "Pop. 92",
+          "pop": 92,
+          "precio": 19250,
+          "url": "https://www.futbin.com/27/player/23509/luis-diaz",
+          "img": ""
+        },
+        {
+          "id": "23760",
+          "nombre": "James Garner",
+          "media": 86,
+          "rareza": "Pop. 88",
+          "pop": 88,
+          "precio": 27000,
+          "url": "https://www.futbin.com/27/player/23760/james-garner",
+          "img": ""
+        },
+        {
+          "id": "24190",
+          "nombre": "Thierno Barry",
           "media": 80,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/242530-noah-okafor/27-50574178/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50574178.2d12c2d37f6e1c14f95e766e5fc017dd097e60dae48a42246b658979eb54d8ad.webp"
+          "rareza": "Pop. 87",
+          "pop": 87,
+          "precio": 19000,
+          "url": "https://www.futbin.com/27/player/24190/thierno-barry",
+          "img": ""
         },
         {
-          "id": "275092",
+          "id": "23186",
+          "nombre": "Troy Parrott",
+          "media": 82,
+          "rareza": "Pop. 84",
+          "pop": 84,
+          "precio": 16250,
+          "url": "https://www.futbin.com/27/player/23186/troy-parrott",
+          "img": ""
+        },
+        {
+          "id": "23991",
+          "nombre": "Morgan Rogers",
+          "media": 85,
+          "rareza": "Pop. 84",
+          "pop": 84,
+          "precio": 21750,
+          "url": "https://www.futbin.com/27/player/23991/morgan-rogers",
+          "img": ""
+        },
+        {
+          "id": "24068",
+          "nombre": "Géraldine Reuteler",
+          "media": 86,
+          "rareza": "Pop. 83",
+          "pop": 83,
+          "precio": 16250,
+          "url": "https://www.futbin.com/27/player/24068/geraldine-reuteler",
+          "img": ""
+        },
+        {
+          "id": "23723",
+          "nombre": "Mathys Tel",
+          "media": 80,
+          "rareza": "Pop. 82",
+          "pop": 82,
+          "precio": 22000,
+          "url": "https://www.futbin.com/27/player/23723/mathys-tel",
+          "img": ""
+        },
+        {
+          "id": "24965",
+          "nombre": "Abdessamad Ezzalzouli",
+          "media": 86,
+          "rareza": "Pop. 82",
+          "pop": 82,
+          "precio": 15000,
+          "url": "https://www.futbin.com/27/player/24965/abdessamad-ezzalzouli",
+          "img": ""
+        },
+        {
+          "id": "21685",
           "nombre": "Bompastor",
           "media": 86,
-          "rareza": "Base Hero",
-          "url": "https://www.fut.gg/players/275092-sonia-bompastor/27-275092/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-275092.8ab21ada80fce4d74770a21c39aaf2785cd91be153d8ac64c048dc6f6522afa6.webp"
+          "rareza": "Pop. 80",
+          "pop": 80,
+          "precio": 24000,
+          "url": "https://www.futbin.com/27/player/21685/bompastor",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/275092.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=4&amp;w=51&amp;s=760927e579a903d84cd49c0f0bca2464"
         },
         {
-          "id": "50609517",
-          "nombre": "Kayode",
-          "media": 83,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/277869-michael-kayode/27-50609517/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50609517.345bf56d8e6a58f9cc054b86c671fb474a11cfb65b015062afa92d227a262060.webp"
+          "id": "24591",
+          "nombre": "Malik Tillman",
+          "media": 88,
+          "rareza": "Pop. 79",
+          "pop": 79,
+          "precio": 17500,
+          "url": "https://www.futbin.com/27/player/24591/malik-tillman",
+          "img": ""
         },
         {
-          "id": "67376394",
-          "nombre": "Brugts",
-          "media": 85,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/267530-esmee-brugts/27-67376394/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-67376394.c5a2f3959d06fe844fa8d392d06dc3460317f87543c2e13b7971b848be267643.webp"
-        },
-        {
-          "id": "50590753",
-          "nombre": "Pablo Rodríguez",
-          "media": 80,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/259105-pablo-rodriguez/27-50590753/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50590753.606eac5d896d69db98406a2441f2fd1f2a59041580d69a025d8fc6f729dc4ae7.webp"
-        },
-        {
-          "id": "202126",
-          "nombre": "Kane",
-          "media": 90,
-          "rareza": "Rare",
-          "url": "https://www.fut.gg/players/202126-harry-kane/27-202126/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-202126.86c27ae147eb25b6a215a01faa684f1800bdec552828ba7586b6161da86b1a0b.webp"
-        },
-        {
-          "id": "50555289",
-          "nombre": "Baumgartl",
-          "media": 85,
-          "rareza": "Star Performer",
-          "url": "https://www.fut.gg/players/223641-timo-baumgartl/27-50555289/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50555289.abc81450f6a54aa78dbd9c243a8b1ca4a0010ed363dbafdc03f8bd7ba1e8872e.webp"
-        },
-        {
-          "id": "233700",
-          "nombre": "Vialli",
-          "media": 89,
-          "rareza": "Base Hero",
-          "url": "https://www.fut.gg/players/233700-gianluca-vialli/27-233700/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-233700.f532cc1c182a9b4def67ce8e877945e569a7519f248285a19360d8f8eabc576c.webp"
-        },
-        {
-          "id": "255253",
-          "nombre": "Vitinha",
-          "media": 90,
-          "rareza": "Rare",
-          "url": "https://www.fut.gg/players/255253-vitinha/27-255253/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-255253.af597cfde7b3ba3767bfef0b53146074ed1458675276b8768b0eb64fe3f06025.webp"
-        },
-        {
-          "id": "50593719",
-          "nombre": "Ngoy",
-          "media": 80,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/262071-nathan-ngoy/27-50593719/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50593719.0544d330d4bd11368b66581110853ce832f934e06024d26b82380a8ba6fd8ceb.webp"
-        },
-        {
-          "id": "50607943",
-          "nombre": "Barry",
-          "media": 80,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/276295-thierno-barry/27-50607943/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50607943.42a79c6f367555df23fab18c93ae1272e47c24fabebcbd199dd55ede444ddc61.webp"
-        },
-        {
-          "id": "67356819",
-          "nombre": "Stoica",
-          "media": 80,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/247955-ianis-stoica/27-67356819/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-67356819.c822a43e81756b144bea0c2f165294656e796475733ab4a3ba46efdbd6157a45.webp"
-        },
-        {
-          "id": "50544661",
-          "nombre": "Acheampong",
-          "media": 80,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/213013-frank-acheampong/27-50544661/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50544661.9eae14c1122a369f3e36d2a0e1a71e2d7c6bd445232e134d5956391dc2cad5f6.webp"
-        },
-        {
-          "id": "226306",
-          "nombre": "Šašić",
-          "media": 89,
-          "rareza": "Base Hero",
-          "url": "https://www.fut.gg/players/226306-celia-sasic/27-226306/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-226306.7e20ab71d0e4f614a1fd272c7dfb4751914c412b096197616327e30479a6de6b.webp"
-        },
-        {
-          "id": "50595905",
-          "nombre": "Noslin",
-          "media": 82,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/264257-tijjani-noslin/27-50595905/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50595905.8196217ba253a1e8a61507ddb914397ef49f84375fb629f22fd55793de475671.webp"
-        },
-        {
-          "id": "50601353",
-          "nombre": "Scherhant",
-          "media": 80,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/269705-derry-scherhant/27-50601353/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50601353.4e4422c76fd14654adb263af83d1aac218a48005f7493c797746720fdfe92a47.webp"
-        },
-        {
-          "id": "50591047",
-          "nombre": "Højlund",
-          "media": 80,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/259399-rasmus-hojlund/27-50591047/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50591047.ed8c25beaece6d5017fdb21f2c474bdfaea57ba7a3e1b4ea1c1cdc9df502cb84.webp"
-        },
-        {
-          "id": "262285",
-          "nombre": "Guti",
+          "id": "21694",
+          "nombre": "Keane",
           "media": 86,
-          "rareza": "Base Hero",
-          "url": "https://www.fut.gg/players/262285-guti/27-262285/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-262285.3489cf93ed6a97f685502bfb3b35fad123ebac896002eab609652d895ee912c6.webp"
+          "rareza": "Pop. 77",
+          "pop": 77,
+          "precio": 16750,
+          "url": "https://www.futbin.com/27/player/21694/keane",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/330.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=4&amp;w=51&amp;s=ecf8279e8b3f284d5e485f8fab77e6fe"
         },
         {
-          "id": "51257",
-          "nombre": "Crouch",
-          "media": 85,
-          "rareza": "Base Hero",
-          "url": "https://www.fut.gg/players/51257-peter-crouch/27-51257/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-51257.1796a9a42c6da4e67144a3e4dc167d4e215a5d0f1c459f66843ebc2d6f5e6186.webp"
-        },
-        {
-          "id": "84146327",
-          "nombre": "Rogers",
-          "media": 85,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/260247-morgan-rogers/27-84146327/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-84146327.11bd5429e29b7d28a3687c68bf77d21703435e37ff4a21631c83d9646f225d2c.webp"
-        },
-        {
-          "id": "50600069",
-          "nombre": "Tel",
-          "media": 80,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/268421-mathys-tel/27-50600069/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50600069.24d78beb15d6686c342dd0a1ac1ffa1ef63657af426e95a0b29e55a7a92400a2.webp"
-        },
-        {
-          "id": "50577550",
-          "nombre": "Parrott",
-          "media": 82,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/245902-troy-parrott/27-50577550/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50577550.4b89b4860bec0ba811756e691cb78658a872ea577adbd62d758e1e1d380250e4.webp"
-        },
-        {
-          "id": "50410432",
-          "nombre": "Chávez",
-          "media": 80,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/78784-mateo-chavez/27-50410432/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50410432.a10a2f671d8d8837cf1543cc0aabb3fe6ec53f19d3c6f5a6c2d0e011e355282b.webp"
-        },
-        {
-          "id": "273812",
-          "nombre": "McManaman",
-          "media": 87,
-          "rareza": "Base Hero",
-          "url": "https://www.fut.gg/players/273812-steve-mcmanaman/27-273812/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-273812.5778148dd1c6dd59f1917fe800dc75ac22fcbf492217d102cb6e51b4f78168dc.webp"
-        },
-        {
-          "id": "67351699",
-          "nombre": "Balerdi",
+          "id": "23185",
+          "nombre": "Milos Kerkez",
           "media": 83,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/242835-leonardo-balerdi/27-67351699/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-67351699.fffa448b7b8214f2f2914f36dfb20c54c64737fb5dcd3916c1de9be8937b822f.webp"
+          "rareza": "Pop. 77",
+          "pop": 77,
+          "precio": 22250,
+          "url": "https://www.futbin.com/27/player/23185/milos-kerkez",
+          "img": ""
         },
         {
-          "id": "50595957",
-          "nombre": "Güler",
-          "media": 84,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/264309-arda-guler/27-50595957/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50595957.4513695e65ac377ed498bcc273fc9b3b5e1a17aceb6b791e102af2227bb7c3fc.webp"
+          "id": "24963",
+          "nombre": "Moisés Caicedo",
+          "media": 87,
+          "rareza": "Pop. 76",
+          "pop": 76,
+          "precio": 28750,
+          "url": "https://www.futbin.com/27/player/24963/moises-caicedo",
+          "img": ""
         },
         {
-          "id": "67371727",
-          "nombre": "Nusa",
+          "id": "23379",
+          "nombre": "Jordan Henderson",
           "media": 80,
-          "rareza": "Team of the week",
-          "url": "https://www.fut.gg/players/262863-antonio-nusa/27-67371727/",
-          "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-67371727.df7e605e0390642a926c0acbca8af4e70b75e39855441fded66213ee8ff03e5c.webp"
+          "rareza": "Pop. 75",
+          "pop": 75,
+          "precio": 18250,
+          "url": "https://www.futbin.com/27/player/23379/jordan-henderson",
+          "img": ""
+        },
+        {
+          "id": "23356",
+          "nombre": "Alessia Russo",
+          "media": 89,
+          "rareza": "Pop. 74",
+          "pop": 74,
+          "precio": 18000,
+          "url": "https://www.futbin.com/27/player/23356/alessia-russo",
+          "img": ""
+        },
+        {
+          "id": "24307",
+          "nombre": "Dominik Szoboszlai",
+          "media": 87,
+          "rareza": "Pop. 74",
+          "pop": 74,
+          "precio": 18000,
+          "url": "https://www.futbin.com/27/player/24307/dominik-szoboszlai",
+          "img": ""
+        },
+        {
+          "id": "24879",
+          "nombre": "Ledley King",
+          "media": 87,
+          "rareza": "Pop. 74",
+          "pop": 74,
+          "precio": 28750,
+          "url": "https://www.futbin.com/27/player/24879/ledley-king",
+          "img": ""
+        },
+        {
+          "id": "24240",
+          "nombre": "Loic Remy",
+          "media": 86,
+          "rareza": "Pop. 73",
+          "pop": 73,
+          "precio": 18000,
+          "url": "https://www.futbin.com/27/player/24240/loic-remy",
+          "img": ""
+        },
+        {
+          "id": "23511",
+          "nombre": "Lauren James",
+          "media": 86,
+          "rareza": "Pop. 64",
+          "pop": 64,
+          "precio": 20000,
+          "url": "https://www.futbin.com/27/player/23511/lauren-james",
+          "img": ""
+        },
+        {
+          "id": "22953",
+          "nombre": "Mohamed Salah",
+          "media": 88,
+          "rareza": "Pop. 63",
+          "pop": 63,
+          "precio": 25000,
+          "url": "https://www.futbin.com/27/player/22953/mohamed-salah",
+          "img": ""
+        },
+        {
+          "id": "25225",
+          "nombre": "Ona Batlle Pascual",
+          "media": 88,
+          "rareza": "Pop. 62",
+          "pop": 62,
+          "precio": 28000,
+          "url": "https://www.futbin.com/27/player/25225/ona-batlle-pascual",
+          "img": ""
+        },
+        {
+          "id": "24024",
+          "nombre": "Antonio Nusa",
+          "media": 80,
+          "rareza": "Pop. 61",
+          "pop": 61,
+          "precio": 21000,
+          "url": "https://www.futbin.com/27/player/24024/antonio-nusa",
+          "img": ""
+        },
+        {
+          "id": "21691",
+          "nombre": "Gutiérrez Hernández",
+          "media": 86,
+          "rareza": "Pop. 60",
+          "pop": 60,
+          "precio": 21500,
+          "url": "https://www.futbin.com/27/player/21691/gutierrez-hernandez",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/262285.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=4&amp;w=51&amp;s=19692ded1c6e7a20820021c0ce2f5b41"
+        },
+        {
+          "id": "23696",
+          "nombre": "Georgia Stanway",
+          "media": 87,
+          "rareza": "Pop. 60",
+          "pop": 60,
+          "precio": 21750,
+          "url": "https://www.futbin.com/27/player/23696/georgia-stanway",
+          "img": ""
+        },
+        {
+          "id": "23077",
+          "nombre": "Konstantinos Tzolakis",
+          "media": 81,
+          "rareza": "Pop. 59",
+          "pop": 59,
+          "precio": 20000,
+          "url": "https://www.futbin.com/27/player/23077/konstantinos-tzolakis",
+          "img": ""
+        },
+        {
+          "id": "23420",
+          "nombre": "Gisele Thompson",
+          "media": 87,
+          "rareza": "Pop. 59",
+          "pop": 59,
+          "precio": 18000,
+          "url": "https://www.futbin.com/27/player/23420/gisele-thompson",
+          "img": ""
+        },
+        {
+          "id": "25153",
+          "nombre": "Karim Adeyemi",
+          "media": 85,
+          "rareza": "Pop. 59",
+          "pop": 59,
+          "precio": 23000,
+          "url": "https://www.futbin.com/27/player/25153/karim-adeyemi",
+          "img": ""
+        },
+        {
+          "id": "21589",
+          "nombre": "Enzo Francescoli",
+          "media": 88,
+          "rareza": "Pop. 57",
+          "pop": 57,
+          "precio": 20250,
+          "url": "https://www.futbin.com/27/player/21589/enzo-francescoli",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/275049.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=4&amp;w=51&amp;s=44611443792d6886c0fe7ec86ce96a48"
+        },
+        {
+          "id": "21640",
+          "nombre": "Nécib-Cadamuro",
+          "media": 87,
+          "rareza": "Pop. 57",
+          "pop": 57,
+          "precio": 16000,
+          "url": "https://www.futbin.com/27/player/21640/necib-cadamuro",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/226362.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=4&amp;w=51&amp;s=d24aa4463a1f3ff65397c9a8e4f1eac6"
+        },
+        {
+          "id": "22790",
+          "nombre": "Xherdan Shaqiri",
+          "media": 80,
+          "rareza": "Pop. 57",
+          "pop": 57,
+          "precio": 28250,
+          "url": "https://www.futbin.com/27/player/22790/xherdan-shaqiri",
+          "img": ""
+        },
+        {
+          "id": "24391",
+          "nombre": "Fiamma Benítez Ianuzzi",
+          "media": 87,
+          "rareza": "Pop. 57",
+          "pop": 57,
+          "precio": 15500,
+          "url": "https://www.futbin.com/27/player/24391/fiamma-benitez-ianuzzi",
+          "img": ""
+        },
+        {
+          "id": "24656",
+          "nombre": "Ruben Kluivert",
+          "media": 86,
+          "rareza": "Pop. 57",
+          "pop": 57,
+          "precio": 18750,
+          "url": "https://www.futbin.com/27/player/24656/ruben-kluivert",
+          "img": ""
+        },
+        {
+          "id": "22999",
+          "nombre": "Pernille Harder",
+          "media": 88,
+          "rareza": "Pop. 55",
+          "pop": 55,
+          "precio": 19000,
+          "url": "https://www.futbin.com/27/player/22999/pernille-harder",
+          "img": ""
+        },
+        {
+          "id": "21591",
+          "nombre": "Keßler",
+          "media": 88,
+          "rareza": "Pop. 54",
+          "pop": 54,
+          "precio": 15250,
+          "url": "https://www.futbin.com/27/player/21591/keler",
+          "img": "https://cdn3.futbin.com/content/fifa27/img/players/226373.png?fm=png&amp;ixlib=java-2.1.0&amp;verzion=4&amp;w=51&amp;s=b3dbd2f11ca6250fbc9207d47dd7d5f7"
+        },
+        {
+          "id": "23716",
+          "nombre": "Wael Mohya",
+          "media": 80,
+          "rareza": "Pop. 54",
+          "pop": 54,
+          "precio": 15250,
+          "url": "https://www.futbin.com/27/player/23716/wael-mohya",
+          "img": ""
+        },
+        {
+          "id": "24188",
+          "nombre": "Albert Grønbæk",
+          "media": 80,
+          "rareza": "Pop. 54",
+          "pop": 54,
+          "precio": 17500,
+          "url": "https://www.futbin.com/27/player/24188/albert-gronbaek",
+          "img": ""
         }
       ]
     },
