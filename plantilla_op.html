@@ -391,7 +391,7 @@ function render() {
           <td><input type="checkbox" class="chk-tengo" data-tengo="${c.id}" ${tengo ? "checked" : ""}></td>
           <td>
             <div class="p-cell">
-              <img class="p-img" src="${c.img}" alt="${c.nombre}" loading="lazy">
+              <img class="p-img" src="${c.img}" alt="${c.nombre}" loading="lazy" onerror="this.style.visibility='hidden'">
               <div>
                 <div class="p-name-row">
                   <a class="p-link" href="${c.url}" target="_blank" rel="noopener">${c.nombre}</a>

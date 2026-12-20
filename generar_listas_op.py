@@ -92,7 +92,7 @@ def parsear_filas_futbin(body):
         m_name = re.search(r'table-player-name[^>]*>([^<]+)<', r)
         m_rat = re.search(r'playercard-s-27-rating[^>]*>\s*(\d+)', r)
         m_img = re.search(
-            r'class="playercard-s-base-img[^"]*"[^>]*src="([^"]+)"|src="([^"]+)"[^>]*class="playercard-s-base-img',
+            r'class="playercard-s-(?:base|dynamic)-img[^"]*"[^>]*src="([^"]+)"|src="([^"]+)"[^>]*class="playercard-s-(?:base|dynamic)-img',
             r,
         )
         prices = re.findall(r'class="[^"]*price[^"]*"[^>]*>\s*([^<\s][^<]{0,18})<', r, re.I)
@@ -104,7 +104,7 @@ def parsear_filas_futbin(body):
         if precio_ps < 200:
             continue
         pop = int(m_pop.group(1)) if m_pop else 0
-        img_url = (m_img.group(1) or m_img.group(2)) if m_img else ""
+        img_url = html_lib.unescape((m_img.group(1) or m_img.group(2))) if m_img else ""
         nombre = html_lib.unescape(m_name.group(1).strip())
         cartas.append({
             "id": m_url.group(2),
@@ -212,6 +212,94 @@ def actualizar_precios_lista(lista_existente, rangos):
     return actualizadas
 
 
+PATRON_FUTGG = re.compile(
+    r'eaId:(\d+),overall:(\d+),commonName:"([^"]*)",cardName:"([^"]*)",rarityName:"([^"]*)"'
+    r'[^}]*?url:"([^"]+)",cardImageUrl:"([^"]+)"'
+)
+
+
+def descargar_fotos_futgg(rangos_lista):
+    """Descarga un indice de cartas completas HD de fut.gg para los rangos de precio dados."""
+    por_media = {}
+    vistos = set()
+    for mn, mx in rangos_lista:
+        for page in range(1, 7):
+            url = f"https://www.fut.gg/players/?page={page}&market_players=true&price__gte={mn}&price__lte={mx}"
+            try:
+                req = urllib.request.Request(url, headers=HEADERS)
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    body = r.read().decode("utf-8", "ignore")
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    break
+                continue
+            except Exception:
+                continue
+            encontradas = PATRON_FUTGG.findall(body)
+            if not encontradas:
+                break
+            for ea_id, ovr, common, card_name, rarity, rel_url, img_url in encontradas:
+                if ea_id in vistos:
+                    continue
+                vistos.add(ea_id)
+                m = int(ovr)
+                noms = {norm_nombre(html_lib.unescape(common)), norm_nombre(html_lib.unescape(card_name))}
+                noms.discard("")
+                por_media.setdefault(m, []).append((noms, img_url, html_lib.unescape(rarity)))
+            time.sleep(0.1)
+    return por_media
+
+
+def aplicar_fotos_futgg(datos):
+    """Rellena las fotos de cartas completas HD desde fut.gg para todas las listas en datos."""
+    rangos_todos = [
+        (500, 1_800), (1_400, 4_500), (3_400, 8_500),
+        (7_500, 16_000), (15_000, 32_000), (30_000, 110_000),
+    ]
+    print("Descargando indice de fotos HD desde fut.gg...", flush=True)
+    por_media = descargar_fotos_futgg(rangos_todos)
+    total_cartas = 0
+    con_futgg = 0
+
+    for lista in datos.get("listas", []):
+        for c in lista.get("cartas", []):
+            total_cartas += 1
+            if c.get("img"):
+                c["img"] = html_lib.unescape(c["img"])
+            m = int(c["media"])
+            nn = norm_nombre(c["nombre"])
+            tokens_c = set(nn.split())
+            mejor_img = None
+            mejor_score = 0
+            for noms_gg, img_gg, rar_gg in por_media.get(m, []):
+                for ng in noms_gg:
+                    if ng == nn:
+                        mejor_img = img_gg
+                        mejor_score = 100
+                        break
+                    if ng and (ng in nn or nn in ng):
+                        score = 80
+                        if score > mejor_score:
+                            mejor_score = score
+                            mejor_img = img_gg
+                    else:
+                        toks_g = set(ng.split())
+                        comunes = toks_g & tokens_c
+                        # Coincidencia por apellido significativo (>= 4 letras)
+                        if any(len(t) >= 4 for t in comunes):
+                            score = 50 + len(comunes) * 10
+                            if score > mejor_score:
+                                mejor_score = score
+                                mejor_img = img_gg
+                if mejor_score == 100:
+                    break
+            if mejor_img:
+                c["img"] = mejor_img
+                con_futgg += 1
+    print(f"Fotos HD de fut.gg aplicadas en {con_futgg}/{total_cartas} cartas.", flush=True)
+    return con_futgg, total_cartas
+
+
 def generar_html(datos):
     if not PLANTILLA_OP.exists():
         return
@@ -259,7 +347,17 @@ def main():
     parser.add_argument("--lista", help="Actualizar solo una lista: 100k, 250k, 500k, 1M, 2M o 5M")
     parser.add_argument("--espera-min", type=int, default=20, help="Minutos de pausa entre listas (defecto: 20)")
     parser.add_argument("--regenerar-listas", action="store_true", help="Cambiar los 95 jugadores por una lista nueva de FUTBIN (por defecto SOLO actualiza precios)")
+    parser.add_argument("--solo-fotos", action="store_true", help="Rellenar fotos HD desde fut.gg en las listas guardadas y regenerar HTML")
     args = parser.parse_args()
+
+    if args.solo_fotos and SALIDA_JSON.exists():
+        datos = json.loads(SALIDA_JSON.read_text(encoding="utf-8"))
+        aplicar_fotos_futgg(datos)
+        SALIDA_JSON.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
+        generar_html(datos)
+        if not args.sin_push:
+            publicar_en_github("fotos HD fut.gg " + datetime.now().strftime("%Y-%m-%d %H:%M"))
+        return
 
     if args.solo_html and SALIDA_JSON.exists():
         datos = json.loads(SALIDA_JSON.read_text(encoding="utf-8"))
