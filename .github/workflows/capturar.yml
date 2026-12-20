@@ -1,9 +1,9 @@
-name: Capturar medias FC 27 (nube cada 8 h)
+name: Capturar medias FC 27 (nube cada 2 h)
 
 on:
   schedule:
-    # 03:07, 11:07 y 19:07 hora España (CET = UTC+1)
-    - cron: "7 2,10,18 * * *"
+    # Cada 2 h desde las 19:00 hora España (CET = UTC+1 -> 01:07, 03:07, ..., 19:07, 21:07, 23:07)
+    - cron: "7 */2 * * *"
   workflow_dispatch:
 
 permissions:

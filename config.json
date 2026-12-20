@@ -7,7 +7,7 @@
   "alerta_cpg": 0.90,
   "alertas_por_media": {},
   "hora_inicio": "19:00",
-  "intervalo_horas": 8,
+  "intervalo_horas": 2,
   "item_score_base": {
     "83": 410,
     "84": 830,

@@ -455,7 +455,7 @@ def generar_informe(filas_futbin, cfg):
     lineas = [
         f"# Medias FC 27 · FUTBIN CPG ({plat})",
         "",
-        f"Última captura: **{ultima:%d/%m/%Y %H:%M}** · capturas: **{n_capturas}** · Horario: **19:00, 03:00 y 11:00**.",
+        f"Última captura: **{ultima:%d/%m/%Y %H:%M}** · capturas: **{n_capturas}** · Horario: **cada {cfg['intervalo_horas']} h desde las {cfg['hora_inicio']}**.",
         "",
         "Fuente: `https://www.futbin.com/27/squad-building-challenges/cheapest-item-score` · CPG = *coins per gem*.",
         "",
@@ -533,7 +533,7 @@ def generar_panel(filas_futbin, cfg):
 
     datos = {
         "generado": datetime.now().strftime(FMT),
-        "horario": f"Cada {cfg['intervalo_horas']} h desde las {cfg['hora_inicio']} (19:00 · 03:00 · 11:00)",
+        "horario": f"Cada {cfg['intervalo_horas']} h desde las {cfg['hora_inicio']} (nube 24/7)",
         "logo_data": logo_data,
         "config": {
             "alerta_cpg": cfg["alerta_cpg"],

@@ -1,6 +1,6 @@
 # Medias FC 27 · FUTBIN CPG (Console)
 
-Última captura: **20/12/2026 01:07** · capturas: **19** · Horario: **19:00, 03:00 y 11:00**.
+Última captura: **20/12/2026 01:07** · capturas: **19** · Horario: **cada 2 h desde las 19:00**.
 
 Fuente: `https://www.futbin.com/27/squad-building-challenges/cheapest-item-score` · CPG = *coins per gem*.
 
