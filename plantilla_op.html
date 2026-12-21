@@ -397,7 +397,7 @@ function render() {
     return;
   }
   document.getElementById("subtitulo").textContent =
-    `Actualizado: ${DATOS_OP.generado} · ${DATOS_OP.listas.length} presupuestos (100K a 5M) · ${DATOS_OP.tamano_lista} cartas únicas por lista`;
+    `Actualizado: ${DATOS_OP.generado} · ${DATOS_OP.listas.length} presupuestos (${DATOS_OP.listas[0].etiqueta} a ${DATOS_OP.listas[DATOS_OP.listas.length - 1].etiqueta}) · ${DATOS_OP.tamano_lista} cartas únicas por lista`;
 
   const tabsEl = document.getElementById("tabs-tier");
   tabsEl.innerHTML = DATOS_OP.listas.map(l => `

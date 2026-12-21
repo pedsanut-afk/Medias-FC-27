@@ -43,6 +43,7 @@ PRESUPUESTOS = [
     ("1M",   "1M", 1_000_000, 10_500, [(7_500, 14_500), (6_000, 18_000)]),
     ("2M",   "2M", 2_000_000, 21_000, [(15_000, 29_000), (12_000, 36_000)]),
     ("5M",   "5M", 5_000_000, 52_500, [(32_000, 85_000), (24_000, 115_000)]),
+    ("10M",  "10M", 10_000_000, 105_000, [(70_000, 160_000), (55_000, 210_000)]),
 ]
 
 HEADERS = {
@@ -107,12 +108,16 @@ def parsear_filas_futbin(body):
         pop = int(m_pop.group(1)) if m_pop else 0
         img_url = html_lib.unescape((m_img.group(1) or m_img.group(2))) if m_img else ""
         nombre = html_lib.unescape(m_name.group(1).strip())
+        m_bg = re.search(r'cards/tiny/([^?"]+)', r)
+        bg_slug = m_bg.group(1).lower() if m_bg else ""
+        es_ww = bool(re.search(r"winter|wildcard", bg_slug, re.I)) or bool(re.search(r"winter[\s_-]*wildcard", r, re.I))
         cartas.append({
             "id": m_url.group(2),
             "nombre": nombre,
             "media": int(m_rat.group(1)),
             "rareza": f"Pop. {pop}",
             "pop": pop,
+            "es_ww": es_ww,
             "precio": precio_ps,
             "url": "https://www.futbin.com" + m_url.group(1),
             "img": img_url,
@@ -120,20 +125,18 @@ def parsear_filas_futbin(body):
     return cartas
 
 
-def obtener_lista_95_futbin(min_max_rangos):
+def obtener_lista_95_futbin(min_max_rangos, excluir_ww=False):
     vistos_id = set()
     vistos_nombre = set()
     cartas = []
     rango_usado = min_max_rangos[0]
 
-    # Primera pasada: solo cartas con popularidad > 10 (regla de la guia)
-    # Si al ampliar rangos aun faltan para llegar a 95, aceptamos popularidad >= 0 en la ultima pasada.
     for min_pop in (10, 0):
         for mn, mx in min_max_rangos:
             if len(cartas) >= TAMANO_LISTA:
                 break
             rango_usado = (mn, mx)
-            for page in range(1, 7):
+            for page in range(1, 8):
                 if len(cartas) >= TAMANO_LISTA:
                     break
                 body = descargar_pagina_futbin(mn, mx, page)
@@ -145,6 +148,8 @@ def obtener_lista_95_futbin(min_max_rangos):
                 for c in encontradas:
                     if len(cartas) >= TAMANO_LISTA:
                         break
+                    if excluir_ww and c.get("es_ww"):
+                        continue
                     if c["pop"] <= min_pop and min_pop > 0:
                         continue
                     clave_nom = c["nombre"].lower()
@@ -152,8 +157,8 @@ def obtener_lista_95_futbin(min_max_rangos):
                         continue
                     vistos_id.add(c["id"])
                     vistos_nombre.add(clave_nom)
-                    cartas.append(c)
-                # Si la ultima carta de la pagina ya bajo de min_pop (ordenado desc), pasamos al siguiente rango
+                    c_limpia = {k: v for k, v in c.items() if k != "es_ww"}
+                    cartas.append(c_limpia)
                 if min_pop > 0 and encontradas[-1]["pop"] <= min_pop:
                     break
                 time.sleep(4.0)
@@ -308,7 +313,7 @@ def aplicar_fotos_futgg(datos):
     """Rellena las fotos de cartas completas HD desde fut.gg para todas las listas en datos."""
     rangos_todos = [
         (500, 1_800), (1_400, 4_500), (3_400, 8_500),
-        (7_500, 16_000), (15_000, 32_000), (30_000, 110_000),
+        (7_500, 16_000), (15_000, 32_000), (30_000, 110_000), (70_000, 220_000),
     ]
     print("Descargando indice de fotos HD desde fut.gg...", flush=True)
     por_media = descargar_fotos_futgg(rangos_todos)
@@ -406,6 +411,7 @@ def main():
     parser.add_argument("--espera-min", type=int, default=20, help="Minutos de pausa entre listas (defecto: 20)")
     parser.add_argument("--regenerar-listas", action="store_true", help="Cambiar los 95 jugadores por una lista nueva de FUTBIN (por defecto SOLO actualiza precios)")
     parser.add_argument("--solo-fotos", action="store_true", help="Rellenar fotos HD desde fut.gg en las listas guardadas y regenerar HTML")
+    parser.add_argument("--excluir-ww", action="store_true", help="Excluir cartas Winter Wildcards (WW)")
     args = parser.parse_args()
 
     if args.solo_fotos and SALIDA_JSON.exists():
@@ -451,8 +457,9 @@ def main():
                 previas[clave]["actualizado"] = fecha_str
                 print(f"  -> Precios actualizados en {n_act}/{len(previas[clave]['cartas'])} cartas.", flush=True)
             else:
-                print(f"\n[{fecha_str}] Creando lista nueva {etiqueta} ({TAMANO_LISTA} cartas populares de FUTBIN)...", flush=True)
-                cartas, (mn, mx) = obtener_lista_95_futbin(rangos)
+                sin_ww = args.excluir_ww or (clave == "10m")
+                print(f"\n[{fecha_str}] Creando lista nueva {etiqueta} ({TAMANO_LISTA} cartas populares de FUTBIN{' sin WW' if sin_ww else ''})...", flush=True)
+                cartas, (mn, mx) = obtener_lista_95_futbin(rangos, excluir_ww=sin_ww)
                 total_real = sum(c["precio"] for c in cartas)
                 print(f"  -> {len(cartas)} cartas unicas | rango {mn:,}-{mx:,} | suma real: {total_real:,}", flush=True)
                 previas[clave] = {
