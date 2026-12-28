@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-28 20:13",
+  "generado": "2026-12-28 20:34",
   "fuente": "FUTBIN (Console)",
   "tamano_lista": 95,
   "listas": [
@@ -4820,7 +4820,7 @@
       "precio_objetivo": 52500,
       "rango_min": 32000,
       "rango_max": 85000,
-      "actualizado": "2026-12-20 18:12",
+      "actualizado": "2026-12-28 20:34",
       "url_futbin": "https://www.futbin.com/27/players?page=1&ps_price=32000-85000&sort=likes&order=desc",
       "cartas": [
         {
@@ -4839,7 +4839,7 @@
           "media": 90,
           "rareza": "Pop. 788",
           "pop": 788,
-          "precio": 32250,
+          "precio": 41000,
           "url": "https://www.futbin.com/27/player/81/lamine-yamal-nasraoui-ebana",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-277643.5f55941c5a7e0230a0396b3ecfa7b9f15bf636c7c69c3ff81ccc013d41c04856.webp"
         },
@@ -4849,7 +4849,7 @@
           "media": 91,
           "rareza": "Pop. 492",
           "pop": 492,
-          "precio": 56000,
+          "precio": 42500,
           "url": "https://www.futbin.com/27/player/5/alexia-putellas-segura",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-227203.984d50285d9f18bba60fbce5ef448e5ec57856707d8987c30a420028e9150e4d.webp"
         },
@@ -4859,7 +4859,7 @@
           "media": 87,
           "rareza": "Pop. 457",
           "pop": 457,
-          "precio": 37500,
+          "precio": 27500,
           "url": "https://www.futbin.com/27/player/24229/giovani-dos-santos",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50502017.9da49ceeb5964873133fa7a94c5575970ca4f08481638803fd60fb317e544d2e.webp"
         },
@@ -4869,7 +4869,7 @@
           "media": 84,
           "rareza": "Pop. 340",
           "pop": 340,
-          "precio": 36000,
+          "precio": 42500,
           "url": "https://www.futbin.com/27/player/23181/joao-pedro-cavaco-cancelo",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50542162.982f928dd06b24b1ca7e08e0ee78af03cc8a3d9ec3e562b8ce8a219da7f18f60.webp"
         },
@@ -4879,7 +4879,7 @@
           "media": 89,
           "rareza": "Pop. 310",
           "pop": 310,
-          "precio": 62000,
+          "precio": 40000,
           "url": "https://www.futbin.com/27/player/39/nuno-alexandre-tavares-mendes",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-252145.2f0ed39aa54fc489a65b143417e9ab8cb4915da1a9719428290a7b49c5a8c081.webp"
         },
@@ -4889,7 +4889,7 @@
           "media": 88,
           "rareza": "Pop. 304",
           "pop": 304,
-          "precio": 67500,
+          "precio": 81500,
           "url": "https://www.futbin.com/27/player/24046/ryan-gravenberch",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50577752.8ad8f145a2badcbb9715133cbf00128e07d6b47bb7b594da0a68beaa5ea07b84.webp"
         },
@@ -4899,7 +4899,7 @@
           "media": 86,
           "rareza": "Pop. 245",
           "pop": 245,
-          "precio": 39250,
+          "precio": 40000,
           "url": "https://www.futbin.com/27/player/23120/anthony-gordon",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50574612.38225e27c9e2dae89b9d834c6952895c2ad5b3e90ab4ca9397a8fa56949155f1.webp"
         },
@@ -4909,7 +4909,7 @@
           "media": 88,
           "rareza": "Pop. 239",
           "pop": 239,
-          "precio": 52000,
+          "precio": 65500,
           "url": "https://www.futbin.com/27/player/24875/defoe",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-67159406.7ada4f5beb54617c7ab8210c375308a15f9b145787121580e5a533997ffb3c3e.webp"
         },
@@ -4919,7 +4919,7 @@
           "media": 89,
           "rareza": "Pop. 214",
           "pop": 214,
-          "precio": 58500,
+          "precio": 61000,
           "url": "https://www.futbin.com/27/player/24639/cha",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-247635.020bc9584fbd23f49b36d7667071e6417635b2efb9f353ba1883e60dce5d6439.webp"
         },
@@ -4929,7 +4929,7 @@
           "media": 87,
           "rareza": "Pop. 208",
           "pop": 208,
-          "precio": 46250,
+          "precio": 60000,
           "url": "https://www.futbin.com/27/player/24057/rafael-da-conceicao-leao",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-67350585.911c0fe1396d1cd1d04141c12281922ec6ff78d0e3863ee12f31123eea2fba5f.webp"
         },
@@ -4939,7 +4939,7 @@
           "media": 86,
           "rareza": "Pop. 195",
           "pop": 195,
-          "precio": 65000,
+          "precio": 49750,
           "url": "https://www.futbin.com/27/player/24064/fikayo-tomori",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50564404.62a0b92add1e2154b0be19a2783f06a69fd109ce2c6688949f3c89f05ad88d6f.webp"
         },
@@ -4949,7 +4949,7 @@
           "media": 87,
           "rareza": "Pop. 194",
           "pop": 194,
-          "precio": 75000,
+          "precio": 73500,
           "url": "https://www.futbin.com/27/player/24053/jeremy-doku",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50578068.54460aed18f28bef92e4b631131c72e69117a7bbc3343c01798904d4655d86fd.webp"
         },
@@ -4959,7 +4959,7 @@
           "media": 86,
           "rareza": "Pop. 190",
           "pop": 190,
-          "precio": 47750,
+          "precio": 113000,
           "url": "https://www.futbin.com/27/player/24618/thierry-rendall-correia",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50579480.37463c55791fd157c4c9976b619f82e2720327280682e454f096e588c9a76d0b.webp"
         },
@@ -4969,7 +4969,7 @@
           "media": 90,
           "rareza": "Pop. 187",
           "pop": 187,
-          "precio": 58000,
+          "precio": 60000,
           "url": "https://www.futbin.com/27/player/24573/nedved",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-83892315.a53bb502f44cde26b02a8366ac50c203a57047083a90e8c44e1b05fb39f0df2a.webp"
         },
@@ -4979,7 +4979,7 @@
           "media": 88,
           "rareza": "Pop. 176",
           "pop": 176,
-          "precio": 59500,
+          "precio": 77000,
           "url": "https://www.futbin.com/27/player/23750/scott-mctominay",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50568886.ce6d6c17782779de89e8d82ef3b85c4a9c803a5dc80d2f14bdf30b775addd6ba.webp"
         },
@@ -4999,7 +4999,7 @@
           "media": 86,
           "rareza": "Pop. 174",
           "pop": 174,
-          "precio": 32500,
+          "precio": 45500,
           "url": "https://www.futbin.com/27/player/25245/kyle-walker",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50520025.e534e56cdc405cb382eae3913d873b530d52581b8a9f301ad50eeb1bf014c555.webp"
         },
@@ -5009,7 +5009,7 @@
           "media": 88,
           "rareza": "Pop. 168",
           "pop": 168,
-          "precio": 58000,
+          "precio": 46750,
           "url": "https://www.futbin.com/27/player/23218/mika-godts",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50590026.6055b5b4d6e5cb58fc87db50173b6198938ce8a8db90d171a68f0ae08e927f31.webp"
         },
@@ -5019,7 +5019,7 @@
           "media": 85,
           "rareza": "Pop. 164",
           "pop": 164,
-          "precio": 50500,
+          "precio": 50000,
           "url": "https://www.futbin.com/27/player/23014/andrei-ratiu",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50579813.05c1a56e05945854405ce5e5648e77d759ff06e5232188a8f03bb198d385ffd9.webp"
         },
@@ -5029,7 +5029,7 @@
           "media": 87,
           "rareza": "Pop. 164",
           "pop": 164,
-          "precio": 64500,
+          "precio": 45500,
           "url": "https://www.futbin.com/27/player/24230/gervais-yao-kouassi",
           "img": ""
         },
@@ -5039,7 +5039,7 @@
           "media": 87,
           "rareza": "Pop. 157",
           "pop": 157,
-          "precio": 66000,
+          "precio": 79500,
           "url": "https://www.futbin.com/27/player/23003/morgan-rogers",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50591895.161670b87598dd2f5304cffbe9955ddb45135beec05b97ebcd5f1ad14394172f.webp"
         },
@@ -5049,7 +5049,7 @@
           "media": 85,
           "rareza": "Pop. 149",
           "pop": 149,
-          "precio": 85000,
+          "precio": 97500,
           "url": "https://www.futbin.com/27/player/24154/archie-brown",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50594616.bb944d9d96962150fc04d74b0dc93fbdfe0e73444d142a5cd4592a1bb31a0350.webp"
         },
@@ -5059,7 +5059,7 @@
           "media": 88,
           "rareza": "Pop. 138",
           "pop": 138,
-          "precio": 72500,
+          "precio": 62500,
           "url": "https://www.futbin.com/27/player/24221/seydou-doumbia",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50520076.1a5bfbd7ae22035d20d2a318e0c21ae15f32e4110843234789fe1fc173bf814d.webp"
         },
@@ -5069,7 +5069,7 @@
           "media": 89,
           "rareza": "Pop. 133",
           "pop": 133,
-          "precio": 58000,
+          "precio": 58500,
           "url": "https://www.futbin.com/27/player/25220/nicolas-paz-martinez",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50563126.1edec12132a598b5478f93e7beb8caa95951ca5281a48f1437a31ca42027fc4b.webp"
         },
@@ -5079,7 +5079,7 @@
           "media": 88,
           "rareza": "Pop. 126",
           "pop": 126,
-          "precio": 63000,
+          "precio": 46000,
           "url": "https://www.futbin.com/27/player/24049/alessandro-bastoni",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-67346247.b383b1503d67716d508a0162f73a3df06bcd64e4f907a25cf1a773872a2b102e.webp"
         },
@@ -5089,7 +5089,7 @@
           "media": 82,
           "rareza": "Pop. 126",
           "pop": 126,
-          "precio": 48000,
+          "precio": 52500,
           "url": "https://www.futbin.com/27/player/24500/rio-ngumoha",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-83966456.988b7a525b81b3df417c07495c1f0485aa0136fe32ccc153c50ff49b6eac0d03.webp"
         },
@@ -5099,7 +5099,7 @@
           "media": 89,
           "rareza": "Pop. 123",
           "pop": 123,
-          "precio": 64000,
+          "precio": 56000,
           "url": "https://www.futbin.com/27/player/23108/dayot-upamecano",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50561206.4bca8a477f1d8d415a8a10f6cc1d8a0b515766d1c7733352447c2c2130739611.webp"
         },
@@ -5109,7 +5109,7 @@
           "media": 88,
           "rareza": "Pop. 122",
           "pop": 122,
-          "precio": 36500,
+          "precio": 70500,
           "url": "https://www.futbin.com/27/player/21596/fabregas-i-soler",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-162895.0bc7a2cc13b9195136ff25029ca1d1c7aff4331c2bad9ed8d6b2d29dfdb81acf.webp"
         },
@@ -5139,7 +5139,7 @@
           "media": 87,
           "rareza": "Pop. 115",
           "pop": 115,
-          "precio": 36750,
+          "precio": 31000,
           "url": "https://www.futbin.com/27/player/23220/jacobo-ramon-naveros",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50402614.958d1496dbe64e6b8a13b386a86833b0c20ddfeaca91827f511db163810b9daa.webp"
         },
@@ -5149,7 +5149,7 @@
           "media": 85,
           "rareza": "Pop. 108",
           "pop": 108,
-          "precio": 48000,
+          "precio": 56000,
           "url": "https://www.futbin.com/27/player/21741/quaresma-bernardo",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-20775.f98b32393f7c2721d8e942026342d97a7a15b4d39c48b3acd090cef5e80970ba.webp"
         },
@@ -5159,7 +5159,7 @@
           "media": 87,
           "rareza": "Pop. 108",
           "pop": 108,
-          "precio": 61500,
+          "precio": 54000,
           "url": "https://www.futbin.com/27/player/23113/linda-caicedo",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50604801.da6981eeda0e74dfe954f7a9158e872a3027bdbad57d4cb4037129a1710a0297.webp"
         },
@@ -5169,7 +5169,7 @@
           "media": 90,
           "rareza": "Pop. 108",
           "pop": 108,
-          "precio": 64500,
+          "precio": 71000,
           "url": "https://www.futbin.com/27/player/23692/gabriel-dos-s-magalhaes",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50564228.7806d05c9899873779c7f3f87d8945663db3ff23123dd7c46726ddd5ad9615fc.webp"
         },
@@ -5179,7 +5179,7 @@
           "media": 87,
           "rareza": "Pop. 106",
           "pop": 106,
-          "precio": 60000,
+          "precio": 72500,
           "url": "https://www.futbin.com/27/player/21634/zola",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-1201.bfdb5d06558c1d58132ea0fab60a05e5261218a88541cd7b3e9ca2f369f9b016.webp"
         },
@@ -5189,7 +5189,7 @@
           "media": 88,
           "rareza": "Pop. 100",
           "pop": 100,
-          "precio": 65000,
+          "precio": 62000,
           "url": "https://www.futbin.com/27/player/23001/alexander-isak",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50565379.c8939c028c7a92e6e942cac460c278d2f5fc604f6d4549a51c7c22f461b2163c.webp"
         },
@@ -5199,7 +5199,7 @@
           "media": 85,
           "rareza": "Pop. 96",
           "pop": 96,
-          "precio": 74500,
+          "precio": 58000,
           "url": "https://www.futbin.com/27/player/21736/al-owairan",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-266694.3f3d08838e0fc4a30b39be1294e943860804a2fb894b84622daa440ffc9f0b93.webp"
         },
@@ -5219,7 +5219,7 @@
           "media": 87,
           "rareza": "Pop. 92",
           "pop": 92,
-          "precio": 56500,
+          "precio": 68500,
           "url": "https://www.futbin.com/27/player/21620/gilberto-silva",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-47390.23514a71a0481c9a56abfeb7236d035e2162eca53189643a49203d75fbaac9b6.webp"
         },
@@ -5229,7 +5229,7 @@
           "media": 88,
           "rareza": "Pop. 92",
           "pop": 92,
-          "precio": 74000,
+          "precio": 81500,
           "url": "https://www.futbin.com/27/player/23110/kadidiatou-diani",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50559009.ecc90f1b4e90ec579f978dbf2443f19200e5aa0d2eb0aaa78a24f80dda864694.webp"
         },
@@ -5249,7 +5249,7 @@
           "media": 88,
           "rareza": "Pop. 85",
           "pop": 85,
-          "precio": 71000,
+          "precio": 56500,
           "url": "https://www.futbin.com/27/player/21587/marquez",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-26709.3486f339a6ad111a6d72572b38694f0a6e6d0028071dfeafa1dad1d230331592.webp"
         },
@@ -5259,7 +5259,7 @@
           "media": 89,
           "rareza": "Pop. 85",
           "pop": 85,
-          "precio": 54000,
+          "precio": 63500,
           "url": "https://www.futbin.com/27/player/22951/sophia-wilson",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50595660.6f07b0b8ecf7318f94d8f44d6462a83d55d1686781ea60b7a377fae7daeb8592.webp"
         },
@@ -5269,7 +5269,7 @@
           "media": 88,
           "rareza": "Pop. 83",
           "pop": 83,
-          "precio": 36750,
+          "precio": 30500,
           "url": "https://www.futbin.com/27/player/23416/franco-mastantuono",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-84165253.c14dcd8fb276019cb980fd0fd13ca1bcec7737d2d32d28cc7df971f6efc117fd.webp"
         },
@@ -5279,7 +5279,7 @@
           "media": 87,
           "rareza": "Pop. 82",
           "pop": 82,
-          "precio": 72000,
+          "precio": 30000,
           "url": "https://www.futbin.com/27/player/21667/hamsik",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-171877.a25a563f96956344d288e4681a54bfa9a33aba7be9b5fdd1c9560a27b169725c.webp"
         },
@@ -5289,7 +5289,7 @@
           "media": 84,
           "rareza": "Pop. 81",
           "pop": 81,
-          "precio": 35000,
+          "precio": 32000,
           "url": "https://www.futbin.com/27/player/23364/lineth-beerensteyn",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50572365.ba87d4662f6da88c0379e90cd955a1065f1dcac7df9d4f22ce3cf45ba41708a8.webp"
         },
@@ -5299,7 +5299,7 @@
           "media": 88,
           "rareza": "Pop. 75",
           "pop": 75,
-          "precio": 38750,
+          "precio": 39250,
           "url": "https://www.futbin.com/27/player/21603/sneijder",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-274750.d387959f7cb03a4381db818cc007ff70b4abe420cb3d618dc76c3639f5a95176.webp"
         },
@@ -5309,7 +5309,7 @@
           "media": 86,
           "rareza": "Pop. 74",
           "pop": 74,
-          "precio": 33500,
+          "precio": 28000,
           "url": "https://www.futbin.com/27/player/24400/gabriel-silva-vieira",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50602780.fa9574396a5ee925224f336682ec74a4b781838ece5b72cf675e9767772af0e3.webp"
         },
@@ -5319,7 +5319,7 @@
           "media": 88,
           "rareza": "Pop. 68",
           "pop": 68,
-          "precio": 72000,
+          "precio": 76000,
           "url": "https://www.futbin.com/27/player/21876/nagasato",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-267275.c25207de341c4e10f5b931b93fbf9c0120181f29c05a9a1913133121a3e20e02.webp"
         },
@@ -5329,7 +5329,7 @@
           "media": 86,
           "rareza": "Pop. 68",
           "pop": 68,
-          "precio": 68000,
+          "precio": 64500,
           "url": "https://www.futbin.com/27/player/23682/alexis-mac-allister",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50571485.034c02fe76aee2fc24b7041f83428eca047374e3776d09eb0aae4c1e535985a7.webp"
         },
@@ -5339,7 +5339,7 @@
           "media": 88,
           "rareza": "Pop. 67",
           "pop": 67,
-          "precio": 59500,
+          "precio": 60000,
           "url": "https://www.futbin.com/27/player/21583/okocha",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-570.9abb9d0d851763eaba694bf22412cc9f518ad8fd866f85bb66903aa32fcbca98.webp"
         },
@@ -5349,7 +5349,7 @@
           "media": 88,
           "rareza": "Pop. 67",
           "pop": 67,
-          "precio": 72000,
+          "precio": 74500,
           "url": "https://www.futbin.com/27/player/21946/owen",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-5419.533417f4d63b940ca5877fde664543ea13d7f9762e46e6df67d239570ff788f1.webp"
         },
@@ -5359,7 +5359,7 @@
           "media": 87,
           "rareza": "Pop. 65",
           "pop": 65,
-          "precio": 65000,
+          "precio": 52500,
           "url": "https://www.futbin.com/27/player/21622/marchisio",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-173210.e97f0e952a6e2ac5a5b82da874f4c4c05cb283d2430263ce4b90983acca2f82d.webp"
         },
@@ -5369,7 +5369,7 @@
           "media": 87,
           "rareza": "Pop. 65",
           "pop": 65,
-          "precio": 62000,
+          "precio": 66500,
           "url": "https://www.futbin.com/27/player/21655/barzagli",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-137186.fb089c610544258245d1dacfaaeb7d967bf6bd115bcdb7f31ad990a1c63005d8.webp"
         },
@@ -5389,7 +5389,7 @@
           "media": 86,
           "rareza": "Pop. 65",
           "pop": 65,
-          "precio": 41750,
+          "precio": 33500,
           "url": "https://www.futbin.com/27/player/23010/ezri-konsa",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50559326.11a65ef0b145400134ec4e355430cf865db593ea021b4ef836549be77a48a825.webp"
         },
@@ -5399,7 +5399,7 @@
           "media": 80,
           "rareza": "Pop. 64",
           "pop": 64,
-          "precio": 36250,
+          "precio": 63000,
           "url": "https://www.futbin.com/27/player/22990/anis-hadj-moussa",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50402374.01afd5acfea358a2919a9c4a9d84fde584141477acd6793245d5ac4fe3ef1229.webp"
         },
@@ -5409,7 +5409,7 @@
           "media": 86,
           "rareza": "Pop. 63",
           "pop": 63,
-          "precio": 51000,
+          "precio": 64000,
           "url": "https://www.futbin.com/27/player/25128/oskar-kubiak",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50410885.ae72f3396772a3c4488b943c0b7e6e3dfcedeb57e6a527bd5387af94ddc43c9c.webp"
         },
@@ -5419,7 +5419,7 @@
           "media": 88,
           "rareza": "Pop. 61",
           "pop": 61,
-          "precio": 78000,
+          "precio": 40250,
           "url": "https://www.futbin.com/27/player/21616/tevez",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-274966.be5b2dc62da2c526258275b0bc7e89c9739c2cd53cfc5ab16d1471b6cccb91dd.webp"
         },
@@ -5429,7 +5429,7 @@
           "media": 90,
           "rareza": "Pop. 58",
           "pop": 58,
-          "precio": 55500,
+          "precio": 51000,
           "url": "https://www.futbin.com/27/player/23168/gianluigi-donnarumma",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50562269.7f735e6d675387153432d0918c2a6e82b334899d24454acf80254f7ffd41ae45.webp"
         },
@@ -5459,7 +5459,7 @@
           "media": 87,
           "rareza": "Pop. 56",
           "pop": 56,
-          "precio": 81000,
+          "precio": 70000,
           "url": "https://www.futbin.com/27/player/21647/daniele-de-rossi",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-53302.08219ebd8b46179dc9d64d4f424c58bc3955e3d91ad2ce0d9e5aa2d9c7b8355e.webp"
         },
@@ -5469,7 +5469,7 @@
           "media": 89,
           "rareza": "Pop. 54",
           "pop": 54,
-          "precio": 66500,
+          "precio": 45000,
           "url": "https://www.futbin.com/27/player/21577/voller",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-166676.942c50564590d3d7451f155b8ce9c286b8a12044ff1713744d074be820d8f714.webp"
         },
@@ -5479,7 +5479,7 @@
           "media": 89,
           "rareza": "Pop. 54",
           "pop": 54,
-          "precio": 41250,
+          "precio": 67500,
           "url": "https://www.futbin.com/27/player/22762/david-raya-martin",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-67329765.6ee38176c05e9dfabf18b5d1eae782a2429e775f9da38108f48d60296d1c98d4.webp"
         },
@@ -5489,7 +5489,7 @@
           "media": 89,
           "rareza": "Pop. 54",
           "pop": 54,
-          "precio": 40000,
+          "precio": 45000,
           "url": "https://www.futbin.com/27/player/24858/pedersen",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-67155721.8855f95449b4cdeefab05734354584bcd883ab01bdb8a2de37ec94ff415d6637.webp"
         },
@@ -5499,7 +5499,7 @@
           "media": 86,
           "rareza": "Pop. 53",
           "pop": 53,
-          "precio": 45000,
+          "precio": 30500,
           "url": "https://www.futbin.com/27/player/21721/capdevila-mendez",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-25924.d84b0bb79899d4731de21f7d949274184245f4cb827cd732d019d03e9c32e07a.webp"
         },
@@ -5509,7 +5509,7 @@
           "media": 89,
           "rareza": "Pop. 51",
           "pop": 51,
-          "precio": 77000,
+          "precio": 79500,
           "url": "https://www.futbin.com/27/player/21864/scholes",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-246.924553491b4655c311fd9221e92b760eb5aedcc1df7a787890d6deae1dd6d872.webp"
         },
@@ -5519,7 +5519,7 @@
           "media": 88,
           "rareza": "Pop. 51",
           "pop": 51,
-          "precio": 73500,
+          "precio": 78000,
           "url": "https://www.futbin.com/27/player/21911/hagi",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-166124.e34d415bfd6d0b8a1559435ecf9d1c3fd401487b74e477023b8c2b1778021d8f.webp"
         },
@@ -5529,7 +5529,7 @@
           "media": 87,
           "rareza": "Pop. 50",
           "pop": 50,
-          "precio": 42000,
+          "precio": 33750,
           "url": "https://www.futbin.com/27/player/21642/georges",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-227315.d8d911f30def771032103cb7160f95f5681a378e4e126d68be8c2e234d22ba6c.webp"
         },
@@ -5539,7 +5539,7 @@
           "media": 87,
           "rareza": "Pop. 50",
           "pop": 50,
-          "precio": 36250,
+          "precio": 34250,
           "url": "https://www.futbin.com/27/player/21663/cole",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-27.bd325d13ad287b3421fc2bbba05466a042baca8268dea368bc313170fd56dcbf.webp"
         },
@@ -5549,7 +5549,7 @@
           "media": 89,
           "rareza": "Pop. 50",
           "pop": 50,
-          "precio": 73500,
+          "precio": 79000,
           "url": "https://www.futbin.com/27/player/21846/shevchenko",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-13128.bc2c4b0c32d7171b5d7eec770f8c7879f9575d9121ce719647ea47f1d13dac99.webp"
         },
@@ -5559,7 +5559,7 @@
           "media": 80,
           "rareza": "Pop. 50",
           "pop": 50,
-          "precio": 36500,
+          "precio": 28250,
           "url": "https://www.futbin.com/27/player/22977/marco-reus",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50589605.7cc66bafea282d81797ade778be19384bd7a0b9e2eb3cc16ff8fbb948bd688b0.webp"
         },
@@ -5569,7 +5569,7 @@
           "media": 86,
           "rareza": "Pop. 49",
           "pop": 49,
-          "precio": 69000,
+          "precio": 28000,
           "url": "https://www.futbin.com/27/player/21722/hoene",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-81644.ed5e9e86d9f8e2893beb550ab2a8ff38beffbb8e5b8194d1f9348c9724c5d7a9.webp"
         },
@@ -5579,7 +5579,7 @@
           "media": 89,
           "rareza": "Pop. 49",
           "pop": 49,
-          "precio": 78500,
+          "precio": 72000,
           "url": "https://www.futbin.com/27/player/23748/simone-laudehr",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-84112387.ba6bbf1359f8c7755a2155237f720417368768624b1a6f71c0b4c6ba7536bbfa.webp"
         },
@@ -5589,7 +5589,7 @@
           "media": 88,
           "rareza": "Pop. 49",
           "pop": 49,
-          "precio": 33000,
+          "precio": 39750,
           "url": "https://www.futbin.com/27/player/25224/ruben-santos-gato-alves-dias",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50571466.c9fffad6a422eec710ebaa35e35e61ba29689366b4503af559d3d0949d8d6c2b.webp"
         },
@@ -5599,7 +5599,7 @@
           "media": 88,
           "rareza": "Pop. 48",
           "pop": 48,
-          "precio": 75000,
+          "precio": 70500,
           "url": "https://www.futbin.com/27/player/21915/laudrup",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-222000.07fe5ceaab74096fa8c6464b5c89fbe3e78935efa82a76683919e1cf3b300284.webp"
         },
@@ -5609,7 +5609,7 @@
           "media": 89,
           "rareza": "Pop. 47",
           "pop": 47,
-          "precio": 72000,
+          "precio": 58500,
           "url": "https://www.futbin.com/27/player/21571/ayew",
           "img": "https://cdn3.futbin.com/content/fifa27/img/players/167425.png?fm=png&ixlib=java-2.1.0&verzion=4&w=51&s=e4345cc84e63c9521aad6e5ff1bf6227"
         },
@@ -5619,7 +5619,7 @@
           "media": 88,
           "rareza": "Pop. 46",
           "pop": 46,
-          "precio": 75000,
+          "precio": 81000,
           "url": "https://www.futbin.com/27/player/21942/van-persie",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-262112.1c60ff72e007e7bf920363e64797a82fa828423e60a98d800358a816ed91642b.webp"
         },
@@ -5629,7 +5629,7 @@
           "media": 86,
           "rareza": "Pop. 46",
           "pop": 46,
-          "precio": 73500,
+          "precio": 71500,
           "url": "https://www.futbin.com/27/player/24951/younes-ebnoutalib",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50407930.0da5cc8e4562bff51a8c47b75ec76acc765d3030c40360cd47f81c88a74ad9ba.webp"
         },
@@ -5649,7 +5649,7 @@
           "media": 88,
           "rareza": "Pop. 40",
           "pop": 40,
-          "precio": 61000,
+          "precio": 55000,
           "url": "https://www.futbin.com/27/player/21594/silveira-carvalho",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-3622.aef9bc03c2d4aafec944f7b6e1e5d07420af475b4cd3cebea7716dff1b26ac94.webp"
         },
@@ -5659,7 +5659,7 @@
           "media": 87,
           "rareza": "Pop. 40",
           "pop": 40,
-          "precio": 56500,
+          "precio": 47750,
           "url": "https://www.futbin.com/27/player/21660/kewell",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-266801.626055cfa7a6dd15ca5e7d1f2f0761590d1134cfaef74eb56852353ef50db8b5.webp"
         },
@@ -5689,7 +5689,7 @@
           "media": 88,
           "rareza": "Pop. 39",
           "pop": 39,
-          "precio": 75500,
+          "precio": 70500,
           "url": "https://www.futbin.com/27/player/22459/riquelme",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-23174.2005d75cab318800e914cb56edabd4cedf9cc8fe5b408c4d29379b0957827802.webp"
         },
@@ -5699,7 +5699,7 @@
           "media": 88,
           "rareza": "Pop. 37",
           "pop": 37,
-          "precio": 62500,
+          "precio": 36000,
           "url": "https://www.futbin.com/27/player/21593/enzo-francescoli",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-275049.0912cb1789855824b8733f2d90e13002a873a88b1de5363a4612771ce34eac3b.webp"
         },
@@ -5709,7 +5709,7 @@
           "media": 86,
           "rareza": "Pop. 37",
           "pop": 37,
-          "precio": 41250,
+          "precio": 25750,
           "url": "https://www.futbin.com/27/player/21714/ledley-king",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50752.82fa3e99829bf6f5c642212b70ca60a59430f63995d125d19329b470d500b1ee.webp"
         },
@@ -5719,7 +5719,7 @@
           "media": 89,
           "rareza": "Pop. 37",
           "pop": 37,
-          "precio": 77000,
+          "precio": 84000,
           "url": "https://www.futbin.com/27/player/21865/lampard",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-5471.d03978d1ae9a92fca144cb6cb9a10092551013e7ce2fc424e0caafff412e36b6.webp"
         },
@@ -5739,7 +5739,7 @@
           "media": 88,
           "rareza": "Pop. 37",
           "pop": 37,
-          "precio": 73500,
+          "precio": 77500,
           "url": "https://www.futbin.com/27/player/21953/hurst",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-82094.07064337f5570485bba0bc49b378d0f6bcb5eb4dc675de1d2f44383e822c8f90.webp"
         },
@@ -5749,7 +5749,7 @@
           "media": 80,
           "rareza": "Pop. 37",
           "pop": 37,
-          "precio": 35750,
+          "precio": 42000,
           "url": "https://www.futbin.com/27/player/24016/lautaro-di-lollo",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-50604371.505f6974a22dfdcda07c6e559b2e09a4c8790933490f75b89355f27a889a4a2f.webp"
         },
@@ -5759,7 +5759,7 @@
           "media": 88,
           "rareza": "Pop. 36",
           "pop": 36,
-          "precio": 65000,
+          "precio": 44750,
           "url": "https://www.futbin.com/27/player/21617/mascherano",
           "img": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2027/futgg-player-item-card/27-142754.e7f09045f6d8def596ba57d5b0802b903c95a97958b508d6a06b5e088959deca.webp"
         },
