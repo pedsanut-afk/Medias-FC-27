@@ -1,6 +1,6 @@
 # Medias FC 27 · FUTBIN CPG (Console)
 
-Última captura: **29/12/2026 22:01** · capturas: **148** · Horario: **cada 2 h desde las 19:00**.
+Última captura: **30/12/2026 00:01** · capturas: **149** · Horario: **cada 2 h desde las 19:00**.
 
 Fuente: `https://www.futbin.com/27/squad-building-challenges/cheapest-item-score` · CPG = *coins per gem*.
 
@@ -8,8 +8,8 @@ Fuente: `https://www.futbin.com/27/squad-building-challenges/cheapest-item-score
 
 CPG medio de las medias 84, 85, 86, 87, 88, 89:
 
-- **Ahora:** 0,87 CPG · base 100: **57,6**
-- **Cambio:** vs anterior +2,2 % · 24 h +8,5 % · 7 d −2,6 %
+- **Ahora:** 0,89 CPG · base 100: **59,3**
+- **Cambio:** vs anterior +2,9 % · 24 h +9,2 % · 7 d −2,9 %
 - **Mínimo:** 0,54 (26/12 06:38) · **Máximo:** 1,53 (17/12 03:00)
 
 ## Medias
@@ -18,13 +18,13 @@ CPG medio de las medias 84, 85, 86, 87, 88, 89:
 |---|---|---|---|---|---|---|---|---|---|---|
 | 83 | Gold (fut.gg) | 700 | 11 | 410 | **1,71** | = 0 % | = 0 % | 1,59 | 1,95 | — |
 | 84 | Gold (fut.gg) | 700 | 11 | 830 | **0,84** | = 0 % | = 0 % | 0,78 | 1,45 | 🚨 CPG ≤ 0,90 (all in) · 🔵 zona baja (≤ 20 %) |
-| 85 | Gold (fut.gg) | 1.500 | 11 | 2.100 | **0,71** | = 0 % | = 0 % | 0,36 | 1,43 | 🚨 CPG ≤ 0,90 (all in) |
-| 86 | Gold (fut.gg) | 3.400 | 11 | 4.100 | **0,83** | +6,4 % | +31,7 % | 0,34 | 1,46 | 🚨 CPG ≤ 0,90 (all in) |
-| 87 | Gold (fut.gg) | 4.500 | 11 | 5.500 | **0,82** | = 0 % | +5,1 % | 0,27 | 1,47 | 🚨 CPG ≤ 0,90 (all in) |
-| 88 | Gold (fut.gg) | 7.600 | 11 | 8.300 | **0,92** | +4,5 % | +9,5 % | 0,48 | 1,69 | — |
-| 89 | Gold (fut.gg) | 12.000 | 9 | 11.000 | **1,09** | +1,9 % | +9,0 % | 0,72 | 1,86 | — |
-| 90 | Gold (fut.gg) | 17.750 | 9 | 14.000 | **1,27** | = 0 % | +5,0 % | 0,95 | 1,91 | — |
-| 91 | Gold (fut.gg) | 26.750 | 2 | 19.000 | **1,41** | −3,4 % | +2,2 % | 0,26 | 1,83 | — |
+| 85 | Gold (fut.gg) | 1.600 | 11 | 2.100 | **0,76** | +7,0 % | +7,0 % | 0,36 | 1,43 | 🚨 CPG ≤ 0,90 (all in) |
+| 86 | Gold (fut.gg) | 3.500 | 11 | 4.100 | **0,85** | +2,4 % | +11,8 % | 0,34 | 1,46 | 🚨 CPG ≤ 0,90 (all in) |
+| 87 | Gold (fut.gg) | 4.800 | 11 | 5.500 | **0,87** | +6,1 % | +14,5 % | 0,27 | 1,47 | 🚨 CPG ≤ 0,90 (all in) |
+| 88 | Gold (fut.gg) | 7.500 | 11 | 8.300 | **0,90** | −2,2 % | +7,1 % | 0,48 | 1,69 | 🚨 CPG ≤ 0,90 (all in) |
+| 89 | Gold (fut.gg) | 12.500 | 9 | 11.000 | **1,14** | +4,6 % | +14,0 % | 0,72 | 1,86 | — |
+| 90 | Gold (fut.gg) | 17.750 | 9 | 14.000 | **1,27** | = 0 % | +7,6 % | 0,95 | 1,91 | — |
+| 91 | Gold (fut.gg) | 26.500 | 2 | 19.000 | **1,39** | −1,4 % | +5,3 % | 0,26 | 1,83 | — |
 
 ## Resumen
-- **Media más rentable ahora:** 85 (Gold (fut.gg)), a **0,71 CPG** (1.500 monedas).
+- **Media más rentable ahora:** 85 (Gold (fut.gg)), a **0,76 CPG** (1.600 monedas).
